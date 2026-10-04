@@ -1,0 +1,32 @@
+// Package the already generated site without publishing source data or dependencies.
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const output = path.join(root, 'dist');
+const omitted = new Set(['dist', 'node_modules', 'scripts', 'content']);
+fs.rmSync(output, { recursive: true, force: true });
+fs.mkdirSync(output, { recursive: true });
+const pages = [];
+function copy(directory, prefix = '') {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    if (entry.name.startsWith('.') || omitted.has(entry.name)) continue;
+    const relative = path.posix.join(prefix, entry.name);
+    if (entry.isDirectory()) {
+      copy(path.join(directory, entry.name), relative);
+      continue;
+    }
+    if (!/\.(html|css|js|png|ico|svg|jpg|jpeg|webp|woff2?|xml|txt|webmanifest)$/i.test(entry.name)) continue;
+    const target = path.join(output, relative);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.copyFileSync(path.join(directory, entry.name), target);
+    if (relative.endsWith('.html')) pages.push(relative);
+  }
+}
+copy(root);
+// Keep existing .html URLs: Pages otherwise redirects them to extensionless URLs.
+const rules = pages.filter(file => !file.endsWith('index.html')).map(file =>
+  `/${file} /${file.slice(0, -5)} 200`
+);
+fs.writeFileSync(path.join(output, '_redirects'), rules.join('\n') + '\n');
+fs.writeFileSync(path.join(output, '404.html'), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Decodex</title><body><main><h1>Page not found / 페이지를 찾을 수 없습니다</h1><p><a href="/">Decodex Base64 decoder</a></p></main></body></html>\n');
+console.log(`Cloudflare Pages: packaged ${pages.length} HTML pages; preserved ${rules.length} .html URLs.`);
