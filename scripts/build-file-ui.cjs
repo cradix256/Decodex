@@ -18,7 +18,7 @@ for(const [lang,L] of Object.entries(labels)) for(const mode of ['encode','decod
 <div class="file-action-row"><p id="file-limit">${esc(L[enc?10:11])}</p><button class="primary-button" id="file-convert-button" type="submit" disabled>${esc(L[enc?7:8])}</button></div>
 <p class="file-status" id="file-status" role="status" aria-live="polite"></p><a class="file-download" id="file-download" hidden>${esc(L[16])} ↓</a></form>
 </section><!-- /file-converter -->`+html.slice(end);
- html=html.replace('</head>','<script src="/file-codec.js?v=20261004f" defer></script>\n<script src="/file-converter.js?v=20261004f" defer></script>\n</head>');
+ html=html.replace('</head>','<script src="/file-codec.js?v=20261004g" defer></script>\n<script src="/file-converter.js?v=20261004g" defer></script>\n</head>');
  fs.writeFileSync(file,html);
 }
 fs.writeFileSync(path.join(root,'file-labels.js'),'window.decodexFileLabels='+JSON.stringify(labels)+';\n');
@@ -26,6 +26,6 @@ fs.writeFileSync(path.join(root,'file-labels.js'),'window.decodexFileLabels='+JS
 for(const lang of Object.keys(labels)) for(const page of ['index.html','encode.html']) {
  const file=path.join(root,lang==='en'?'':lang.toLowerCase(),page);
  let html=fs.readFileSync(file,'utf8').replace(/\s*<script src="\/file-labels\.js[^<]*<\/script>/g,'');
- html=html.replace('<script src="/file-codec.js','<script src="/file-labels.js?v=20261004f" defer></script>\n<script src="/file-codec.js'); fs.writeFileSync(file,html);
+ html=html.replace('<script src="/file-codec.js','<script src="/file-labels.js?v=20261004g" defer></script>\n<script src="/file-codec.js'); fs.writeFileSync(file,html);
 }
 console.log('Added localized file converters to 24 pages.');

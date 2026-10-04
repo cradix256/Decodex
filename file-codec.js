@@ -1,7 +1,7 @@
 'use strict';
 // Byte-preserving file conversion is independent of the text character encoding.
-window.decodexFiles = (() => {
- const MAX_BYTES=5*1024*1024, MAX_UPLOAD=7*1024*1024;
+globalThis.decodexFiles = (() => {
+ const MAX_BYTES=100*1000*1000, MAX_UPLOAD=140*1000*1000;
  const fail=code=>{const e=new Error(code);e.code=code;throw e;};
  function encode(bytes) {
   if(bytes.length>MAX_BYTES) fail('size');
@@ -18,7 +18,7 @@ window.decodexFiles = (() => {
    text=match[1];
   }
   let s=text.replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/');
-  if(!s || !/^[A-Za-z0-9+/]*={0,2}$/.test(s) || s.length%4===1 || (s.includes('=')&&s.length%4!==0)) fail('invalid');
+  if(!s || /[^A-Za-z0-9+/=]/.test(s) || (s.includes('=') && !/^={1,2}$/.test(s.slice(s.indexOf('=')))) || s.length%4===1 || (s.includes('=')&&s.length%4!==0)) fail('invalid');
   if(s.length>Math.ceil(MAX_BYTES/3)*4) fail('size');
   s+='='.repeat((4-s.length%4)%4);
   let binary;try{binary=atob(s);}catch{fail('invalid');}

@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build-codecs.cjs && node scripts/build-locales.cjs",
-    "test": "node scripts/check-locales.cjs && node scripts/check-guides.cjs && node scripts/check-charsets.cjs && node scripts/check-files.cjs"
+    "test": "node scripts/check-locales.cjs && node scripts/check-guides.cjs && node scripts/check-charsets.cjs && node scripts/check-files.cjs && node scripts/check-file-worker.cjs"
   },
   "devDependencies": {
     "buffer": "6.0.3",

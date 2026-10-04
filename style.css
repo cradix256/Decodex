@@ -654,3 +654,13 @@ html[data-theme="dark"] .language-options a:hover, html[data-theme="dark"] .lang
  .text-converter .workspace .primary-button, .text-converter .workspace .copy-button { height:44px; min-height:44px; }
  .text-converter .file-scroll-hint { padding:12px 12px 16px; }
 }
+/* File actions use their own columns instead of the full-width text action. */
+.file-action-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:16px; }
+.file-action-row p { min-width:0; word-break:keep-all; overflow-wrap:break-word; }
+.file-action-row .primary-button { width:auto; min-width:140px; max-width:100%; justify-content:center; }
+.file-description { max-width:100%; word-break:keep-all; overflow-wrap:break-word; }
+.file-dropzone strong, .file-dropzone > span { max-width:100%; word-break:keep-all; overflow-wrap:break-word; }
+@media(max-width:700px) {
+ .file-action-row { grid-template-columns:minmax(0,1fr); gap:12px; }
+ .file-action-row .primary-button { width:100%; }
+}
