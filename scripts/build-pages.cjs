@@ -28,5 +28,7 @@ const rules = pages.filter(file => !file.endsWith('index.html')).map(file =>
   `/${file} /${file.slice(0, -5)} 200`
 );
 fs.writeFileSync(path.join(output, '_redirects'), rules.join('\n') + '\n');
+// Only the custom domain should appear in search; do not index Pages aliases.
+fs.writeFileSync(path.join(output, '_headers'), 'https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n');
 fs.writeFileSync(path.join(output, '404.html'), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Decodex</title><body><main><h1>Page not found / 페이지를 찾을 수 없습니다</h1><p><a href="/">Decodex Base64 decoder</a></p></main></body></html>\n');
 console.log(`Cloudflare Pages: packaged ${pages.length} HTML pages; preserved ${rules.length} .html URLs.`);
