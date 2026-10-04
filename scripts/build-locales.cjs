@@ -72,3 +72,5 @@ require('./build-converter-help.cjs');
 require('./build-charset-ui.cjs');
 
 require('./build-file-ui.cjs');
+
+require('./build-info-pages.cjs');
