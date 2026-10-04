@@ -2,7 +2,7 @@
   "ko": {
     "decode": {
       "heading": "Base64 디코딩 방법과 사용 예제",
-      "intro": "Base64 디코딩은 문자열로 표현된 데이터를 원래 바이트로 되돌리는 과정입니다. 이 온라인 디코더는 복원한 바이트를 UTF-8 텍스트로 읽어 한글·영문·이모지를 표시합니다. API 응답이나 복사한 문자열을 확인할 때 사용할 수 있으며, 이미지·PDF 파일을 내려받는 도구는 아닙니다.",
+      "intro": "Base64 디코딩은 문자열로 표현된 데이터를 원래 바이트로 되돌리는 과정입니다. 위의 텍스트 변환 영역에서는 한글·영문·이모지를 선택한 문자 인코딩으로 읽을 수 있습니다. 이미지·PDF 등은 아래 파일 디코딩 영역에서 Base64 텍스트 파일을 선택해 복원하고 다운로드하세요.",
       "firstStep": "입력 칸에 Base64 문자열을 붙여넣으세요. JSON의 따옴표나 data:text/plain;base64, 같은 접두사는 빼고 변환할 부분만 넣으세요.",
       "formatHeading": "지원하는 Base64 형식과 패딩",
       "errorsHeading": "Base64 디코딩 오류 해결",
@@ -179,7 +179,7 @@
   "en": {
     "decode": {
       "heading": "How to decode Base64 text online",
-      "intro": "Base64 decoding restores bytes from a text representation. This online decoder reads those bytes as UTF-8 to display readable text, including Korean and emoji. Use it to inspect an API value or a copied string. It is a text converter rather than a tool for downloading image or PDF files.",
+      "intro": "Base64 decoding restores bytes from a text representation. The text converter above displays readable text using the selected character encoding, including Unicode and emoji. To restore images, PDFs or other binary data, choose a Base64 text file in the file decoding section below and download the result.",
       "firstStep": "Paste the Base64 value into the input box. Remove surrounding JSON quotes or a prefix such as data:text/plain;base64, and keep only the encoded portion.",
       "formatHeading": "Supported Base64 formats and padding",
       "errorsHeading": "Fixing Base64 decoding errors",
@@ -356,7 +356,7 @@
   "es": {
     "decode": {
       "heading": "Cómo decodificar texto Base64 en línea",
-      "intro": "Decodificar Base64 recupera los bytes representados por una cadena. Este decodificador los interpreta como UTF-8 para mostrar texto, incluidos acentos y emojis. Sirve para revisar valores de API; no descarga imágenes ni PDF.",
+      "intro": "La decodificación Base64 restaura los bytes originales. El conversor de texto de arriba muestra el texto con la codificación seleccionada. Para restaurar imágenes, PDF u otros datos binarios, elige un archivo de texto Base64 en la sección de archivos de abajo y descarga el resultado.",
       "firstStep": "Pega solo la parte Base64. Elimina las comillas de JSON o prefijos como data:text/plain;base64, antes de convertir.",
       "formatHeading": "Formatos Base64 y relleno admitidos",
       "errorsHeading": "Resolver errores de decodificación Base64",
@@ -445,7 +445,7 @@
   "pt-BR": {
     "decode": {
       "heading": "Como decodificar texto Base64 online",
-      "intro": "Decodificar Base64 recupera os bytes representados por uma string. Este decodificador lê esses bytes como UTF-8 para exibir texto, incluindo acentos e emojis. Use para conferir valores de API; ele não baixa imagens ou PDF.",
+      "intro": "A decodificação Base64 restaura os bytes originais. O conversor de texto acima exibe o texto usando a codificação selecionada. Para restaurar imagens, PDFs ou outros dados binários, escolha um arquivo de texto Base64 na seção de arquivos abaixo e baixe o resultado.",
       "firstStep": "Cole apenas a parte Base64. Remova aspas de JSON e prefixos como data:text/plain;base64, antes da conversão.",
       "formatHeading": "Formatos Base64 e preenchimento aceitos",
       "errorsHeading": "Resolver erros de decodificação Base64",
@@ -534,7 +534,7 @@
   "de": {
     "decode": {
       "heading": "Base64-Text online dekodieren",
-      "intro": "Base64-Dekodierung stellt Bytes aus einer Zeichenfolge wieder her. Dieser Decoder liest sie als UTF-8 und zeigt Text mit Umlauten und Emojis an. Prüfe damit API-Werte; Bilder oder PDF-Dateien werden nicht heruntergeladen.",
+      "intro": "Base64-Dekodierung stellt die ursprünglichen Bytes wieder her. Der Textkonverter oben zeigt Text mit der gewählten Zeichenkodierung an. Um Bilder, PDFs oder andere Binärdaten wiederherzustellen, wähle unten eine Base64-Textdatei und lade das Ergebnis herunter.",
       "firstStep": "Füge nur den Base64-Teil ein. Entferne JSON-Anführungszeichen und Präfixe wie data:text/plain;base64, vor der Umwandlung.",
       "formatHeading": "Unterstützte Base64-Formate und Padding",
       "errorsHeading": "Base64-Dekodierungsfehler beheben",
@@ -623,7 +623,7 @@
   "ja": {
     "decode": {
       "heading": "Base64をオンラインでデコードする方法",
-      "intro": "Base64デコードは文字列から元のバイトを復元する処理です。このデコーダーはUTF-8として読み取り、日本語・韓国語・絵文字を表示します。APIの値を確認できますが、画像やPDFをダウンロードする機能ではありません。",
+      "intro": "Base64デコードは元のバイトを復元する処理です。上のテキスト変換欄では選択した文字コードで文章を表示します。画像やPDFなどのバイナリデータを復元するには、下のファイルデコード欄でBase64テキストファイルを選び、結果をダウンロードしてください。",
       "firstStep": "Base64部分だけを貼り付けてください。JSONの引用符やdata:text/plain;base64,などの接頭辞は除きます。",
       "formatHeading": "対応するBase64形式とパディング",
       "errorsHeading": "Base64デコードのエラーを解決する",
@@ -712,7 +712,7 @@
   "zh-CN": {
     "decode": {
       "heading": "在线Base64解码方法",
-      "intro": "Base64解码把字符串还原为原始字节。此解码器按UTF-8读取字节，显示中文、韩文和表情符号。可用于检查API中的值，但不提供图片或PDF文件下载。",
+      "intro": "Base64解码会还原原始字节。上方的文本转换区使用所选字符编码显示文本。要还原图片、PDF或其他二进制数据，请在下方文件解码区选择Base64文本文件并下载结果。",
       "firstStep": "只粘贴Base64部分。转换前删除JSON引号和data:text/plain;base64,等前缀。",
       "formatHeading": "支持的Base64格式与填充",
       "errorsHeading": "解决Base64解码错误",
@@ -801,7 +801,7 @@
   "fr": {
     "decode": {
       "heading": "Décoder du texte Base64 en ligne",
-      "intro": "Le décodage Base64 restitue les octets représentés par une chaîne. Ce décodeur les lit en UTF-8 pour afficher du texte, avec accents et emojis. Il permet de vérifier des valeurs d’API, sans télécharger d’images ou de PDF.",
+      "intro": "Le décodage Base64 restaure les octets d’origine. Le convertisseur de texte ci-dessus affiche le texte avec l’encodage choisi. Pour restaurer des images, PDF ou autres données binaires, choisissez un fichier texte Base64 dans la section fichiers ci-dessous et téléchargez le résultat.",
       "firstStep": "Collez uniquement la partie Base64. Retirez les guillemets JSON et les préfixes tels que data:text/plain;base64, avant la conversion.",
       "formatHeading": "Formats Base64 et remplissage acceptés",
       "errorsHeading": "Résoudre les erreurs de décodage Base64",
@@ -890,7 +890,7 @@
   "it": {
     "decode": {
       "heading": "Decodificare testo Base64 online",
-      "intro": "La decodifica Base64 ripristina i byte rappresentati da una stringa. Questo decoder li legge come UTF-8 per mostrare testo, accenti ed emoji. Puoi controllare valori di API, ma non scaricare immagini o PDF.",
+      "intro": "La decodifica Base64 ripristina i byte originali. Il convertitore di testo sopra mostra il testo con la codifica selezionata. Per ripristinare immagini, PDF o altri dati binari, scegli un file di testo Base64 nella sezione file qui sotto e scarica il risultato.",
       "firstStep": "Incolla solo la parte Base64. Rimuovi virgolette JSON e prefissi come data:text/plain;base64, prima della conversione.",
       "formatHeading": "Formati Base64 e padding supportati",
       "errorsHeading": "Risolvere gli errori di decodifica Base64",
@@ -979,7 +979,7 @@
   "nl": {
     "decode": {
       "heading": "Base64-tekst online decoderen",
-      "intro": "Base64-decodering herstelt bytes uit een tekenreeks. Deze decoder leest ze als UTF-8 en toont tekst met accenten en emoji. Gebruik hem om API-waarden te controleren; afbeeldingen en PDF-bestanden worden niet gedownload.",
+      "intro": "Base64-decodering herstelt de oorspronkelijke bytes. De tekstconverter hierboven toont tekst met de gekozen tekencodering. Kies voor afbeeldingen, pdf’s of andere binaire gegevens een Base64-tekstbestand in de bestandssectie hieronder en download het resultaat.",
       "firstStep": "Plak alleen het Base64-gedeelte. Verwijder JSON-aanhalingstekens en voorvoegsels zoals data:text/plain;base64, vóór de conversie.",
       "formatHeading": "Ondersteunde Base64-formaten en padding",
       "errorsHeading": "Base64-decodeerfouten oplossen",
@@ -1068,7 +1068,7 @@
   "hi": {
     "decode": {
       "heading": "ऑनलाइन Base64 टेक्स्ट डिकोड कैसे करें",
-      "intro": "Base64 डिकोडिंग स्ट्रिंग से मूल बाइट लौटाती है। यह डिकोडर उन्हें UTF-8 के रूप में पढ़कर हिंदी, कोरियाई और इमोजी दिखाता है। API के मान जाँच सकते हैं; यह चित्र या PDF डाउनलोड नहीं करता।",
+      "intro": "Base64 डिकोडिंग मूल बाइट्स को बहाल करती है। ऊपर का टेक्स्ट कन्वर्टर चुनी गई कैरेक्टर एन्कोडिंग से टेक्स्ट दिखाता है। चित्र, PDF या अन्य बाइनरी डेटा बहाल करने के लिए नीचे फ़ाइल डिकोडिंग में Base64 टेक्स्ट फ़ाइल चुनें और परिणाम डाउनलोड करें।",
       "firstStep": "केवल Base64 भाग पेस्ट करें। पहले JSON के उद्धरण चिह्न और data:text/plain;base64, जैसे प्रीफिक्स हटाएँ।",
       "formatHeading": "समर्थित Base64 प्रारूप और पैडिंग",
       "errorsHeading": "Base64 डिकोडिंग की त्रुटियाँ सुधारें",
@@ -1157,7 +1157,7 @@
   "ru": {
     "decode": {
       "heading": "Как декодировать текст Base64 онлайн",
-      "intro": "Декодирование Base64 восстанавливает байты из строки. Этот декодер читает их как UTF-8 и показывает русский текст и эмодзи. Проверяйте значения API; инструмент не скачивает изображения или PDF.",
+      "intro": "Декодирование Base64 восстанавливает исходные байты. Текстовый конвертер выше показывает текст в выбранной кодировке. Для восстановления изображений, PDF и других двоичных данных выберите текстовый файл Base64 в разделе файлов ниже и скачайте результат.",
       "firstStep": "Вставьте только часть Base64. Сначала удалите кавычки JSON и префиксы вроде data:text/plain;base64,.",
       "formatHeading": "Поддерживаемые форматы Base64 и заполнение",
       "errorsHeading": "Исправление ошибок декодирования Base64",

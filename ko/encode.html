@@ -15,9 +15,9 @@
   <link rel="icon" href="https://decodex.fyi/favicon.ico" sizes="16x16 32x32 48x48 96x96">
   <link rel="icon" type="image/png" href="https://decodex.fyi/decodexFavicon.png" sizes="96x96">
   <meta name="color-scheme" content="light dark">
-  <script src="../theme.js?v=20261003s"></script>
-  <link rel="stylesheet" href="../style.css?v=20261003s">
-  <script src="../language.js?v=20261003s"></script>
+  <script src="../theme.js?v=20261004f"></script>
+  <link rel="stylesheet" href="../style.css?v=20261004f">
+  <script src="../language.js?v=20261004f"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XVJFGV14XL"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -40,7 +40,10 @@
 <link rel="alternate" hreflang="x-default" href="https://decodex.fyi/encode.html">
 <script src="/charset-messages.js?v=20261003q" defer></script>
 <script src="/charsets.js?v=20261003q" defer></script>
-  <script src="../function.js?v=20261003s" defer></script>
+  <script src="../function.js?v=20261004f" defer></script>
+<script src="/file-labels.js?v=20261004f" defer></script>
+<script src="/file-codec.js?v=20261004f" defer></script>
+<script src="/file-converter.js?v=20261004f" defer></script>
 </head>
 <body data-lang="ko" data-mode="encode">
   <header class="header">
@@ -50,7 +53,7 @@
     </div>
   </header>
   <main>
-    <section class="intro" aria-labelledby="page-title">
+    <section class="text-converter"><section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">무료 온라인 BASE64 변환 도구</p>
       <h1 id="page-title">Base64 인코딩</h1>
       <p class="description">한글·영문·이모지를 Base64 문자열로 변환하세요. UTF-8이 기본이며 받는 시스템에 맞는 문자 인코딩을 선택할 수 있습니다. 가입 없이 무료로 자동 변환하고 결과를 복사하세요.</p>
@@ -75,7 +78,14 @@
           <textarea id="result" readonly placeholder="변환 결과가 여기에 표시됩니다." spellcheck="false"></textarea><div class="output-actions"><p class="output-action-hint">출력 문자 인코딩 · <span id="charset-value">UTF-8</span></p><button class="copy-button" type="button" id="copy-button" disabled><span aria-hidden="true">⧉</span> 결과 복사</button></div>
         </section>
       </div>
-      <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p><p id="charset-hint" class="charset-hint">기본값은 UTF-8입니다. 결과를 받는 시스템에서 요구하는 문자 인코딩을 선택하세요.</p></form>
+      <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p><p id="charset-hint" class="charset-hint">기본값은 UTF-8입니다. 결과를 받는 시스템에서 요구하는 문자 인코딩을 선택하세요.</p></form><a class="file-scroll-hint" href="#file-converter">파일도 변환할 수 있어요 ↓</a></section>
+<section class="file-converter" id="file-converter" aria-labelledby="file-title">
+<h2 id="file-title">파일 인코딩</h2><p class="file-description">파일을 Base64로 변환하고 결과를 다운로드하세요.</p>
+<form id="file-form" novalidate><input class="sr-only" type="file" id="file-input" tabindex="-1" aria-label="파일을 끌어 놓거나 클릭하여 선택">
+<label class="file-dropzone" id="file-dropzone" for="file-input" tabindex="0" role="button" aria-describedby="file-limit file-status"><svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 2h13l9 9v25H7z M20 2v10h9"/></svg><strong>파일을 끌어 놓거나 클릭하여 선택</strong><span>이미지, PDF, 문서 등 모든 파일을 선택할 수 있습니다.</span><span id="file-selection" class="file-selection"></span></label>
+<div class="file-action-row"><p id="file-limit">원본 파일 최대 5MiB · 브라우저에서 처리됩니다.</p><button class="primary-button" id="file-convert-button" type="submit" disabled>파일 인코딩</button></div>
+<p class="file-status" id="file-status" role="status" aria-live="polite"></p><a class="file-download" id="file-download" hidden>결과 다운로드 ↓</a></form>
+</section><!-- /file-converter -->
     <section class="details" aria-label="도구 소개">
       <div><span class="detail-icon" aria-hidden="true">&lt;/&gt;</span><h2>일상적인 텍스트 변환</h2><p>코드 조각, API 값, UTF-8 문자열을 간편하게 변환하세요.</p></div>
       <div><span class="detail-icon" aria-hidden="true">↔</span><h2>브라우저에서 변환</h2><p>입력과 결과는 브라우저에서 처리하며 변환 서버로 전송하지 않습니다. 사이트 방문은 Google 애널리틱스로 측정합니다.</p></div>

@@ -31,7 +31,7 @@ for(const [lang] of Object.entries(JSON.parse(fs.readFileSync(path.join(root,'co
  const nodes={};const node=id=>nodes[id]??={value:'',textContent:'',disabled:false,listeners:{},classList:{toggle(){}},addEventListener(e,f){this.listeners[e]=f},setAttribute(){},removeAttribute(){},focus(){}};
  let release;
  const pending=new Promise(resolve=>release=resolve);
- const c={window:{decodexCharsets:{...codecs,loadEncoder:()=>pending}},TextEncoder,TextDecoder,Uint8Array,atob,btoa,setTimeout,clearTimeout,document:{body:{dataset:{lang:'en',mode:'encode'}},getElementById:node},navigator:{}};
+ const c={MutationObserver:class {observe(){} disconnect(){}},window:{decodexCharsets:{...codecs,loadEncoder:()=>pending}},TextEncoder,TextDecoder,Uint8Array,atob,btoa,setTimeout,clearTimeout,document:{body:{dataset:{lang:'en',mode:'encode'}},getElementById:node},navigator:{}};
  vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(root,'function.js'),'utf8'),c);
  node('charset-select').value='euc-kr';node('userInput').value='한글';
  const old=vm.runInContext('convert()',c);

@@ -25,7 +25,7 @@ for(const lang of langs)for(const key of ['base64url','base64-padding','javascri
 for(const [mode,preset,result] of [['decode','base64url','😀'],['decode','padding','f'],['decode','unicode','안녕하세요 😀'],['encode','unicode','7JWI64WV7ZWY7IS47JqUIPCfmIA='],['decode','unknown','']]){
  const nodes={};const node=id=>nodes[id]??={value:'',textContent:'',classList:{toggle(){}},addEventListener(){},setAttribute(){},removeAttribute(){}};
  const tasks=[];
- const ctx={window:{location:{search:'?example='+preset}},URLSearchParams,TextEncoder,TextDecoder,Uint8Array,atob,btoa,setTimeout(fn){tasks.push(fn);return tasks.length},clearTimeout(){},document:{body:{dataset:{lang:'ko',mode}},getElementById:node},navigator:{}};
+ const ctx={MutationObserver:class {observe(){} disconnect(){}},window:{location:{search:'?example='+preset}},URLSearchParams,TextEncoder,TextDecoder,Uint8Array,atob,btoa,setTimeout(fn){tasks.push(fn);return tasks.length},clearTimeout(){},document:{body:{dataset:{lang:'ko',mode}},getElementById:node},navigator:{}};
  vm.runInNewContext(fs.readFileSync(path.join(root,'function.js'),'utf8'),ctx);
  tasks.shift()?.();
  assert.equal(node('result').value,result);

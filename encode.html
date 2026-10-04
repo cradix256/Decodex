@@ -15,9 +15,9 @@
   <link rel="icon" href="https://decodex.fyi/favicon.ico" sizes="16x16 32x32 48x48 96x96">
   <link rel="icon" type="image/png" href="https://decodex.fyi/decodexFavicon.png" sizes="96x96">
   <meta name="color-scheme" content="light dark">
-  <script src="theme.js?v=20261003s"></script>
-  <link rel="stylesheet" href="style.css?v=20261003s">
-  <script src="language.js?v=20261003s"></script>
+  <script src="theme.js?v=20261004f"></script>
+  <link rel="stylesheet" href="style.css?v=20261004f">
+  <script src="language.js?v=20261004f"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XVJFGV14XL"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -40,7 +40,10 @@
 <link rel="alternate" hreflang="x-default" href="https://decodex.fyi/encode.html">
 <script src="/charset-messages.js?v=20261003q" defer></script>
 <script src="/charsets.js?v=20261003q" defer></script>
-  <script src="function.js?v=20261003s" defer></script>
+  <script src="function.js?v=20261004f" defer></script>
+<script src="/file-labels.js?v=20261004f" defer></script>
+<script src="/file-codec.js?v=20261004f" defer></script>
+<script src="/file-converter.js?v=20261004f" defer></script>
 </head>
 <body data-lang="en" data-mode="encode">
   <header class="header">
@@ -50,7 +53,7 @@
     </div>
   </header>
   <main>
-    <section class="intro" aria-labelledby="page-title">
+    <section class="text-converter"><section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">FREE ONLINE BASE64 TOOL</p>
       <h1 id="page-title">Base64 Encoder Online</h1>
       <p class="description">Encode text to Base64, including Korean and emoji. UTF-8 is the default; choose another character encoding when the receiving system requires it. Free automatic conversion and copying, with no sign-up.</p>
@@ -75,7 +78,14 @@
           <textarea id="result" readonly placeholder="Your result will appear here." spellcheck="false"></textarea><div class="output-actions"><p class="output-action-hint">Output character encoding · <span id="charset-value">UTF-8</span></p><button class="copy-button" type="button" id="copy-button" disabled><span aria-hidden="true">⧉</span> Copy result</button></div>
         </section>
       </div>
-      <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p><p id="charset-hint" class="charset-hint">UTF-8 is the default. Choose the character encoding required by the receiving system.</p></form>
+      <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p><p id="charset-hint" class="charset-hint">UTF-8 is the default. Choose the character encoding required by the receiving system.</p></form><a class="file-scroll-hint" href="#file-converter">You can also convert files ↓</a></section>
+<section class="file-converter" id="file-converter" aria-labelledby="file-title">
+<h2 id="file-title">File encoding</h2><p class="file-description">Convert a file to Base64 and download the result.</p>
+<form id="file-form" novalidate><input class="sr-only" type="file" id="file-input" tabindex="-1" aria-label="Drag a file here or click to choose">
+<label class="file-dropzone" id="file-dropzone" for="file-input" tabindex="0" role="button" aria-describedby="file-limit file-status"><svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 2h13l9 9v25H7z M20 2v10h9"/></svg><strong>Drag a file here or click to choose</strong><span>Images, PDFs, documents and other files</span><span id="file-selection" class="file-selection"></span></label>
+<div class="file-action-row"><p id="file-limit">Original file: up to 5 MiB · Processed in your browser</p><button class="primary-button" id="file-convert-button" type="submit" disabled>Encode file</button></div>
+<p class="file-status" id="file-status" role="status" aria-live="polite"></p><a class="file-download" id="file-download" hidden>Download result ↓</a></form>
+</section><!-- /file-converter -->
     <section class="details" aria-label="About this tool">
       <div><span class="detail-icon" aria-hidden="true">&lt;/&gt;</span><h2>Made for everyday text</h2><p>Convert snippets, API values, and UTF-8 strings in a few clicks.</p></div>
       <div><span class="detail-icon" aria-hidden="true">↔</span><h2>Conversion stays local</h2><p>Your input and output are processed in your browser and aren't sent by this tool to a server. Site visits are measured with Google Analytics.</p></div>
