@@ -23,3 +23,15 @@ For an urgent release, an already-authorized Wrangler session can upload the
 verified `dist` directory with `wrangler pages deploy dist --project-name decodex
 --branch main`. Record that as a direct deployment, and verify the separate Git
 integration with a subsequent commit.
+
+## Repair after a GitHub username change
+
+If the repository name and permissions look correct but pushes create no Pages
+deployment, reconnect this project's Git repository in Pages > Settings > Builds.
+Choose `cradix256/Decodex`, branch `main`, build command `npm run build:pages`,
+and output directory `dist`. This does not require deleting the Pages project,
+changing its custom domains, or uninstalling the shared GitHub App.
+
+The build started by reconnecting is not sufficient proof of automatic delivery.
+Push a subsequent commit and verify that Pages records `github:push` with that
+commit hash and completes the production deployment successfully.
