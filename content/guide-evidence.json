@@ -1,0 +1,518 @@
+{
+  "en": {
+    "ui": [
+      "Verified experiments",
+      "Run these checks in my browser",
+      "Input / operation",
+      "Expected result",
+      "Browser result",
+      "Not run",
+      "Pass",
+      "Check failed",
+      "Running…",
+      "Error (expected rejection)",
+      "How to reproduce",
+      "What the results mean",
+      "Scope and limitations",
+      "Choose a guide for your problem",
+      "Verification method",
+      "Reviewed"
+    ],
+    "scopes": [
+      "Diagnose which layer failed: Base64 syntax, text interpretation, or file restoration. This page is the diagnostic starting point; the other guides explain each layer in depth.",
+      "Compare identical text encoded as different bytes. Select a character encoding from knowledge of the source, not from the language of the website.",
+      "Follow a Base64 value through a query string. This guide isolates transport damage from errors in the original value.",
+      "Work out padding from byte groups and check malformed endings. Character encoding and URL transport are covered separately.",
+      "Implement Unicode conversion in JavaScript and inspect cases where a successful btoa call still gives the wrong byte encoding."
+    ],
+    "findings": [
+      "The FF byte is valid binary data but invalid UTF-8. A text conversion error does not mean the file is corrupt. The four-byte fixture restores exactly and has the same SHA-256 before and after conversion.",
+      "한글 is six bytes in UTF-8 and four in CP949. Both representations are valid; reading CP949 as UTF-8 fails. Café can become CafÃ© without throwing an error, so successful conversion alone cannot prove the encoding was correct.",
+      "Parsing a raw query converts + into a space. Setting the value with URLSearchParams preserves it across serialization. Base64URL avoids +, but does not replace URL construction or restore data already lost.",
+      "f, fo and foo leave one, two and zero bytes in the final group. The literal input = becomes PQ==: the original equals sign and output padding serve different purposes. Zg is accepted here; partially padded Zg= and length-one A are rejected.",
+      "btoa(\"é\") succeeds but encodes a Latin-1 byte rather than UTF-8. Visually identical composed and decomposed accents also produce different bytes. The large fixture verifies exact text equality, not just output length."
+    ],
+    "steps": [
+      "Run the table, then decode SGVsbG8= in the text tool as a control. Save AP8BgA== as a .txt file and use File decoding to restore four bytes. Compare bytes or SHA-256 instead of renaming a file and assuming success.",
+      "In the encoder enter 한글 and select UTF-8, then EUC-KR / CP949. Copy each value to the decoder and select the matching encoding. Finally decode x9Gx2w== as UTF-8 to reproduce the failure.",
+      "Run the checks and compare raw-query with safe-query. In the browser console inspect new URLSearchParams(\"v=8J+YgA==\").get(\"v\"). Rebuild the URL from the original value using set(), rather than replacing every space with +.",
+      "Encode f, fo, foo and = separately, preserving exact input and no trailing newline. Decode Zg, Zg= and A individually. This table describes Decodex acceptance rules; a receiving API may require padding.",
+      "Run the checks, then copy the code example into a browser console. Compare btoa(\"é\") with utf8ToBase64(\"é\"). Try both accents without normalization; normalize only if your receiving protocol requires it."
+    ],
+    "method": "These fixed, public fixtures run against the same file codec and character codecs used by the converter. The JavaScript cases additionally check browser-native btoa, TextEncoder, URLSearchParams and SHA-256. Expected outputs are published before any script runs; the button shows actual results in your browser. No input is uploaded.",
+    "limits": "Checked on 2026-10-21. This is a correctness check with small fixtures and one 100,000-character case, not a speed benchmark or a guarantee for every file. The four-byte file is synthetic binary data, not a PNG or PDF. SHA-256 equality checks byte preservation; it does not establish that a file is safe to open. Results can depend on browser support."
+  },
+  "ko": {
+    "ui": [
+      "직접 검증하는 사례",
+      "내 브라우저에서 검증 실행",
+      "입력 / 작업",
+      "기대 결과",
+      "브라우저 실행 결과",
+      "실행 전",
+      "통과",
+      "확인 실패",
+      "검증 중…",
+      "오류 (의도한 거부)",
+      "재현 순서",
+      "결과 해석",
+      "검증 범위와 한계",
+      "문제에 맞는 가이드 선택",
+      "검증 방법",
+      "검토일"
+    ],
+    "scopes": [
+      "Base64 문자 형식, 문자 해석, 파일 복원 중 어느 단계에서 실패했는지 진단합니다. 이 글은 문제를 분류하는 출발점이며, 각 원리는 별도 가이드에서 다룹니다.",
+      "같은 문장을 서로 다른 문자 인코딩으로 만든 바이트를 비교합니다. 사이트 언어나 화면에 보이는 글자가 아니라 원본 시스템의 설정을 근거로 인코딩을 고르는 방법을 다룹니다.",
+      "Base64 값을 쿼리 문자열에 넣고 다시 꺼내는 과정을 따라갑니다. 원문 자체의 오류와 URL 전송 과정에서 생긴 손상을 분리합니다.",
+      "바이트 묶음으로 패딩 수를 계산하고 잘못된 끝부분을 판별합니다. 문자 인코딩과 URL 전송은 다른 가이드에서 다룹니다.",
+      "JavaScript에서 유니코드를 변환하고, btoa()가 성공했는데도 UTF-8과 다른 바이트가 만들어지는 경우를 확인합니다."
+    ],
+    "findings": [
+      "FF는 올바른 바이너리 바이트지만 UTF-8 텍스트로는 유효하지 않습니다. 텍스트 변환 오류만으로 파일 손상을 판단하면 안 됩니다. 4바이트 파일 예제는 원본 바이트와 복원 바이트가 같고 변환 전후 SHA-256도 일치합니다.",
+      "한글은 UTF-8에서 6바이트, CP949에서 4바이트입니다. 둘 다 정상적인 표현이지만 CP949 바이트를 UTF-8로 읽으면 실패합니다. Café를 다른 인코딩으로 읽으면 오류 없이 CafÃ©가 될 수도 있으므로 성공 메시지만으로 올바른 해석을 증명할 수 없습니다.",
+      "원문을 쿼리 문자열에 그대로 이어 붙여 파싱하면 +가 공백이 됩니다. URLSearchParams.set()으로 값을 넣으면 직렬화 전후의 값이 유지됩니다. Base64URL은 +를 피하지만 URL 구성이나 이미 잃어버린 데이터 복원을 대신하지 않습니다.",
+      "f, fo, foo는 마지막 묶음에 각각 1·2·0바이트를 남깁니다. 원문 =는 PQ==가 되므로 원문에 있는 등호와 출력 패딩은 별개입니다. Decodex는 Zg를 허용하지만 일부만 패딩한 Zg=와 길이가 1인 A는 거부합니다.",
+      "btoa(\"é\")는 성공하지만 UTF-8이 아닌 Latin-1 바이트를 인코딩합니다. 눈에 같아 보이는 조합형·분해형 악센트도 바이트가 다릅니다. 긴 입력 사례는 출력 길이뿐 아니라 복원한 전체 문자열이 원문과 같은지도 확인합니다."
+    ],
+    "steps": [
+      "검증표를 실행한 다음 텍스트 디코더에 SGVsbG8=를 넣어 Hello가 나오는지 먼저 확인하세요. AP8BgA==를 .txt 파일로 저장하고 파일 디코딩 영역에서 4바이트 파일로 복원하세요. 확장자만 바꾸고 성공했다고 판단하지 말고 바이트나 SHA-256을 비교하세요.",
+      "인코더에 한글을 입력하고 UTF-8과 EUC-KR / CP949를 각각 선택하세요. 두 결과를 디코더에 복사하고 생성할 때와 같은 인코딩을 선택합니다. 마지막으로 x9Gx2w==를 UTF-8로 읽어 오류를 재현하세요.",
+      "검증을 실행해 raw-query와 safe-query를 비교하세요. 브라우저 콘솔에서 new URLSearchParams(\"v=8J+YgA==\").get(\"v\")를 확인할 수도 있습니다. 공백을 전부 +로 바꾸지 말고 원본 값에서 set()으로 URL을 다시 만드세요.",
+      "끝에 줄바꿈을 넣지 않고 f, fo, foo, =를 각각 인코딩하세요. Zg, Zg=, A도 각각 디코딩해 보세요. 이 표는 Decodex의 허용 규칙이며, 실제 받는 API는 패딩을 필수로 요구할 수 있습니다.",
+      "검증 후 아래 예제 코드를 브라우저 콘솔에서 실행하세요. btoa(\"é\")와 utf8ToBase64(\"é\")를 비교하고 악센트 두 표현도 정규화 없이 확인합니다. 정규화는 받는 프로토콜이 요구할 때만 적용하세요."
+    ],
+    "method": "공개해도 되는 고정 예제를 변환 도구와 같은 파일 코덱·문자 코덱으로 실행합니다. JavaScript 사례는 브라우저 내장 btoa, TextEncoder, URLSearchParams, SHA-256도 확인합니다. 스크립트를 실행하기 전부터 기대 결과를 읽을 수 있고, 버튼을 누르면 현재 브라우저의 실제 결과와 비교합니다. 입력을 업로드하지 않습니다.",
+    "limits": "2026-10-21 검토. 작은 고정 예제와 100,000자 입력 한 건의 정확성을 확인하며 속도 측정이나 모든 파일의 성공을 보장하는 검사는 아닙니다. 4바이트 파일은 PNG·PDF가 아닌 합성 바이너리입니다. SHA-256 일치는 바이트 보존을 확인할 뿐 파일 실행의 안전성을 증명하지 않습니다. 브라우저 지원에 따라 결과가 달라질 수 있습니다."
+  },
+  "es": {
+    "ui": [
+      "Experimentos verificables",
+      "Ejecutar en mi navegador",
+      "Entrada / operación",
+      "Resultado esperado",
+      "Resultado del navegador",
+      "Sin ejecutar",
+      "Correcto",
+      "Falló la comprobación",
+      "Ejecutando…",
+      "Error (rechazo esperado)",
+      "Cómo reproducir",
+      "Interpretación",
+      "Alcance y límites",
+      "Elegir una guía",
+      "Método de verificación",
+      "Revisado"
+    ],
+    "scopes": [
+      "Diagnostique si falla la sintaxis Base64, la lectura del texto o la restauración del archivo.",
+      "Compare los bytes de un mismo texto en UTF-8 y CP949; el idioma de la página no determina la codificación original.",
+      "Observe cómo cambia un valor Base64 al pasar por una consulta URL.",
+      "Calcule el relleno a partir de bytes y distinga los finales incompletos.",
+      "Implemente Unicode en JavaScript y compruebe cuándo btoa produce bytes distintos de UTF-8."
+    ],
+    "findings": [
+      "FF es un byte binario válido, pero no texto UTF-8 válido. El archivo de cuatro bytes conserva su SHA-256 al restaurarlo.",
+      "한글 ocupa seis bytes en UTF-8 y cuatro en CP949. Una codificación incorrecta puede dar error o producir CafÃ© sin error.",
+      "Una consulta sin escapar convierte + en espacio. URLSearchParams.set() conserva el valor original al serializarlo.",
+      "f, fo y foo requieren dos, uno y cero signos de relleno. El texto = se codifica como PQ==. Zg se acepta; Zg= y A se rechazan.",
+      "btoa(\"é\") produce Latin-1, no UTF-8. Los acentos compuestos y descompuestos difieren en bytes. La prueba larga compara el texto completo."
+    ],
+    "steps": [
+      "Ejecutar en mi navegador. SGVsbG8= → Hello; /w== → FF (UTF-8: error); AP8BgA== → 00 ff 01 80 (.txt → file).",
+      "Ejecutar en mi navegador. 한글 → UTF-8 → 7ZWc6riA; 한글 → CP949 → x9Gx2w==; x9Gx2w== → UTF-8: error.",
+      "Ejecutar en mi navegador. new URLSearchParams(\"v=8J+YgA==\").get(\"v\"); URLSearchParams.set(\"v\", \"8J+YgA==\").",
+      "Ejecutar en mi navegador. f → Zg==; fo → Zm8=; foo → Zm9v; = → PQ==; Zg= → error.",
+      "Ejecutar en mi navegador. btoa(\"é\") → 6Q==; utf8ToBase64(\"é\") → w6k=; utf8ToBase64(\"e\\u0301\") → ZcyB."
+    ],
+    "method": "Las entradas públicas y fijas se ejecutan con los códecs de archivos y caracteres de la herramienta y las API del navegador. Los resultados esperados son visibles sin JavaScript; el botón muestra la ejecución local. No se suben datos.",
+    "limits": "Verificado el 2026-10-21. Se comprueban muestras pequeñas y un texto de 100.000 caracteres; no es una prueba de velocidad. El archivo de cuatro bytes es sintético, no PNG ni PDF. La igualdad SHA-256 no demuestra que un archivo sea seguro. El navegador puede afectar a los resultados."
+  },
+  "pt-BR": {
+    "ui": [
+      "Experimentos verificáveis",
+      "Executar no meu navegador",
+      "Entrada / operação",
+      "Resultado esperado",
+      "Resultado no navegador",
+      "Não executado",
+      "Passou",
+      "Falha na verificação",
+      "Executando…",
+      "Erro (rejeição esperada)",
+      "Como reproduzir",
+      "Interpretação",
+      "Escopo e limites",
+      "Escolha um guia",
+      "Método de verificação",
+      "Revisado"
+    ],
+    "scopes": [
+      "Identifique se a falha está na sintaxe Base64, na leitura do texto ou na restauração do arquivo.",
+      "Compare os bytes do mesmo texto em UTF-8 e CP949; o idioma do site não determina a codificação de origem.",
+      "Acompanhe um valor Base64 através de uma consulta URL.",
+      "Calcule o preenchimento pelos bytes e identifique terminações incompletas.",
+      "Implemente Unicode em JavaScript e veja quando btoa gera bytes diferentes de UTF-8."
+    ],
+    "findings": [
+      "FF é um byte binário válido, mas não texto UTF-8 válido. O arquivo de quatro bytes mantém o mesmo SHA-256 após a restauração.",
+      "한글 ocupa seis bytes em UTF-8 e quatro em CP949. Uma codificação errada pode causar erro ou gerar CafÃ© sem erro.",
+      "Uma consulta concatenada converte + em espaço. URLSearchParams.set() preserva o valor durante a serialização.",
+      "f, fo e foo precisam de dois, um e zero caracteres de preenchimento. O texto = vira PQ==. Zg é aceito; Zg= e A são rejeitados.",
+      "btoa(\"é\") produz Latin-1, não UTF-8. Acentos compostos e decompostos têm bytes diferentes. O teste longo compara o texto completo."
+    ],
+    "steps": [
+      "Executar no meu navegador. SGVsbG8= → Hello; /w== → FF (UTF-8: error); AP8BgA== → 00 ff 01 80 (.txt → file).",
+      "Executar no meu navegador. 한글 → UTF-8 → 7ZWc6riA; 한글 → CP949 → x9Gx2w==; x9Gx2w== → UTF-8: error.",
+      "Executar no meu navegador. new URLSearchParams(\"v=8J+YgA==\").get(\"v\"); URLSearchParams.set(\"v\", \"8J+YgA==\").",
+      "Executar no meu navegador. f → Zg==; fo → Zm8=; foo → Zm9v; = → PQ==; Zg= → error.",
+      "Executar no meu navegador. btoa(\"é\") → 6Q==; utf8ToBase64(\"é\") → w6k=; utf8ToBase64(\"e\\u0301\") → ZcyB."
+    ],
+    "method": "As entradas públicas e fixas usam os mesmos codecs de arquivos e caracteres da ferramenta e as APIs do navegador. Os resultados esperados aparecem sem JavaScript; o botão executa os testes localmente. Nenhum dado é enviado.",
+    "limits": "Verificado em 2026-10-21. Amostras pequenas e um texto de 100.000 caracteres verificam correção, não velocidade. O arquivo de quatro bytes é sintético, não PNG nem PDF. SHA-256 igual não comprova que um arquivo é seguro. O navegador pode afetar os resultados."
+  },
+  "de": {
+    "ui": [
+      "Nachprüfbare Experimente",
+      "Im Browser prüfen",
+      "Eingabe / Operation",
+      "Erwartetes Ergebnis",
+      "Browser-Ergebnis",
+      "Nicht ausgeführt",
+      "Bestanden",
+      "Prüfung fehlgeschlagen",
+      "Prüfung läuft…",
+      "Fehler (erwartete Ablehnung)",
+      "Reproduzieren",
+      "Auswertung",
+      "Umfang und Grenzen",
+      "Passende Anleitung wählen",
+      "Prüfmethode",
+      "Geprüft"
+    ],
+    "scopes": [
+      "Unterscheiden Sie Base64-Syntaxfehler, Textinterpretation und Dateiwiederherstellung.",
+      "Vergleichen Sie denselben Text als UTF-8- und CP949-Bytes. Die Seitensprache bestimmt nicht die Quellkodierung.",
+      "Verfolgen Sie einen Base64-Wert durch eine URL-Abfrage.",
+      "Berechnen Sie Padding aus Byte-Gruppen und prüfen Sie unvollständige Enden.",
+      "Implementieren Sie Unicode in JavaScript und prüfen Sie, wann btoa andere Bytes als UTF-8 liefert."
+    ],
+    "findings": [
+      "FF ist ein gültiges Binärbyte, aber kein gültiger UTF-8-Text. Die Vier-Byte-Datei behält nach der Wiederherstellung denselben SHA-256.",
+      "한글 benötigt sechs UTF-8-Bytes und vier CP949-Bytes. Eine falsche Kodierung kann einen Fehler oder unbemerkt CafÃ© ergeben.",
+      "Eine unverändert angehängte Abfrage wandelt + in ein Leerzeichen um. URLSearchParams.set() erhält den ursprünglichen Wert.",
+      "f, fo und foo benötigen zwei, ein und kein Padding-Zeichen. Der Text = ergibt PQ==. Zg wird akzeptiert; Zg= und A werden abgelehnt.",
+      "btoa(\"é\") erzeugt Latin-1 statt UTF-8. Zusammengesetzte und zerlegte Akzente haben unterschiedliche Bytes. Der lange Test vergleicht den vollständigen Text."
+    ],
+    "steps": [
+      "Im Browser prüfen. SGVsbG8= → Hello; /w== → FF (UTF-8: error); AP8BgA== → 00 ff 01 80 (.txt → file).",
+      "Im Browser prüfen. 한글 → UTF-8 → 7ZWc6riA; 한글 → CP949 → x9Gx2w==; x9Gx2w== → UTF-8: error.",
+      "Im Browser prüfen. new URLSearchParams(\"v=8J+YgA==\").get(\"v\"); URLSearchParams.set(\"v\", \"8J+YgA==\").",
+      "Im Browser prüfen. f → Zg==; fo → Zm8=; foo → Zm9v; = → PQ==; Zg= → error.",
+      "Im Browser prüfen. btoa(\"é\") → 6Q==; utf8ToBase64(\"é\") → w6k=; utf8ToBase64(\"e\\u0301\") → ZcyB."
+    ],
+    "method": "Die festen öffentlichen Eingaben nutzen dieselben Datei- und Zeichen-Codecs wie das Werkzeug sowie Browser-APIs. Erwartete Ergebnisse sind ohne JavaScript lesbar; die Schaltfläche prüft lokal. Es werden keine Daten hochgeladen.",
+    "limits": "Geprüft am 2026-10-21. Kleine Beispiele und ein Text mit 100.000 Zeichen prüfen Korrektheit, nicht Geschwindigkeit. Die Vier-Byte-Datei ist synthetisch, keine PNG- oder PDF-Datei. Gleiche SHA-256-Werte beweisen keine Dateisicherheit. Browserunterstützung kann Ergebnisse beeinflussen."
+  },
+  "ja": {
+    "ui": [
+      "再現できる検証例",
+      "このブラウザーで検証",
+      "入力 / 操作",
+      "期待する結果",
+      "ブラウザーの結果",
+      "未実行",
+      "成功",
+      "検証失敗",
+      "検証中…",
+      "エラー（想定した拒否）",
+      "再現手順",
+      "結果の読み方",
+      "検証範囲と限界",
+      "問題に合うガイド",
+      "検証方法",
+      "確認日"
+    ],
+    "scopes": [
+      "Base64の形式、文字の解釈、ファイル復元のどの段階で失敗したかを切り分けます。",
+      "同じ文字列のUTF-8とCP949のバイトを比較します。ページの言語から元の文字コードは判別できません。",
+      "Base64の値をURLのクエリーに入れ、取り出す過程を確認します。",
+      "バイトのまとまりからパディング数を求め、不完全な末尾を判定します。",
+      "JavaScriptでUnicodeを変換し、btoaが成功してもUTF-8にならない例を確認します。"
+    ],
+    "findings": [
+      "FFは正しいバイナリの1バイトですが、有効なUTF-8テキストではありません。4バイトのファイルは復元前後でSHA-256が一致します。",
+      "한글はUTF-8で6バイト、CP949で4バイトです。文字コードを誤るとエラーになる場合も、CafÃ©のようにエラーなく文字化けする場合もあります。",
+      "クエリーを直接連結すると+が空白になります。URLSearchParams.set()を使えばシリアライズ後も元の値が保たれます。",
+      "f、fo、fooのパディングは2個、1個、0個です。元の文字=はPQ==になります。Zgは受理し、Zg=とAは拒否します。",
+      "btoa(\"é\")はUTF-8ではなくLatin-1になります。見た目が同じ合成済み文字と結合文字でもバイトは異なります。長い入力は全文一致も検証します。"
+    ],
+    "steps": [
+      "このブラウザーで検証. SGVsbG8= → Hello; /w== → FF (UTF-8: error); AP8BgA== → 00 ff 01 80 (.txt → file).",
+      "このブラウザーで検証. 한글 → UTF-8 → 7ZWc6riA; 한글 → CP949 → x9Gx2w==; x9Gx2w== → UTF-8: error.",
+      "このブラウザーで検証. new URLSearchParams(\"v=8J+YgA==\").get(\"v\"); URLSearchParams.set(\"v\", \"8J+YgA==\").",
+      "このブラウザーで検証. f → Zg==; fo → Zm8=; foo → Zm9v; = → PQ==; Zg= → error.",
+      "このブラウザーで検証. btoa(\"é\") → 6Q==; utf8ToBase64(\"é\") → w6k=; utf8ToBase64(\"e\\u0301\") → ZcyB."
+    ],
+    "method": "公開用の固定入力を、変換ツールと同じファイル・文字コードの処理系およびブラウザーAPIで検証します。期待値はJavaScriptなしでも読めます。ボタンは端末内で実行し、データをアップロードしません。",
+    "limits": "2026-10-21確認。小さな入力と100,000文字の例で正確さを調べ、速度は測りません。4バイトのファイルは合成データでPNGやPDFではありません。SHA-256の一致は安全性を保証しません。ブラウザーの対応状況で結果が変わる場合があります。"
+  },
+  "zh-CN": {
+    "ui": [
+      "可复现的验证案例",
+      "在当前浏览器中验证",
+      "输入 / 操作",
+      "预期结果",
+      "浏览器结果",
+      "尚未运行",
+      "通过",
+      "验证失败",
+      "验证中…",
+      "错误（预期拒绝）",
+      "复现步骤",
+      "结果解释",
+      "验证范围与限制",
+      "按问题选择指南",
+      "验证方法",
+      "核验日期"
+    ],
+    "scopes": [
+      "区分Base64格式错误、文本解释错误和文件还原问题。",
+      "比较相同文本在UTF-8和CP949中的字节。网站语言无法确定原始编码。",
+      "跟踪Base64值经过URL查询参数的过程。",
+      "从字节分组计算填充，并识别不完整的结尾。",
+      "用JavaScript处理Unicode，检查btoa成功却未生成UTF-8的情况。"
+    ],
+    "findings": [
+      "FF是有效的二进制字节，但不是有效的UTF-8文本。四字节文件还原前后的SHA-256一致。",
+      "한글在UTF-8中为六字节，在CP949中为四字节。编码选错可能报错，也可能无错误地显示为CafÃ©。",
+      "直接拼接查询字符串会把+转换为空格。用URLSearchParams.set()可以在序列化前后保留原值。",
+      "f、fo、foo分别需要两个、一个、零个填充字符。原文=编码为PQ==。Zg被接受，Zg=和A被拒绝。",
+      "btoa(\"é\")产生Latin-1而非UTF-8。外观相同的预组合和分解重音字符也有不同字节。长输入测试比较完整原文。"
+    ],
+    "steps": [
+      "在当前浏览器中验证. SGVsbG8= → Hello; /w== → FF (UTF-8: error); AP8BgA== → 00 ff 01 80 (.txt → file).",
+      "在当前浏览器中验证. 한글 → UTF-8 → 7ZWc6riA; 한글 → CP949 → x9Gx2w==; x9Gx2w== → UTF-8: error.",
+      "在当前浏览器中验证. new URLSearchParams(\"v=8J+YgA==\").get(\"v\"); URLSearchParams.set(\"v\", \"8J+YgA==\").",
+      "在当前浏览器中验证. f → Zg==; fo → Zm8=; foo → Zm9v; = → PQ==; Zg= → error.",
+      "在当前浏览器中验证. btoa(\"é\") → 6Q==; utf8ToBase64(\"é\") → w6k=; utf8ToBase64(\"e\\u0301\") → ZcyB."
+    ],
+    "method": "固定的公开输入使用与转换工具相同的文件和字符编解码器及浏览器API。无需JavaScript也能阅读预期结果；按钮在本地运行验证，不上传数据。",
+    "limits": "2026-10-21核验。小样本和100,000字符输入用于验证正确性，不测试速度。四字节文件是合成数据，并非PNG或PDF。SHA-256一致不代表文件安全。结果可能受浏览器支持影响。"
+  },
+  "fr": {
+    "ui": [
+      "Expériences reproductibles",
+      "Vérifier dans mon navigateur",
+      "Entrée / opération",
+      "Résultat attendu",
+      "Résultat du navigateur",
+      "Non exécuté",
+      "Réussi",
+      "Échec de vérification",
+      "Vérification…",
+      "Erreur (rejet attendu)",
+      "Reproduire",
+      "Interprétation",
+      "Portée et limites",
+      "Choisir un guide",
+      "Méthode de vérification",
+      "Vérifié"
+    ],
+    "scopes": [
+      "Distinguez les erreurs de syntaxe Base64, de lecture du texte et de restauration de fichiers.",
+      "Comparez les octets du même texte en UTF-8 et CP949. La langue du site ne détermine pas son encodage source.",
+      "Suivez une valeur Base64 dans une chaîne de requête URL.",
+      "Calculez le remplissage par groupes d’octets et repérez les fins incomplètes.",
+      "Implémentez Unicode en JavaScript et vérifiez quand btoa produit autre chose que de l’UTF-8."
+    ],
+    "findings": [
+      "FF est un octet binaire valide, mais pas un texte UTF-8 valide. Le fichier de quatre octets conserve son SHA-256 après restauration.",
+      "한글 occupe six octets en UTF-8 et quatre en CP949. Un encodage incorrect peut échouer ou produire CafÃ© sans erreur.",
+      "Une requête concaténée convertit + en espace. URLSearchParams.set() conserve la valeur initiale après sérialisation.",
+      "f, fo et foo nécessitent deux, un et zéro caractères de remplissage. Le texte = devient PQ==. Zg est accepté ; Zg= et A sont rejetés.",
+      "btoa(\"é\") produit du Latin-1, pas de l’UTF-8. Les accents composés et décomposés ont des octets différents. Le test long compare tout le texte."
+    ],
+    "steps": [
+      "Vérifier dans mon navigateur. SGVsbG8= → Hello; /w== → FF (UTF-8: error); AP8BgA== → 00 ff 01 80 (.txt → file).",
+      "Vérifier dans mon navigateur. 한글 → UTF-8 → 7ZWc6riA; 한글 → CP949 → x9Gx2w==; x9Gx2w== → UTF-8: error.",
+      "Vérifier dans mon navigateur. new URLSearchParams(\"v=8J+YgA==\").get(\"v\"); URLSearchParams.set(\"v\", \"8J+YgA==\").",
+      "Vérifier dans mon navigateur. f → Zg==; fo → Zm8=; foo → Zm9v; = → PQ==; Zg= → error.",
+      "Vérifier dans mon navigateur. btoa(\"é\") → 6Q==; utf8ToBase64(\"é\") → w6k=; utf8ToBase64(\"e\\u0301\") → ZcyB."
+    ],
+    "method": "Les entrées publiques fixes utilisent les mêmes codecs de fichiers et de caractères que l’outil, ainsi que les API du navigateur. Les résultats attendus sont lisibles sans JavaScript ; le bouton vérifie localement. Aucune donnée n’est envoyée.",
+    "limits": "Vérifié le 2026-10-21. Petits échantillons et texte de 100 000 caractères vérifient la correction, pas la vitesse. Le fichier de quatre octets est synthétique, ni PNG ni PDF. Un SHA-256 identique ne prouve pas qu’un fichier est sûr. Le navigateur peut influencer les résultats."
+  },
+  "it": {
+    "ui": [
+      "Esperimenti riproducibili",
+      "Verifica nel mio browser",
+      "Input / operazione",
+      "Risultato atteso",
+      "Risultato del browser",
+      "Non eseguito",
+      "Superato",
+      "Verifica fallita",
+      "Verifica in corso…",
+      "Errore (rifiuto previsto)",
+      "Come riprodurre",
+      "Interpretazione",
+      "Ambito e limiti",
+      "Scegli una guida",
+      "Metodo di verifica",
+      "Verificato"
+    ],
+    "scopes": [
+      "Distingui errori di sintassi Base64, interpretazione del testo e ripristino dei file.",
+      "Confronta i byte dello stesso testo in UTF-8 e CP949. La lingua del sito non determina la codifica originale.",
+      "Segui un valore Base64 attraverso una query URL.",
+      "Calcola il padding dai gruppi di byte e individua le terminazioni incomplete.",
+      "Implementa Unicode in JavaScript e verifica quando btoa produce byte diversi da UTF-8."
+    ],
+    "findings": [
+      "FF è un byte binario valido, ma non testo UTF-8 valido. Il file di quattro byte mantiene lo stesso SHA-256 dopo il ripristino.",
+      "한글 occupa sei byte in UTF-8 e quattro in CP949. Una codifica errata può fallire o produrre CafÃ© senza errori.",
+      "Una query concatenata converte + in spazio. URLSearchParams.set() conserva il valore originale dopo la serializzazione.",
+      "f, fo e foo richiedono due, uno e zero caratteri di padding. Il testo = diventa PQ==. Zg è accettato; Zg= e A sono rifiutati.",
+      "btoa(\"é\") produce Latin-1, non UTF-8. Accenti composti e decomposti hanno byte diversi. Il test lungo confronta tutto il testo."
+    ],
+    "steps": [
+      "Verifica nel mio browser. SGVsbG8= → Hello; /w== → FF (UTF-8: error); AP8BgA== → 00 ff 01 80 (.txt → file).",
+      "Verifica nel mio browser. 한글 → UTF-8 → 7ZWc6riA; 한글 → CP949 → x9Gx2w==; x9Gx2w== → UTF-8: error.",
+      "Verifica nel mio browser. new URLSearchParams(\"v=8J+YgA==\").get(\"v\"); URLSearchParams.set(\"v\", \"8J+YgA==\").",
+      "Verifica nel mio browser. f → Zg==; fo → Zm8=; foo → Zm9v; = → PQ==; Zg= → error.",
+      "Verifica nel mio browser. btoa(\"é\") → 6Q==; utf8ToBase64(\"é\") → w6k=; utf8ToBase64(\"e\\u0301\") → ZcyB."
+    ],
+    "method": "Gli input pubblici fissi usano gli stessi codec di file e caratteri dello strumento e le API del browser. I risultati attesi si leggono senza JavaScript; il pulsante verifica localmente. Nessun dato viene caricato.",
+    "limits": "Verificato il 2026-10-21. Piccoli campioni e un testo di 100.000 caratteri verificano la correttezza, non la velocità. Il file di quattro byte è sintetico, non PNG o PDF. SHA-256 uguali non dimostrano la sicurezza del file. Il supporto del browser può influire."
+  },
+  "nl": {
+    "ui": [
+      "Reproduceerbare proeven",
+      "Controleren in mijn browser",
+      "Invoer / bewerking",
+      "Verwacht resultaat",
+      "Browserresultaat",
+      "Niet uitgevoerd",
+      "Geslaagd",
+      "Controle mislukt",
+      "Bezig…",
+      "Fout (verwachte afwijzing)",
+      "Reproduceren",
+      "Uitleg van resultaten",
+      "Bereik en beperkingen",
+      "Kies een handleiding",
+      "Controlemethode",
+      "Gecontroleerd"
+    ],
+    "scopes": [
+      "Onderscheid fouten in Base64-syntaxis, tekstinterpretatie en bestandsherstel.",
+      "Vergelijk dezelfde tekst als UTF-8- en CP949-bytes. De taal van de site bepaalt de oorspronkelijke codering niet.",
+      "Volg een Base64-waarde door een URL-query.",
+      "Bereken padding uit bytegroepen en herken onvolledige eindes.",
+      "Implementeer Unicode in JavaScript en controleer wanneer btoa andere bytes dan UTF-8 geeft."
+    ],
+    "findings": [
+      "FF is een geldige binaire byte, maar geen geldige UTF-8-tekst. Het bestand van vier bytes behoudt na herstel dezelfde SHA-256.",
+      "한글 is zes bytes in UTF-8 en vier in CP949. Een verkeerde codering kan mislukken of zonder fout CafÃ© opleveren.",
+      "Een direct samengestelde query verandert + in een spatie. URLSearchParams.set() bewaart de oorspronkelijke waarde na serialisatie.",
+      "f, fo en foo vereisen twee, één en nul paddingtekens. De tekst = wordt PQ==. Zg wordt geaccepteerd; Zg= en A worden afgewezen.",
+      "btoa(\"é\") geeft Latin-1 in plaats van UTF-8. Samengestelde en ontlede accenten hebben andere bytes. De lange test vergelijkt de volledige tekst."
+    ],
+    "steps": [
+      "Controleren in mijn browser. SGVsbG8= → Hello; /w== → FF (UTF-8: error); AP8BgA== → 00 ff 01 80 (.txt → file).",
+      "Controleren in mijn browser. 한글 → UTF-8 → 7ZWc6riA; 한글 → CP949 → x9Gx2w==; x9Gx2w== → UTF-8: error.",
+      "Controleren in mijn browser. new URLSearchParams(\"v=8J+YgA==\").get(\"v\"); URLSearchParams.set(\"v\", \"8J+YgA==\").",
+      "Controleren in mijn browser. f → Zg==; fo → Zm8=; foo → Zm9v; = → PQ==; Zg= → error.",
+      "Controleren in mijn browser. btoa(\"é\") → 6Q==; utf8ToBase64(\"é\") → w6k=; utf8ToBase64(\"e\\u0301\") → ZcyB."
+    ],
+    "method": "Vaste openbare invoer gebruikt dezelfde bestands- en tekencodecs als het hulpmiddel en browser-API’s. Verwachte resultaten zijn zonder JavaScript leesbaar; de knop controleert lokaal. Er worden geen gegevens geüpload.",
+    "limits": "Gecontroleerd op 2026-10-21. Kleine voorbeelden en een tekst van 100.000 tekens testen correctheid, niet snelheid. Het bestand van vier bytes is synthetisch, geen PNG of PDF. Gelijke SHA-256 bewijst geen bestandsveiligheid. Browserondersteuning kan resultaten beïnvloeden."
+  },
+  "hi": {
+    "ui": [
+      "दोहराए जा सकने वाले परीक्षण",
+      "इस ब्राउज़र में जाँचें",
+      "इनपुट / क्रिया",
+      "अपेक्षित परिणाम",
+      "ब्राउज़र का परिणाम",
+      "अभी नहीं चलाया",
+      "सफल",
+      "जाँच विफल",
+      "जाँच जारी…",
+      "त्रुटि (अपेक्षित अस्वीकृति)",
+      "दोहराने का तरीका",
+      "परिणामों का अर्थ",
+      "दायरा और सीमाएँ",
+      "समस्या के अनुसार गाइड चुनें",
+      "सत्यापन विधि",
+      "जाँच की तिथि"
+    ],
+    "scopes": [
+      "पहचानें कि त्रुटि Base64 प्रारूप, टेक्स्ट पढ़ने या फ़ाइल वापस पाने के चरण में है।",
+      "एक ही टेक्स्ट के UTF-8 और CP949 बाइट की तुलना करें। साइट की भाषा मूल एन्कोडिंग नहीं बताती।",
+      "URL क्वेरी से गुजरते हुए Base64 मान को देखें।",
+      "बाइट समूहों से पैडिंग निकालें और अधूरे अंत पहचानें।",
+      "JavaScript में Unicode बदलें और देखें कि btoa सफल होने पर भी UTF-8 से अलग बाइट कब देता है।"
+    ],
+    "findings": [
+      "FF मान्य बाइनरी बाइट है, पर मान्य UTF-8 टेक्स्ट नहीं। चार बाइट की फ़ाइल वापस पाने पर SHA-256 समान रहता है।",
+      "한글 UTF-8 में छह और CP949 में चार बाइट लेता है। गलत एन्कोडिंग त्रुटि दे सकती है या बिना त्रुटि के CafÃ© दिखा सकती है।",
+      "सीधे जोड़ी गई क्वेरी + को स्पेस बना देती है। URLSearchParams.set() क्रमबद्ध करने के बाद भी मूल मान रखता है।",
+      "f, fo और foo में दो, एक और शून्य पैडिंग चिह्न लगते हैं। मूल = का रूप PQ== है। Zg स्वीकार होता है; Zg= और A अस्वीकार होते हैं।",
+      "btoa(\"é\") UTF-8 नहीं, Latin-1 देता है। संयुक्त और विघटित उच्चारण चिह्नों के बाइट अलग हैं। लंबा परीक्षण पूरे टेक्स्ट की समानता जाँचता है।"
+    ],
+    "steps": [
+      "इस ब्राउज़र में जाँचें. SGVsbG8= → Hello; /w== → FF (UTF-8: error); AP8BgA== → 00 ff 01 80 (.txt → file).",
+      "इस ब्राउज़र में जाँचें. 한글 → UTF-8 → 7ZWc6riA; 한글 → CP949 → x9Gx2w==; x9Gx2w== → UTF-8: error.",
+      "इस ब्राउज़र में जाँचें. new URLSearchParams(\"v=8J+YgA==\").get(\"v\"); URLSearchParams.set(\"v\", \"8J+YgA==\").",
+      "इस ब्राउज़र में जाँचें. f → Zg==; fo → Zm8=; foo → Zm9v; = → PQ==; Zg= → error.",
+      "इस ब्राउज़र में जाँचें. btoa(\"é\") → 6Q==; utf8ToBase64(\"é\") → w6k=; utf8ToBase64(\"e\\u0301\") → ZcyB."
+    ],
+    "method": "तय सार्वजनिक इनपुट टूल के उन्हीं फ़ाइल और कैरेक्टर कोडेक तथा ब्राउज़र API से जाँचे जाते हैं। अपेक्षित परिणाम JavaScript के बिना भी पढ़ सकते हैं; बटन स्थानीय जाँच चलाता है। डेटा अपलोड नहीं होता।",
+    "limits": "2026-10-21 को जाँचा गया। छोटे नमूने और 100,000 अक्षर का टेक्स्ट शुद्धता जाँचते हैं, गति नहीं। चार बाइट की फ़ाइल कृत्रिम डेटा है, PNG या PDF नहीं। समान SHA-256 फ़ाइल की सुरक्षा सिद्ध नहीं करता। ब्राउज़र समर्थन से परिणाम बदल सकते हैं।"
+  },
+  "ru": {
+    "ui": [
+      "Воспроизводимые проверки",
+      "Проверить в браузере",
+      "Ввод / операция",
+      "Ожидаемый результат",
+      "Результат браузера",
+      "Не запущено",
+      "Пройдено",
+      "Проверка не пройдена",
+      "Проверка…",
+      "Ошибка (ожидаемый отказ)",
+      "Как воспроизвести",
+      "Разбор результатов",
+      "Область и ограничения",
+      "Выбрать руководство",
+      "Метод проверки",
+      "Проверено"
+    ],
+    "scopes": [
+      "Различайте ошибки синтаксиса Base64, интерпретации текста и восстановления файлов.",
+      "Сравните байты одного текста в UTF-8 и CP949. Язык сайта не определяет исходную кодировку.",
+      "Проследите значение Base64 при передаче через URL-запрос.",
+      "Рассчитайте заполнение по группам байтов и найдите неполные окончания.",
+      "Реализуйте Unicode в JavaScript и проверьте, когда успешный btoa даёт байты не в UTF-8."
+    ],
+    "findings": [
+      "FF — допустимый двоичный байт, но не допустимый текст UTF-8. Четырёхбайтовый файл после восстановления сохраняет SHA-256.",
+      "한글 занимает шесть байтов в UTF-8 и четыре в CP949. Ошибочная кодировка может вызвать ошибку или дать CafÃ© без ошибки.",
+      "При разборе запроса, составленного конкатенацией, + становится пробелом. URLSearchParams.set() сохраняет исходное значение после сериализации.",
+      "f, fo и foo требуют два, один и ноль знаков заполнения. Исходный текст = превращается в PQ==. Zg принимается; Zg= и A отклоняются.",
+      "btoa(\"é\") выдаёт Latin-1, а не UTF-8. Составные и разложенные акценты имеют разные байты. Длинный тест сравнивает весь текст."
+    ],
+    "steps": [
+      "Проверить в браузере. SGVsbG8= → Hello; /w== → FF (UTF-8: error); AP8BgA== → 00 ff 01 80 (.txt → file).",
+      "Проверить в браузере. 한글 → UTF-8 → 7ZWc6riA; 한글 → CP949 → x9Gx2w==; x9Gx2w== → UTF-8: error.",
+      "Проверить в браузере. new URLSearchParams(\"v=8J+YgA==\").get(\"v\"); URLSearchParams.set(\"v\", \"8J+YgA==\").",
+      "Проверить в браузере. f → Zg==; fo → Zm8=; foo → Zm9v; = → PQ==; Zg= → error.",
+      "Проверить в браузере. btoa(\"é\") → 6Q==; utf8ToBase64(\"é\") → w6k=; utf8ToBase64(\"e\\u0301\") → ZcyB."
+    ],
+    "method": "Фиксированные открытые примеры используют те же файловые и текстовые кодеки, что и инструмент, и API браузера. Ожидаемые результаты доступны без JavaScript; кнопка выполняет проверку локально. Данные не загружаются.",
+    "limits": "Проверено 2026-10-21. Небольшие примеры и текст из 100 000 символов проверяют корректность, не скорость. Четырёхбайтовый файл синтетический, не PNG и не PDF. Совпадение SHA-256 не доказывает безопасность файла. Поддержка браузера может повлиять на результаты."
+  }
+}

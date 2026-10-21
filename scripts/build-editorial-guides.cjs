@@ -1,0 +1,86 @@
+// Final editorial pass: preserve URLs, give each guide one job, publish reproducible evidence.
+const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+const root = path.resolve(__dirname, '..');
+const evidence = require('../content/guide-evidence.json');
+const sandbox = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'guide-cases.js'), 'utf8'), sandbox);
+const fixtures = sandbox.decodexGuideCases.cases;
+const keys = ['base64-errors', 'base64-korean', 'base64url', 'base64-padding', 'javascript-base64'];
+const groups = ['errors', 'charset', 'url', 'padding', 'javascript'];
+const date = '2026-10-21';
+const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const directory = lang => lang === 'en' ? '' : lang.toLowerCase() + '/';
+const url = (lang, file) => 'https://decodex.fyi/' + directory(lang) + file;
+const extra = {
+ en: [
+  [['Start with a known-good value','Paste SGVsbG8= into the text decoder. If Hello appears, the basic conversion works. Test the failing value separately. A rejected Zg= is a syntax error; /w== has valid Base64 syntax but its restored FF byte is not valid UTF-8. These failures need different fixes.'],['Choose text decoding or file decoding','For text, select the original character encoding. For an image, PDF or other binary file, save the Base64 value in a text file and use File decoding. The text output is not a file preview. Our synthetic fixture below deliberately includes 00 and FF to detect accidental text conversions that would damage binary data.'],['Check what happened before the decoder','Copy only the value from JSON, without quotes. The text decoder needs the portion after the comma in a data URL; File decoding also accepts a complete Base64 data URL. Percent escapes belong to URL decoding. A truncated payload cannot be recovered merely by adding padding. Follow the URL transport guide when a value works locally but fails after transmission.']],
+  [['Reproduce the same word with different source encodings','Enter 한글 in the encoder. UTF-8 produces 7ZWc6riA; EUC-KR / CP949 produces x9Gx2w==. The experiment below displays the actual byte sequences before encoding. These values represent the same word, not interchangeable byte streams. Match the decoder to the encoding used by the sender.'],['An error-free result can still be wrong','Decoding UTF-8 bytes for Café as Windows-1252 gives CafÃ©. No Base64 character has been lost: the error is the interpretation of the bytes. Repeatedly re-encoding the garbled result makes diagnosis harder. Obtain the original bytes and a known word from the source before choosing an encoding.'],['Know what an encoding cannot represent','CP949 cannot represent 😀. Decodex rejects this conversion instead of silently substituting a question mark. UTF-8 supports the example. An encoding selector does not translate a language, identify a file format or reliably detect the source encoding. Use JavaScript’s explicit UTF-8 pipeline when implementing the same behavior in your application.']]
+ ],
+ ko: [
+  [['정상 값으로 변환 단계부터 구분하기','텍스트 디코더에 SGVsbG8=를 넣어 Hello가 나오는지 확인하세요. 정상 값과 실패한 값을 따로 비교합니다. Zg=는 Base64 형식 오류이고, /w==는 Base64 자체는 정상이지만 복원한 FF 바이트를 UTF-8로 읽을 수 없는 경우입니다. 두 오류를 같은 방식으로 고치면 원인을 놓치기 쉽습니다.'],['텍스트 디코딩과 파일 디코딩 선택하기','문자열이 목적이면 원본 문자 인코딩을 선택합니다. 이미지·PDF 등 원본 파일이 목적이면 Base64를 텍스트 파일로 저장해 파일 디코딩 영역에서 복원하세요. 텍스트 결과 창은 파일 미리보기가 아닙니다. 아래 합성 예제에는 00과 FF를 넣어, 바이너리를 잘못 텍스트로 처리할 때 생기는 바이트 손실을 확인합니다.'],['디코더에 넣기 전의 포장과 전송 확인하기','JSON에서는 따옴표를 제외한 값만 복사하세요. 텍스트 디코더에는 data URL의 쉼표 뒤 부분을 넣고, 파일 디코딩에는 Base64 data URL 전체도 넣을 수 있습니다. 퍼센트 이스케이프는 먼저 URL 디코딩을 해야 합니다. 잘린 본문은 패딩만 추가해 복구할 수 없습니다. 로컬에서는 되는데 전송 후 실패한다면 URL 전송 가이드를 확인하세요.']],
+  [['같은 한글을 서로 다른 인코딩으로 만들기','인코더에 한글을 입력하세요. UTF-8에서는 7ZWc6riA, EUC-KR / CP949에서는 x9Gx2w==가 나옵니다. 아래 실험은 Base64 변환 전의 실제 바이트도 보여 줍니다. 같은 문장을 표현하지만 바이트가 다르므로, 받는 쪽은 보낸 쪽의 인코딩과 일치시켜야 합니다.'],['오류가 없는데 글자가 깨지는 경우','Café의 UTF-8 바이트를 Windows-1252로 읽으면 CafÃ©가 됩니다. Base64 문자가 사라진 것이 아니라 복원한 바이트를 잘못 해석한 것입니다. 깨진 글자를 다시 인코딩하는 작업을 반복하면 진단이 더 어려워집니다. 원본 바이트와 원문에서 아는 단어를 확보한 뒤 인코딩을 비교하세요.'],['표현할 수 없는 문자를 확인하기','CP949는 😀를 표현하지 못합니다. Decodex는 물음표로 조용히 바꾸는 대신 변환을 거부하고, UTF-8은 해당 문자를 처리합니다. 문자 인코딩 선택은 번역이나 파일 형식 판별이 아니며 원본 인코딩도 자동으로 알아내지 못합니다. 직접 구현하려면 JavaScript 가이드의 명시적인 UTF-8 변환 순서를 사용하세요.']]
+ ]
+};
+const sourceLinks = [
+ ['RFC 4648','https://www.rfc-editor.org/rfc/rfc4648'],
+ ['MDN · TextDecoder','https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder'],
+ ['MDN · URLSearchParams','https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams'],
+ ['MDN · btoa','https://developer.mozilla.org/en-US/docs/Web/API/Window/btoa'],
+ ['MDN · SHA-256 / digest','https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest']
+];
+for (const [lang, data] of Object.entries(evidence)) {
+ const dir = directory(lang), L = data.ui;
+ const files = Object.fromEntries(keys.map(key => [key, fs.readFileSync(path.join(root, dir, key + '.html'), 'utf8')]));
+ const articles = JSON.parse(fs.readFileSync(path.join(root, 'content', `guides-${lang}.json`), 'utf8'));
+ const hubPath = path.join(root, dir, 'guides.html');
+ const hub = fs.readFileSync(hubPath, 'utf8');
+ const hubTitle = hub.match(/<h1[^>]*>([^<]*)<\/h1>/)[1];
+ const titles = Object.fromEntries(keys.map(key => [key, files[key].match(/<h1[^>]*>([^<]*)<\/h1>/)[1]]));
+ const resources = exclude => `<section class="guide-resources" data-new-guides><h2>${esc(L[13])}</h2><div class="guide-grid">${keys.filter(key => key !== exclude).map(key => `<a class="guide-card" href="${key}.html"><h3>${titles[key]}</h3><p>${esc(data.scopes[keys.indexOf(key)])}</p></a>`).join('')}</div></section>`;
+ for (let i = 0; i < keys.length; i++) {
+  const key = keys[i], group = groups[i], file = files[key], page = key + '.html';
+  const title = articles[key]?.title || titles[key];
+  const description = data.scopes[i];
+  const existingSections = articles[key]?.sections || [];
+  // Remove repeated general explanations; examples and links now cover those concepts.
+  const keep = i === 2 ? [2,3,4] : i === 3 ? [0,2,4] : [0,1,4];
+  const sections = i < 2 ? (extra[lang]?.[i] || []) : existingSections.filter((_, n) => keep.includes(n));
+  const prose = sections.map(([h,p],n) => `<section id="detail-${n+1}"><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join('');
+  let head = file.match(/<head>([\s\S]*?)<\/head>/)[1]
+   .replace(/\s*<script src="\/(?:file-codec|charsets|guide-cases|guide-lab)\.js[^<]*<\/script>/g, '')
+   .replace(/\s*<link rel="stylesheet" href="\/guide-lab\.css[^"]*">/g, '')
+   .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
+   .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)} | Decodex</title>`)
+   .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*(">)/g, (_,a,b) => a + esc(description) + b)
+   .replace(/(<meta property="og:type" content=")[^"]*(">)/, '$1article$2');
+  const schema = [ {'@context':'https://schema.org','@type':'Article', headline:title, description, inLanguage:lang, mainEntityOfPage:url(lang,page), datePublished:'2026-10-03', dateModified:date, author:{'@type':'Person',name:'jinsu100',url:'https://github.com/jinsu100'},publisher:{'@type':'Organization',name:'Decodex',url:'https://decodex.fyi/'}}, {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Decodex',item:url(lang,'')},{'@type':'ListItem',position:2,name:hubTitle,item:url(lang,'guides.html')},{'@type':'ListItem',position:3,name:title,item:url(lang,page)}]} ];
+  head += `\n<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>\n<link rel="stylesheet" href="/guide-lab.css?v=20261021">\n`;
+  for (const src of ['file-codec.js','charsets.js','guide-cases.js','guide-lab.js']) head += `<script src="/${src}?v=20261021" defer></script>\n`;
+  const tests = fixtures.filter(c => c.group === group);
+  const operation = c => c.op === 'hash' ? 'SHA-256' : c.op === 'file' ? 'Base64 → bytes' : c.op === 'reject' ? 'Base64 → UTF-8' : '';
+  const lab = `<section id="verified-cases" class="guide-lab" data-guide-lab="${group}" data-running="${esc(L[8])}" data-pass="${esc(L[6])}" data-fail="${esc(L[7])}" data-rejected="${esc(L[9])}"><h2>${esc(L[0])}</h2><div class="article-table" tabindex="0" role="region" aria-label="${esc(L[0])}"><table><thead><tr><th scope="col">${esc(L[2])}</th><th scope="col">${esc(L[3])}</th><th scope="col">${esc(L[4])}</th></tr></thead><tbody>${tests.map(c => `<tr><th scope="row"><code>${esc(c.input)}</code>${operation(c) ? `<br><small>${operation(c)}</small>` : ''}</th><td><code>${esc(c.expected === 'error' ? L[9] : c.expected)}</code></td><td data-case="${c.id}">${esc(L[5])}</td></tr>`).join('')}</tbody></table></div><button type="button" class="primary-button" hidden>${esc(L[1])}</button><p role="status" aria-live="polite"></p></section>`;
+  const snippets = i === 4 ? `<pre class="article-code"><code>${esc(fs.readFileSync(path.join(root,'content/unicode-example.js'),'utf8'))}</code></pre>` : i === 2 ? `<pre class="article-code"><code>${esc('const p = new URLSearchParams();\np.set("v", "8J+YgA==");\nconsole.log(p.toString()); // v=8J%2BYgA%3D%3D\nconsole.log(new URLSearchParams(p.toString()).get("v")); // 8J+YgA==')}</code></pre>` : '';
+  const demo = i === 4 ? 'encode.html?example=unicode#converter' : i === 2 ? './?example=base64url#converter' : i === 3 ? './?example=padding#converter' : './?example=unicode#converter';
+  const notes = i === 0 ? [1,2] : i === 1 ? [0,4] : i === 2 ? [0,3] : i === 3 ? [0,2] : [1,0];
+  const main = `<main class="info-page" data-editorial-guide="${group}"><nav class="article-breadcrumb" aria-label="Decodex"><a href="./">Decodex</a> → <a href="guides.html">${hubTitle}</a></nav><section class="intro"><p class="eyebrow">DECODEX · BASE64</p><h1>${esc(title)}</h1><p class="description">${esc(description)}</p><p class="article-byline"><a href="https://github.com/jinsu100">jinsu100 · Decodex</a> · ${esc(L[15])}: <time datetime="${date}">${date}</time></p></section><article class="info-content"><nav class="article-tool-links" aria-label="Decodex"><a href="./">Base64 → Text</a><a href="encode.html">Text → Base64</a></nav><nav class="article-toc" aria-label="${esc(L[0])}"><a href="#verified-cases">${esc(L[0])}</a><a href="#interpretation">${esc(L[11])}</a><a href="#reproduce">${esc(L[10])}</a><a href="#method">${esc(L[14])}</a></nav>${prose}${lab}<section id="interpretation"><h2>${esc(L[11])}</h2><p>${esc(data.findings[i])}</p></section><section id="reproduce"><h2>${esc(L[10])}</h2><p>${esc(data.steps[i])}</p>${snippets}<p><a class="article-example" href="${demo}">Base64 →</a></p></section><section id="method"><h2>${esc(L[14])}</h2><p>${esc(data.method)}</p><p><a href="https://github.com/jinsu100/Decodex/blob/main/guide-cases.js">GitHub · guide-cases.js</a> · <a href="https://github.com/jinsu100/Decodex/blob/main/scripts/check-guide-evidence.cjs">GitHub · check-guide-evidence.cjs</a></p><h3>${esc(L[12])}</h3><p>${esc(data.limits)}</p></section><section class="article-references"><h2>${lang === 'ko' ? '참고 자료' : lang === 'en' ? 'References' : L[14]}</h2><ul>${sourceLinks.filter((_,n) => i === 0 ? [0,1,4].includes(n) : i === 1 ? [1,3].includes(n) : i === 2 ? [0,2].includes(n) : i === 3 ? n === 0 : [1,3].includes(n)).map(([label,href]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('')}</ul></section><nav aria-label="${esc(L[13])}">${notes.map(n => `<p><a href="${keys[n]}.html">${titles[keys[n]]}</a> — ${esc(data.scopes[n])}</p>`).join('')}</nav>${resources(key)}</article></main>`;
+  const header = file.match(/<header[\s\S]*?<\/header>/)[0], footer = file.match(/<footer[\s\S]*?<\/footer>/)[0];
+  fs.writeFileSync(path.join(root,dir,page), `<!DOCTYPE html>\n<html lang="${lang}"><head>${head}</head><body data-lang="${lang}">${header}${main}${footer}</body></html>\n`);
+ }
+ // Turn the index into a problem-based directory, rather than repeated introductions.
+ const hubMain = `<main class="info-page" data-guide-directory><section class="intro"><p class="eyebrow">DECODEX · BASE64</p><h1>${hubTitle}</h1><p class="description">${esc(L[13])}</p></section><article class="info-content">${resources('')}<h2>${esc(L[14])}</h2><p>${esc(data.method)}</p><p>${esc(data.limits)}</p><p><a href="./">Base64 → Text</a> · <a href="encode.html">Text → Base64</a></p></article></main>`;
+ fs.writeFileSync(hubPath, hub.replace(/<main\b[\s\S]*?<\/main>/, hubMain).replace(/\s*<link rel="stylesheet" href="\/guide-lab\.css[^"]*">/g,''));
+ for (const page of ['about.html','privacy.html','contact.html']) {
+  const file = path.join(root,dir,page);
+  fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace(/\s*<link rel="stylesheet" href="\/guide-lab\.css[^"]*">/g,''));
+ }
+ for (const page of ['index.html','encode.html']) {
+  const file = path.join(root, dir, page); let html = fs.readFileSync(file,'utf8');
+  html = html.replace(/\s*<nav class="guide-discovery"[\s\S]*?<\/nav>/g,'');
+  // Keep the inline usage instructions, link the long format explanations to their owners.
+  for (const paragraph of [articles.base64url.sections[0][1],articles['base64-padding'].sections[0][1]]) html = html.replace(`<p>${esc(paragraph)}</p>`,'');
+  const nav = `<nav class="guide-discovery" aria-label="${esc(L[13])}"><a href="guides.html">${esc(L[13])} →</a> · <a href="base64-errors.html">${titles['base64-errors']}</a> · <a href="base64-korean.html">${titles['base64-korean']}</a></nav>`;
+  html = html.replace(/(<form id="converter"[^>]*>)/,nav+'$1');
+  if (!html.includes('/guide-lab.css')) html = html.replace('</head>','<link rel="stylesheet" href="/guide-lab.css?v=20261021">\n</head>');
+  fs.writeFileSync(file,html);
+ }
+}
+console.log('Editorial pass: 60 focused guides, 27 reproducible fixtures, 12 guide directories and 24 discovery links.');

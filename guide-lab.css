@@ -1,0 +1,15 @@
+/* Only the evidence guides and their discovery links; existing converter styles stay intact. */
+.guide-lab { margin-block:2rem; padding:clamp(12px,3vw,24px); border:1px solid var(--line); border-radius:12px; }
+.guide-lab .article-table { max-width:100%; overflow-x:auto; margin-block:1rem; }
+.guide-lab table { width:100%; border-collapse:collapse; font-size:.875rem; text-align:left; }
+.guide-lab th,.guide-lab td { padding:12px; border-bottom:1px solid var(--line); vertical-align:top; min-width:130px; }
+.guide-lab code { white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; }
+.guide-lab [data-case] { overflow-wrap:anywhere; max-width:24rem; }
+.guide-lab [role=status] { min-height:1.6em; font-weight:600; }
+.guide-lab .primary-button { max-width:100%; white-space:normal; text-align:left; }
+.guide-lab button[hidden] { display:none; }
+.guide-discovery { margin:1rem 0 1.5rem; font-size:.85rem; line-height:1.9; color:var(--muted); }
+.guide-discovery a { color:var(--green); text-underline-offset:3px; }
+.article-toc { display:flex; flex-wrap:wrap; gap:10px 20px; }
+.info-content .article-code { max-width:100%; overflow-x:auto; }
+@media(max-width:600px) { .guide-lab { padding:12px; } .guide-lab th,.guide-lab td { padding:8px; min-width:110px; } }
