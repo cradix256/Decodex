@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# Canonical production sitemap; Cloudflare Pages hosts this site.
 Sitemap: https://decodex.fyi/sitemap.xml
