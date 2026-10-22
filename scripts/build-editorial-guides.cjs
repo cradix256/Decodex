@@ -7,6 +7,14 @@ const fixtures = sandbox.decodexGuideCases.cases;
 const keys = ['base64-errors', 'base64-korean', 'base64url', 'base64-padding', 'javascript-base64'];
 const groups = ['errors', 'charset', 'url', 'padding', 'javascript'];
 const date = '2026-10-21';
+const helpLabels = {
+ en: 'Usage & troubleshooting', ko: '사용 방법·오류 해결',
+ es: 'Uso y solución de problemas', 'pt-br': 'Como usar e resolver problemas',
+ de: 'Anleitung und Fehlerbehebung', ja: '使い方・トラブル解決',
+ 'zh-cn': '使用方法与问题排查', fr: 'Utilisation et dépannage',
+ it: 'Uso e risoluzione dei problemi', nl: 'Gebruik en probleemoplossing',
+ hi: 'उपयोग और समस्या निवारण', ru: 'Инструкции и устранение ошибок'
+};
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const directory = lang => lang === 'en' ? '' : lang.toLowerCase() + '/';
 const url = (lang, file) => 'https://decodex.fyi/' + directory(lang) + file;
@@ -77,8 +85,9 @@ for (const [lang, data] of Object.entries(evidence)) {
   html = html.replace(/\s*<nav class="guide-discovery"[\s\S]*?<\/nav>/g,'');
   // Keep the inline usage instructions, link the long format explanations to their owners.
   for (const paragraph of [articles.base64url.sections[0][1],articles['base64-padding'].sections[0][1]]) html = html.replace(`<p>${esc(paragraph)}</p>`,'');
-  const nav = `<nav class="guide-discovery" aria-label="${esc(L[13])}"><a href="guides.html">${esc(L[13])} →</a> · <a href="base64-errors.html">${titles['base64-errors']}</a> · <a href="base64-korean.html">${titles['base64-korean']}</a></nav>`;
-  html = html.replace(/(<form id="converter"[^>]*>)/,nav+'$1');
+  const helpLabel = esc(helpLabels[lang.toLowerCase()]);
+  const nav = `<nav class="guide-discovery" aria-label="${helpLabel}"><a href="guides.html">${helpLabel}</a></nav>`;
+  html = html.replace(/(<form id="converter"[\s\S]*?<\/form>)/, '$1' + nav);
   if (!html.includes('/guide-lab.css')) html = html.replace('</head>','<link rel="stylesheet" href="/guide-lab.css?v=20261021">\n</head>');
   fs.writeFileSync(file,html);
  }
