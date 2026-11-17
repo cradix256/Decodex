@@ -23,6 +23,8 @@ const groups = ['errors','charset','url','padding','javascript'];
   const locales = require('../content/guide-evidence.json');
   for (const [lang,data] of Object.entries(locales)) {
     const dir = lang === 'en' ? '' : lang.toLowerCase();
+    const translated = lang !== 'en' && lang !== 'ko';
+    const articles = require(`../content/guides-${lang}.json`);
     for (let i = 0; i < keys.length; i++) {
       const html = fs.readFileSync(path.join(root,dir,keys[i]+'.html'),'utf8');
       assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
@@ -31,7 +33,12 @@ const groups = ['errors','charset','url','padding','javascript'];
       assert.equal(html.split('/guide-lab.css?').length-1,1);
       assert.ok(html.includes(data.scopes[i].replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')));
       const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)[1]);
-      assert.equal(schema[0].dateModified,'2026-10-21');
+      if (translated && articles[keys[i]]) {
+        assert.equal((html.match(/<section id="detail-\d+">/g) || []).length, articles[keys[i]].sections.length, `${lang}/${keys[i]}: all localized sections must be published`);
+      }
+      const lastModified = schema[0].dateModified;
+      assert.match(lastModified, /^\d{4}-\d{2}-\d{2}$/);
+      assert.ok(html.includes(`<time datetime="${lastModified}">${lastModified}</time>`));
       const groupCases = context.decodexGuideCases.cases.filter(c => c.group === groups[i]);
       for (const c of groupCases) assert.ok(html.includes(`data-case="${c.id}"`));
       // Every local href/src and fragment must resolve, including cross-guide navigation.
