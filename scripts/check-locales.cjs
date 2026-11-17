@@ -15,9 +15,17 @@ assert.throws(()=>vm.runInContext("encodeText('a'.repeat(5*1024*1024+1))",ctx));
 node('clear-button').listeners.click();assert.equal(node('result').value,'');assert.equal(node('copy-button').disabled,true);
 console.log('PASS',lang,mode);
 }
-function route({lang='en',path='/',saved=null,query='',blocked=false}={}){let destination=null;const ctx={URLSearchParams,navigator:{languages:[lang]},localStorage:{getItem(){if(blocked)throw Error();return saved}},window:{location:{pathname:path,search:query,hash:'',replace(v){destination=v}}},document:{addEventListener(){}}};vm.runInNewContext(fs.readFileSync(root+'language.js','utf8'),ctx);return destination;}
-for(const [lang,folder] of [['es-MX','es'],['pt-PT','pt-br'],['de-DE','de'],['ja-JP','ja'],['zh-Hans','zh-cn'],['zh-SG','zh-cn'],['fr-CA','fr'],['it-IT','it'],['nl-NL','nl'],['hi-IN','hi'],['ru-RU','ru'],['ko-KR','ko']])assert.equal(route({lang}),'/'+folder+'/');
-for(const lang of ['ar','zh-TW','zh-Hant','en-US'])assert.equal(route({lang}),null);
-assert.equal(route({lang:'ko',path:'/ja/encode.html'}),null);assert.equal(route({lang:'ko',saved:'de',path:'/encode.html'}),'/de/encode.html');assert.equal(route({lang:'ko',saved:'en'}),null);assert.equal(route({lang:'es',blocked:true}),'/es/');assert.equal(route({path:'/de/',query:'?language=en'}),'/?language=en');
-console.log('PASS browser language, manual preference, unsupported fallback, direct translated URL, blocked storage');
+function route({lang='en',path='/',saved=null,query='',hash=''}={}){let destination=null;const ctx={URLSearchParams,navigator:{languages:[lang]},localStorage:{getItem(){return saved}},window:{location:{pathname:path,search:query,hash,replace(v){destination=v}}},document:{addEventListener(){}}};vm.runInNewContext(fs.readFileSync(root+'language.js','utf8'),ctx);return destination;}
+for (const lang of ['es-MX','pt-PT','de-DE','ja-JP','zh-Hans','fr-CA','it-IT','nl-NL','hi-IN','ru-RU','ko-KR','en-US']) {
+  assert.equal(route({lang}), null);
+  assert.equal(route({lang, path:'/encode.html', saved:'de'}), null);
+  assert.equal(route({lang, path:'/ja/encode.html', saved:'en'}), null);
+}
+assert.equal(route({path:'/de/', query:'?language=en'}), '/');
+assert.equal(route({path:'/index.html', query:'?language=ko'}), '/ko/');
+assert.equal(route({path:'/encode.html', query:'?example=unicode&language=pt-BR', hash:'#converter'}), '/pt-br/encode.html?example=unicode#converter');
+assert.equal(route({path:'/ko/', query:'?language=ko'}), null);
+assert.equal(route({path:'/ko/', query:'?language=ar'}), null);
+assert.equal(route({path:'/unknown.html', query:'?language=ko'}), null);
+console.log('PASS stable locale URLs and compatibility with explicit language query links');
 })().catch(e=>{console.error(e);process.exitCode=1});
