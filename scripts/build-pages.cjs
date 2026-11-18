@@ -23,12 +23,13 @@ function copy(directory, prefix = '') {
   }
 }
 copy(root);
-// Keep existing .html URLs: Pages otherwise redirects them to extensionless URLs.
-const rules = pages.filter(file => !file.endsWith('index.html')).map(file =>
-  `/${file} /${file.slice(0, -5)} 200`
-);
+// Keep .html canonical and permanently redirect the extensionless aliases.
+const rules = pages.filter(file => path.posix.basename(file) !== 'index.html').flatMap(file => {
+  const alias = file.slice(0, -5);
+  return [`/${file} /${alias} 200`, `/${alias} /${file} 301`];
+});
 fs.writeFileSync(path.join(output, '_redirects'), rules.join('\n') + '\n');
 // Only the custom domain should appear in search; do not index Pages aliases.
 fs.writeFileSync(path.join(output, '_headers'), 'https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n');
 fs.writeFileSync(path.join(output, '404.html'), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Decodex</title><body><main><h1>Page not found / 페이지를 찾을 수 없습니다</h1><p><a href="/">Decodex Base64 decoder</a></p></main></body></html>\n');
-console.log(`Cloudflare Pages: packaged ${pages.length} HTML pages; preserved ${rules.length} .html URLs.`);
+console.log(`Cloudflare Pages: packaged ${pages.length} HTML pages; generated ${rules.length / 2} canonical redirects.`);

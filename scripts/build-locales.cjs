@@ -78,7 +78,7 @@ for (const lang of Object.keys(names)) {
  for (const page of ['index.html', 'encode.html']) {
   const file = path.join(root, dirs[lang], page);
   const html = fs.readFileSync(file, 'utf8');
-  fs.writeFileSync(file, html.replace(/(style\.css)\?v=[^"\s]+/g, '$1?v=20261118a'));
+  fs.writeFileSync(file, html.replace(/(style\.css)\?v=[^"\s]+/g, '$1?v=20261118b'));
  }
 }
 

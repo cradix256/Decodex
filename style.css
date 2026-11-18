@@ -691,3 +691,13 @@ html[data-theme="dark"] .language-options a:hover, html[data-theme="dark"] .lang
   }
   .text-converter form:has(#auto-convert-button[aria-pressed="true"]) .panel-action .primary-button { display:none; }
 }
+
+@media (max-width:360px) {
+  .text-converter .intro .description { display:none; }
+  body[data-mode] .text-converter .workspace .output-panel {
+    grid-template-rows:minmax(44px,auto) auto 110px;
+  }
+  .text-converter .output-panel .output-actions { grid-row:2; }
+  .text-converter .output-panel :is(#result, .result-display) { grid-row:3; }
+  .text-converter .output-panel .output-action-hint { display:none; }
+}
