@@ -33,7 +33,7 @@ for (const [lang, text] of Object.entries(copy)) {
   let about = fs.readFileSync(aboutFile, 'utf8');
   const project = sourceLanguage
     ? about.match(/<h2>(?:Project and feedback|프로젝트와 의견)<\/h2>[\s\S]*?(?=<\/article>)/)?.[0] || ''
-    : '<p><a href="https://github.com/jinsu100/Decodex">GitHub · Decodex · jinsu100</a></p>';
+    : '<p><a href="https://github.com/cradix256/Decodex">GitHub · Decodex · cradix256</a></p>';
   const aboutBody = section(text.featuresHeading, [text.features]) + section(text.limitsHeading, [text.limits]) + `<p><a href="privacy.html">${escape(privacyLabel)}</a></p>` + project;
   about = about.replace(/(<article\b[^>]*>)[\s\S]*?<\/article>/, `$1${aboutBody}</article>`);
   about = about.replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*(">)/g, `$1${escape(text.description)}$2`);

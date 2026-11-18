@@ -664,3 +664,30 @@ html[data-theme="dark"] .language-options a:hover, html[data-theme="dark"] .lang
  .file-action-row { grid-template-columns:minmax(0,1fr); gap:12px; }
  .file-action-row .primary-button { width:100%; }
 }
+
+/* Keep the first conversion within easy reach on narrow screens. */
+@media (max-width:700px) {
+  body[data-mode] main:has(.text-converter) { padding-top:16px; }
+  .text-converter .intro { margin-bottom:12px; }
+  .text-converter .intro .eyebrow { display:none; }
+  .text-converter .intro h1 { margin-bottom:4px; font-size:clamp(23px, 6vw, 30px); }
+  .text-converter .intro .description { margin-top:4px; font-size:13px; line-height:1.45; }
+  .text-converter .converter-toolbar { flex-wrap:nowrap; gap:6px; }
+  .text-converter .converter-toolbar .mode-switch { flex:1 1 auto; min-width:0; }
+  .text-converter .converter-toolbar .mode-switch a { min-width:0; overflow-wrap:anywhere; white-space:normal; }
+  .text-converter .auto-convert-hint { margin:0 0 8px; line-height:1.4; }
+  .text-converter .workspace { row-gap:10px; }
+  body[data-mode] .text-converter .workspace .panel {
+    grid-template-rows:minmax(44px,auto) 110px auto;
+    min-width:0;
+  }
+  body[data-mode] .text-converter .workspace .panel-heading { min-height:44px; padding:5px 12px; }
+  .text-converter .workspace textarea { height:110px; min-height:110px; padding:12px; }
+  body[data-mode] .text-converter .workspace :is(.panel-action, .output-actions) {
+    grid-template-rows:auto;
+    min-height:0;
+    padding:6px 12px;
+    gap:4px;
+  }
+  .text-converter form:has(#auto-convert-button[aria-pressed="true"]) .panel-action .primary-button { display:none; }
+}

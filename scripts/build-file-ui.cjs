@@ -18,7 +18,7 @@ for(const [lang,L] of Object.entries(labels)) for(const mode of ['encode','decod
 <div class="file-action-row"><p id="file-limit">${esc(L[enc?10:11])}</p><button class="primary-button" id="file-convert-button" type="submit" disabled>${esc(L[enc?7:8])}</button></div>
 <p class="file-status" id="file-status" role="status" aria-live="polite"></p><a class="file-download" id="file-download" hidden>${esc(L[16])} ↓</a></form>
 </section><!-- /file-converter -->`+html.slice(end);
- html=html.replace('</head>','<script src="/file-codec.js?v=20261004g" defer></script>\n<script src="/file-converter.js?v=20261004g" defer></script>\n</head>');
+ html=html.replace('</head>','<script src="/file-codec.js?v=20261004g" defer></script>\n<script src="/file-converter.js?v=20261118a" defer></script>\n</head>');
  fs.writeFileSync(file,html);
 }
 fs.writeFileSync(path.join(root,'file-labels.js'),'window.decodexFileLabels='+JSON.stringify(labels)+';\n');

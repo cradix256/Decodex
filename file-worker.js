@@ -42,7 +42,7 @@ self.onmessage=async ({data:{file,mode}})=>{
    else append(decoder.decode(bytes,{stream:true}));
    self.postMessage({progress:Math.floor(Math.min(offset+chunk,file.size)/file.size*100)});
   }
-  if(!encode){append(decoder.decode(),true);if(!total)throw Object.assign(new Error('invalid'),{code:'invalid'});}
+  if(!encode){append(decoder.decode(),true);if(!total&&file.size>0)throw Object.assign(new Error('invalid'),{code:'invalid'});}
   self.postMessage({blob:new Blob(parts,{type:encode?'text/plain;charset=utf-8':'application/octet-stream'})});
  }catch(error){self.postMessage({error:error.code||(error instanceof TypeError?'invalid':'read')});}
 };

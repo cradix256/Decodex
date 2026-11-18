@@ -42,9 +42,9 @@ for (const lang of Object.keys(names).filter(l=>!['en','ko'].includes(l))) {
 <section class="guide"><h2>${e('how')}</h2><ol>${['step1','step2','step3'].map(k=>`<li>${e(k)}</li>`).join('')}</ol><p>${e('local')}</p><p>${e('security')}</p></section>${help}</main>`;
   } else {
    let content='';
-   if(page==='about.html') content=`<p>${e('aboutText')}</p><p>${e('local')}</p><p>${e('security')}</p><p><a href="https://github.com/jinsu100/Decodex">GitHub · Decodex</a></p>`;
+   if(page==='about.html') content=`<p>${e('aboutText')}</p><p>${e('local')}</p><p>${e('security')}</p><p><a href="https://github.com/cradix256/Decodex">GitHub · Decodex</a></p>`;
    if(page==='privacy.html') content=`<p>2026-10-03</p>${d.privacyText.split(/(?<=。)|(?<=[.!])\s+/u).filter(Boolean).reduce((a,s,i)=>{if(i%3===0)a.push([]);a.at(-1).push(s);return a;},[]).map(a=>`<p>${escape(a.join(' '))}</p>`).join('')}<p><a href="https://policies.google.com/privacy">Google · ${e('privacy')}</a> · <a href="https://policies.google.com/technologies/partner-sites">Google Analytics</a> · <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics Opt-out</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub · ${e('privacy')}</a> · <a href="contact.html">${e('contact')}</a></p>`;
-   if(page==='contact.html') content=`<p>${e('contactText')}</p><p><a class="primary-button" href="https://github.com/jinsu100/Decodex/issues/new/choose">GitHub Issues →</a></p>`;
+   if(page==='contact.html') content=`<p>${e('contactText')}</p><p><a class="primary-button" href="https://github.com/cradix256/Decodex/issues/new/choose">GitHub Issues →</a></p>`;
    if(page==='guides.html') content=`<p>${e('decodeDesc')}</p>${help}`;
    if(page==='base64-errors.html') content=`<p>${e('errorsText')}</p><pre><code>SGVsbG8= → Hello\nSGVsbG8 → Hello\nSGVs bG8= → Hello</code></pre><p>${e('security')}</p>${help}`;
    if(page==='base64-korean.html') content=`<p>${e('utf8Text')}</p><pre><code>안녕하세요 😀\n↕\n7JWI64WV7ZWY7IS47JqUIPCfmIA=</code></pre><p><a href="encode.html">${e('encode')}</a> · <a href="./">${e('decode')}</a></p>${help}`;
@@ -72,6 +72,15 @@ require('./build-converter-help.cjs');
 require('./build-charset-ui.cjs');
 
 require('./build-file-ui.cjs');
+
+// Refresh converter styles after generating the English, Korean and localized tools.
+for (const lang of Object.keys(names)) {
+ for (const page of ['index.html', 'encode.html']) {
+  const file = path.join(root, dirs[lang], page);
+  const html = fs.readFileSync(file, 'utf8');
+  fs.writeFileSync(file, html.replace(/(style\.css)\?v=[^"\s]+/g, '$1?v=20261118a'));
+ }
+}
 
 require('./build-info-pages.cjs');
 

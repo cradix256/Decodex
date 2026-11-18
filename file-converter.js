@@ -28,7 +28,7 @@
   const current=++version,source=file;clearResult();button.disabled=true;button.textContent=L[15];status.textContent=L[15];
   try {
    const blob=await new Promise((resolve,reject)=>{
-    stopWorker();worker=new Worker('/file-worker.js?v=20261004g');
+    stopWorker();worker=new Worker('/file-worker.js?v=20261118a');
     worker.onmessage=event=>{
      if(current!==version)return;
      const data=event.data;
