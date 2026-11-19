@@ -73,15 +73,16 @@ require('./build-charset-ui.cjs');
 
 require('./build-file-ui.cjs');
 
-// Refresh converter styles after generating the English, Korean and localized tools.
-for (const lang of Object.keys(names)) {
- for (const page of ['index.html', 'encode.html']) {
-  const file = path.join(root, dirs[lang], page);
-  const html = fs.readFileSync(file, 'utf8');
-  fs.writeFileSync(file, html.replace(/(style\.css)\?v=[^"\s]+/g, '$1?v=20261118b'));
- }
-}
-
 require('./build-info-pages.cjs');
 
 require('./build-editorial-guides.cjs');
+
+// Refresh the shared stylesheet on converters, guides and information pages.
+for (const directory of Object.values(dirs)) {
+ const localeDir = path.join(root, directory);
+ for (const page of fs.readdirSync(localeDir).filter(file => file.endsWith('.html'))) {
+  const file = path.join(localeDir, page);
+  const html = fs.readFileSync(file, 'utf8');
+  fs.writeFileSync(file, html.replace(/(style\.css)\?v=[^"\s]+/g, '$1?v=20261119a'));
+ }
+}

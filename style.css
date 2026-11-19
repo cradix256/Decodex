@@ -8,7 +8,7 @@
   --muted:#67756e;
   color-scheme:light;
   --text:#172622;
-  --page:#f6f8f6;
+  --page:#fff;
   --input-text:#203a2e;
   --secondary:#3c5147;
   --prose:#52645a;
@@ -17,7 +17,7 @@
   --placeholder:#929d97;
   --footer-text:#8c9891;
   --soft:#e8eee9;
-  --output:#f0f5f1;
+  --output:#f7faf8;
   --soft-hover:#dfede3;
   --control-border:#bacfc1;
   --mode-hover:#d3e3d8;
