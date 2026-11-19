@@ -1,0 +1,10 @@
+/* Shared homepage ad spaces with the approved Korean home geometry. */
+.home-ad { display:none; }
+@media(min-width:1440px) {
+ body.home-converter { --ad-content-width:min(1180px, calc(100vw - 448px)); }
+ body.home-converter > .header, body.home-converter > main, body.home-converter > footer { width:var(--ad-content-width); max-width:var(--ad-content-width); margin-left:calc((100vw - var(--ad-content-width)) / 2); margin-right:0; }
+ .home-ad { position:fixed; top:140px; width:160px; height:min(600px, calc(100svh - 170px)); display:flex; justify-content:center; border:1px solid var(--line); border-radius:4px; background:var(--surface); color:var(--muted); font-size:11px; pointer-events:none; }
+ .home-ad span { padding-top:14px; }
+ .home-ad-left { left:calc((100vw - var(--ad-content-width)) / 2 - 208px); }
+ .home-ad-right { left:calc((100vw + var(--ad-content-width)) / 2 + 48px); }
+}

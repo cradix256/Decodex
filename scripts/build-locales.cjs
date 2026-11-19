@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const version = '20261004g';
+const version = '20261010b';
 const names = {en:'English',ko:'한국어',es:'Español','pt-BR':'Português (Brasil)',de:'Deutsch',ja:'日本語','zh-CN':'简体中文',fr:'Français',it:'Italiano',nl:'Nederlands',hi:'हिन्दी',ru:'Русский'};
 // English and Korean are pinned; others follow OBDILCI V6 (July 2025)
 // estimated connected L1+L2 speakers, using Chinese/Portuguese as locale proxies.
@@ -14,7 +14,7 @@ const url = (lang,page)=>'/'+dirs[lang]+(page==='index.html'?'':page);
 const escape = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function alternates(page) {return [...Object.keys(names).map(lang=>`<link rel="alternate" hreflang="${lang}" href="https://decodex.fyi${url(lang,page)}">`),`<link rel="alternate" hreflang="x-default" href="https://decodex.fyi${url('en',page)}">`].join('\n');}
 function menu(lang,page,label) {return `<nav class="language-switch" aria-label="${escape(label)}"><details class="language-menu"><summary>🌐 ${names[lang]}</summary><div class="language-options">${menuOrder.map(l=>`<a href="${url(l,page)}" lang="${l}" hreflang="${l}"${l===lang?' aria-current="page"':''}>${names[l]}</a>`).join('')}</div></details></nav>`;}
-const baseHead=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/<head>([\s\S]*?)<\/head>/)[1].replace(/\s*<script src="\/file-(?:labels|codec|converter)\.js[^<]*<\/script>/g,'').replace(/\s*<script src="\/charset(?:s|-messages)\.js[^<]*<\/script>/g,'');
+const baseHead=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/<head>([\s\S]*?)<\/head>/)[1].replace(/\s*<link rel="stylesheet" href="\/home-(?:toolbar|ads|header)\.css[^"]*">/g,'').replace(/\s*<script src="\/file-(?:labels|codec|converter)\.js[^<]*<\/script>/g,'').replace(/\s*<script src="\/charset(?:s|-messages)\.js[^<]*<\/script>/g,'');
 for (const lang of Object.keys(names).filter(l=>!['en','ko'].includes(l))) {
  const d=JSON.parse(fs.readFileSync(path.join(root,'locales',lang+'.json'),'utf8'));
  const e=k=>escape(d[k]);
@@ -77,12 +77,17 @@ require('./build-info-pages.cjs');
 
 require('./build-editorial-guides.cjs');
 
+
+require('./build-home-toolbar.cjs');
+
+require('./build-analytics-preferences.cjs');
+
 // Refresh the shared stylesheet on converters, guides and information pages.
 for (const directory of Object.values(dirs)) {
  const localeDir = path.join(root, directory);
  for (const page of fs.readdirSync(localeDir).filter(file => file.endsWith('.html'))) {
   const file = path.join(localeDir, page);
   const html = fs.readFileSync(file, 'utf8');
-  fs.writeFileSync(file, html.replace(/(style\.css)\?v=[^"\s]+/g, '$1?v=20261119a'));
+  fs.writeFileSync(file, html.replace(/(style\.css)\?v=[^"\s]+/g, '$1?v=20261119b'));
  }
 }

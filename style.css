@@ -4,22 +4,22 @@
   background:var(--page);
   font-synthesis:none;
   --green:#126a4a;
-  --line:#dce5df;
-  --muted:#67756e;
+  --line:#e1e3e6;
+  --muted:#666b73;
   color-scheme:light;
   --text:#172622;
   --page:#fff;
   --input-text:#203a2e;
-  --secondary:#3c5147;
-  --prose:#52645a;
-  --subtle:#8b9990;
-  --badge:#839289;
-  --placeholder:#929d97;
-  --footer-text:#8c9891;
+  --secondary:#454b54;
+  --prose:#565d66;
+  --subtle:#777e87;
+  --badge:#777e87;
+  --placeholder:#777e87;
+  --footer-text:#777e87;
   --soft:#e8eee9;
   --output:#f7faf8;
   --soft-hover:#dfede3;
-  --control-border:#bacfc1;
+  --control-border:#cdd1d6;
   --mode-hover:#d3e3d8;
   --mode-hover-text:#174a32;
   --action-hover:#0a5137;
@@ -664,6 +664,14 @@ html[data-theme="dark"] .language-options a:hover, html[data-theme="dark"] .lang
  .file-action-row { grid-template-columns:minmax(0,1fr); gap:12px; }
  .file-action-row .primary-button { width:100%; }
 }
+
+/* Keep the textarea for copying/resizing; show clickable URL text in its place. */
+.result-display { position:relative; min-width:0; min-height:0; }
+.workspace textarea.linked-result { color:transparent; }
+.result-link-preview { position:absolute; inset:0 0 16px; padding:22px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; line-height:1.7; }
+.result-link-preview[hidden] { display:none; }
+.result-link { color:var(--green); text-underline-offset:3px; }
+.result-link:focus-visible { outline:2px solid var(--green); outline-offset:3px; border-radius:2px; }
 
 /* Keep the first conversion within easy reach on narrow screens. */
 @media (max-width:700px) {

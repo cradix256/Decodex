@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');const ro
 (async()=>{
 for(const lang of ['en','ko','es','pt-BR','de','ja','zh-CN','fr','it','nl','hi','ru'])for(const mode of ['encode','decode']){
 const nodes={};function node(id){return nodes[id]??={value:'',textContent:'',disabled:false,attrs:{},listeners:{},classList:{toggle(){}},addEventListener(k,fn){this.listeners[k]=fn},setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]},focus(){},select(){this.selected=true}};}
-let copied;const ctx={MutationObserver:class {observe(){} disconnect(){}},window:{},setTimeout,clearTimeout,TextEncoder,TextDecoder,Uint8Array,atob,btoa,navigator:{clipboard:{async writeText(s){copied=s}}},document:{body:{dataset:{mode,lang}},getElementById:node}};
+let copied;const ctx={MutationObserver:class {observe(){} disconnect(){}},window:{},URL,setTimeout,clearTimeout,TextEncoder,TextDecoder,Uint8Array,atob,btoa,navigator:{clipboard:{async writeText(s){copied=s}}},document:{body:{dataset:{mode,lang}},getElementById:node,createElement:()=>node('result-link'),querySelector:()=>({append(){}})}};
 vm.createContext(ctx);if(!['en','ko'].includes(lang))vm.runInContext(fs.readFileSync(root+'locales/'+lang+'.js','utf8'),ctx);vm.runInContext(fs.readFileSync(root+'function.js','utf8'),ctx);
 const sample='Olá नमस्ते 你好 Привет 日本語 안녕하세요 😀';ctx.sample=sample;assert.equal(vm.runInContext('decodeText(encodeText(sample))',ctx),sample);
 node('userInput').value=mode==='encode'?sample:Buffer.from(sample).toString('base64');node('userInput').listeners.input();await new Promise(r=>setTimeout(r,280));assert.equal(node('result').value,mode==='encode'?Buffer.from(sample).toString('base64'):sample);

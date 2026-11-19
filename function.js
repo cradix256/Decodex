@@ -25,6 +25,35 @@ const copyButton = document.getElementById('copy-button');
 const mode = document.body.dataset.mode;
 const locale = document.body.dataset.lang || 'en';
 const localized = window.decodexLocale;
+const resultLink = mode === 'decode' ? document.getElementById('result-link') : null;
+const resultPreview = mode === 'decode' ? document.getElementById('result-link-preview') : null;
+
+function hideResultLink() {
+  if (!resultPreview) return;
+  resultPreview.hidden = true;
+  resultLink.removeAttribute('href');
+  resultLink.textContent = '';
+  output.classList.toggle('linked-result', false);
+  output.removeAttribute('aria-hidden');
+  output.removeAttribute('tabindex');
+}
+function syncResultLink() {
+  if (!resultLink) return;
+  hideResultLink();
+  const text = output.value.trim();
+  // Recognize one complete web URL, never executable schemes or prose.
+  if (!/^https?:\/\/[^\s\u0000-\u001f\u007f]+$/i.test(text)) return;
+  try {
+    const url = new URL(text);
+    if (!['http:', 'https:'].includes(url.protocol) || !url.hostname) return;
+    resultLink.href = url.href;
+    resultLink.textContent = output.value;
+    resultPreview.hidden = false;
+    output.classList.toggle('linked-result', true);
+    output.setAttribute('aria-hidden', 'true');
+    output.setAttribute('tabindex', '-1');
+  } catch { /* A malformed URL remains plain text. */ }
+}
 const koreanMessages = {
   "Please use text smaller than 5 MB.": "5MB보다 작은 텍스트를 입력하세요.",
   "Paste a Base64 string to get started.": "Base64 문자열을 입력하거나 붙여넣으세요.",
@@ -54,6 +83,7 @@ let analyticsTimer;
 
 // Only fixed categories are sent: never text, results, lengths, or error messages.
 function trackUsage(eventName, parameters = {}) {
+  if (window['ga-disable-G-XVJFGV14XL']) return;
   if (typeof gtag !== 'function') return;
   try {
     gtag('event', eventName, {
@@ -98,6 +128,7 @@ function scheduleAutoConvert() {
 }
 function syncCopyButton() {
   copyButton.disabled = !output.value;
+  syncResultLink();
 }
 function message(text, error = false) {
   feedback.textContent = text;
@@ -233,6 +264,7 @@ copyButton.addEventListener('click', async () => {
     if (version === copyVersion) message(t("Copied to clipboard."));
   } catch {
     if (version !== copyVersion) return;
+    hideResultLink();
     output.focus(); output.select();
     message(t("Automatic copying is unavailable. The result is selected; press Ctrl+C or \u2318C to copy."));
   }
