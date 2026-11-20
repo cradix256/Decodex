@@ -28,6 +28,10 @@ const extra = {
   [['같은 한글을 서로 다른 인코딩으로 만들기','인코더에 한글을 입력하세요. UTF-8에서는 7ZWc6riA, EUC-KR / CP949에서는 x9Gx2w==가 나옵니다. 아래 실험은 Base64 변환 전의 실제 바이트도 보여 줍니다. 같은 문장을 표현하지만 바이트가 다르므로, 받는 쪽은 보낸 쪽의 인코딩과 일치시켜야 합니다.'],['오류가 없는데 글자가 깨지는 경우','Café의 UTF-8 바이트를 Windows-1252로 읽으면 CafÃ©가 됩니다. Base64 문자가 사라진 것이 아니라 복원한 바이트를 잘못 해석한 것입니다. 깨진 글자를 다시 인코딩하는 작업을 반복하면 진단이 더 어려워집니다. 원본 바이트와 원문에서 아는 단어를 확보한 뒤 인코딩을 비교하세요.'],['표현할 수 없는 문자를 확인하기','CP949는 😀를 표현하지 못합니다. Decodex는 물음표로 조용히 바꾸는 대신 변환을 거부하고, UTF-8은 해당 문자를 처리합니다. 문자 인코딩 선택은 번역이나 파일 형식 판별이 아니며 원본 인코딩도 자동으로 알아내지 못합니다. 직접 구현하려면 JavaScript 가이드의 명시적인 UTF-8 변환 순서를 사용하세요.']]
  ]
 };
+const charsetGuideLinks = {
+ en: { guide: 'Compare UTF-8 and CP949 Base64 examples', encoder: 'Open the Base64 encoder', example: 'Try encoding the Unicode example' },
+ ko: { guide: 'UTF-8과 CP949의 한글 Base64 예제 비교', encoder: 'Base64 인코더 열기', example: '한글·이모지 인코딩 예제 실행' }
+};
 const sourceLinks = [
  ['RFC 4648','https://www.rfc-editor.org/rfc/rfc4648'],
  ['MDN · TextDecoder','https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder'],
@@ -37,6 +41,7 @@ const sourceLinks = [
 ];
 for (const [lang, data] of Object.entries(evidence)) {
  const dir = directory(lang), L = data.ui;
+ const charsetLinks = charsetGuideLinks[lang];
  const files = Object.fromEntries(keys.map(key => [key, fs.readFileSync(path.join(root, dir, key + '.html'), 'utf8')]));
  const articles = JSON.parse(fs.readFileSync(path.join(root, 'content', `guides-${lang}.json`), 'utf8'));
  const hubPath = path.join(root, dir, 'guides.html');
@@ -53,7 +58,10 @@ for (const [lang, data] of Object.entries(evidence)) {
   const keep = i === 2 ? [2,3,4] : i === 3 ? [0,2,4] : [0,1,4];
   const sections = i < 2 ? (extra[lang]?.[i] || []) : extra[lang] ? existingSections.filter((_, n) => keep.includes(n)) : existingSections;
   const modified = i >= 2 && !extra[lang] ? '2026-11-17' : date;
-  const prose = sections.map(([h,p],n) => `<section id="detail-${n+1}"><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join('');
+  const encoderLink = i === 1 && charsetLinks
+   ? `<p><a href="encode.html">${esc(charsetLinks.encoder)}</a></p>`
+   : '';
+  const prose = sections.map(([h,p],n) => `<section id="detail-${n+1}"><h2>${esc(h)}</h2><p>${esc(p)}</p>${n === 0 ? encoderLink : ''}</section>`).join('');
   let head = file.match(/<head>([\s\S]*?)<\/head>/)[1]
    .replace(/\s*<script src="\/(?:file-codec|charsets|guide-cases|guide-lab)\.js[^<]*<\/script>/g, '')
    .replace(/\s*<link rel="stylesheet" href="\/guide-lab\.css[^"]*">/g, '')
@@ -68,9 +76,10 @@ for (const [lang, data] of Object.entries(evidence)) {
   const operation = c => c.op === 'hash' ? 'SHA-256' : c.op === 'file' ? 'Base64 → bytes' : c.op === 'reject' ? 'Base64 → UTF-8' : '';
   const lab = `<section id="verified-cases" class="guide-lab" data-guide-lab="${group}" data-running="${esc(L[8])}" data-pass="${esc(L[6])}" data-fail="${esc(L[7])}" data-rejected="${esc(L[9])}"><h2>${esc(L[0])}</h2><div class="article-table" tabindex="0" role="region" aria-label="${esc(L[0])}"><table><thead><tr><th scope="col">${esc(L[2])}</th><th scope="col">${esc(L[3])}</th><th scope="col">${esc(L[4])}</th></tr></thead><tbody>${tests.map(c => `<tr><th scope="row"><code>${esc(c.input)}</code>${operation(c) ? `<br><small>${operation(c)}</small>` : ''}</th><td><code>${esc(c.expected === 'error' ? L[9] : c.expected)}</code></td><td data-case="${c.id}">${esc(L[5])}</td></tr>`).join('')}</tbody></table></div><button type="button" class="primary-button" hidden>${esc(L[1])}</button><p role="status" aria-live="polite"></p></section>`;
   const snippets = i === 4 ? `<pre class="article-code"><code>${esc(fs.readFileSync(path.join(root,'content/unicode-example.js'),'utf8'))}</code></pre>` : i === 2 ? `<pre class="article-code"><code>${esc('const p = new URLSearchParams();\np.set("v", "8J+YgA==");\nconsole.log(p.toString()); // v=8J%2BYgA%3D%3D\nconsole.log(new URLSearchParams(p.toString()).get("v")); // 8J+YgA==')}</code></pre>` : '';
-  const demo = i === 4 ? 'encode.html?example=unicode#converter' : i === 2 ? './?example=base64url#converter' : i === 3 ? './?example=padding#converter' : './?example=unicode#converter';
+  const demo = i === 4 || (i === 1 && charsetLinks) ? 'encode.html?example=unicode#converter' : i === 2 ? './?example=base64url#converter' : i === 3 ? './?example=padding#converter' : './?example=unicode#converter';
+  const demoLabel = i === 1 && charsetLinks ? charsetLinks.example : 'Base64 →';
   const notes = i === 0 ? [1,2] : i === 1 ? [0,4] : i === 2 ? [0,3] : i === 3 ? [0,2] : [1,0];
-  const main = `<main class="info-page" data-editorial-guide="${group}"><nav class="article-breadcrumb" aria-label="Decodex"><a href="./">Decodex</a> → <a href="guides.html">${hubTitle}</a></nav><section class="intro"><p class="eyebrow">DECODEX · BASE64</p><h1>${esc(title)}</h1><p class="description">${esc(description)}</p><p class="article-byline"><a href="https://github.com/cradix256">cradix256 · Decodex</a> · ${esc(L[15])}: <time datetime="${modified}">${modified}</time></p></section><article class="info-content"><nav class="article-tool-links" aria-label="Decodex"><a href="./">Base64 → Text</a><a href="encode.html">Text → Base64</a></nav><nav class="article-toc" aria-label="${esc(L[0])}"><a href="#verified-cases">${esc(L[0])}</a><a href="#interpretation">${esc(L[11])}</a><a href="#reproduce">${esc(L[10])}</a><a href="#method">${esc(L[14])}</a></nav>${prose}${lab}<section id="interpretation"><h2>${esc(L[11])}</h2><p>${esc(data.findings[i])}</p></section><section id="reproduce"><h2>${esc(L[10])}</h2><p>${esc(data.steps[i])}</p>${snippets}<p><a class="article-example" href="${demo}">Base64 →</a></p></section><section id="method"><h2>${esc(L[14])}</h2><p>${esc(data.method)}</p><p><a href="/guide-cases.js">JavaScript · guide-cases.js</a> · <a href="/file-codec.js">JavaScript · file-codec.js</a></p><h3>${esc(L[12])}</h3><p>${esc(data.limits)}</p></section><section class="article-references"><h2>${lang === 'ko' ? '참고 자료' : lang === 'en' ? 'References' : L[14]}</h2><ul>${sourceLinks.filter((_,n) => i === 0 ? [0,1,4].includes(n) : i === 1 ? [1,3].includes(n) : i === 2 ? [0,2].includes(n) : i === 3 ? n === 0 : [1,3].includes(n)).map(([label,href]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('')}</ul></section><nav aria-label="${esc(L[13])}">${notes.map(n => `<p><a href="${keys[n]}.html">${titles[keys[n]]}</a> — ${esc(data.scopes[n])}</p>`).join('')}</nav>${resources(key)}</article></main>`;
+  const main = `<main class="info-page" data-editorial-guide="${group}"><nav class="article-breadcrumb" aria-label="Decodex"><a href="./">Decodex</a> → <a href="guides.html">${hubTitle}</a></nav><section class="intro"><p class="eyebrow">DECODEX · BASE64</p><h1>${esc(title)}</h1><p class="description">${esc(description)}</p><p class="article-byline"><a href="https://github.com/cradix256">cradix256 · Decodex</a> · ${esc(L[15])}: <time datetime="${modified}">${modified}</time></p></section><article class="info-content"><nav class="article-tool-links" aria-label="Decodex"><a href="./">Base64 → Text</a><a href="encode.html">Text → Base64</a></nav><nav class="article-toc" aria-label="${esc(L[0])}"><a href="#verified-cases">${esc(L[0])}</a><a href="#interpretation">${esc(L[11])}</a><a href="#reproduce">${esc(L[10])}</a><a href="#method">${esc(L[14])}</a></nav>${prose}${lab}<section id="interpretation"><h2>${esc(L[11])}</h2><p>${esc(data.findings[i])}</p></section><section id="reproduce"><h2>${esc(L[10])}</h2><p>${esc(data.steps[i])}</p>${snippets}<p><a class="article-example" href="${demo}">${esc(demoLabel)}</a></p></section><section id="method"><h2>${esc(L[14])}</h2><p>${esc(data.method)}</p><p><a href="/guide-cases.js">JavaScript · guide-cases.js</a> · <a href="/file-codec.js">JavaScript · file-codec.js</a></p><h3>${esc(L[12])}</h3><p>${esc(data.limits)}</p></section><section class="article-references"><h2>${lang === 'ko' ? '참고 자료' : lang === 'en' ? 'References' : L[14]}</h2><ul>${sourceLinks.filter((_,n) => i === 0 ? [0,1,4].includes(n) : i === 1 ? [1,3].includes(n) : i === 2 ? [0,2].includes(n) : i === 3 ? n === 0 : [1,3].includes(n)).map(([label,href]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('')}</ul></section><nav aria-label="${esc(L[13])}">${notes.map(n => `<p><a href="${keys[n]}.html">${titles[keys[n]]}</a> — ${esc(data.scopes[n])}</p>`).join('')}</nav>${resources(key)}</article></main>`;
   const header = file.match(/<header[\s\S]*?<\/header>/)[0], footer = file.match(/<footer[\s\S]*?<\/footer>/)[0];
   fs.writeFileSync(path.join(root,dir,page), `<!DOCTYPE html>\n<html lang="${lang}"><head>${head}</head><body data-lang="${lang}">${header}${main}${footer}</body></html>\n`);
  }
@@ -86,6 +95,10 @@ for (const [lang, data] of Object.entries(evidence)) {
   html = html.replace(/\s*<nav class="guide-discovery"[\s\S]*?<\/nav>/g,'');
   // Keep the inline usage instructions, link the long format explanations to their owners.
   for (const paragraph of [articles.base64url.sections[0][1],articles['base64-padding'].sections[0][1]]) html = html.replace(`<p>${esc(paragraph)}</p>`,'');
+  if (page === 'index.html' && charsetLinks && !html.includes('data-charset-guide')) {
+   const guideLink = `<p data-charset-guide><a href="base64-korean.html">${esc(charsetLinks.guide)}</a></p>`;
+   html = html.replace(/(<section class="converter-topic" id="decode-topic-1">[\s\S]*?)(<\/section>)/, (_, topic, end) => topic + guideLink + end);
+  }
   const helpLabel = esc(helpLabels[lang.toLowerCase()]);
   const nav = `<nav class="guide-discovery" aria-label="${helpLabel}"><a href="guides.html">${helpLabel}</a></nav>`;
   html = html.replace(/(<form id="converter"[\s\S]*?<\/form>)/, '$1' + nav);
