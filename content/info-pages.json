@@ -10,7 +10,7 @@
     "filesHeading": "Files you convert",
     "files": "Selected files, their contents and converted output are processed in your browser, without upload to a conversion server. Decodex does not send file contents or filenames as analytics events. Downloads are saved by your browser to your device. Your browser and device may retain downloaded files until you delete them.",
     "adsHeading": "Advertising and advertising cookies",
-    "adsStatus": "Decodex does not currently display ads or load AdSense advertising code. The following describes how Google AdSense would process information if ads are introduced; it does not mean advertising is active today.",
+    "adsStatus": "This section explains how Google AdSense processes information on pages that load its advertising code.",
     "adsCookies": "If Google AdSense is enabled, Google and third-party advertising providers may use cookies to serve ads based on prior visits to this site or other websites. Google advertising cookies allow Google and its partners to serve personalized ads based on those visits. Advertising providers may process information such as IP addresses, browser details and ad interactions under their own policies.",
     "adsChoices": "You can manage or opt out of Google personalized ads in Google My Ad Center and review third-party advertising choices at AboutAds.info. Where required, a consent message will be provided before the relevant advertising storage or processing; you can then change your choices through that message. Provider details and this policy will be updated when advertising is introduced."
   },
@@ -25,7 +25,7 @@
     "filesHeading": "변환하는 파일",
     "files": "선택한 파일, 파일 내용과 변환 결과는 브라우저에서 처리하며 변환 서버에 업로드하지 않습니다. Decodex는 파일 내용이나 파일 이름을 애널리틱스 이벤트에 보내지 않습니다. 결과 다운로드 시 브라우저가 기기에 파일을 저장하며, 다운로드한 파일은 사용자가 삭제할 때까지 브라우저나 기기에 남을 수 있습니다.",
     "adsHeading": "광고와 광고 쿠키",
-    "adsStatus": "현재 Decodex는 광고를 표시하거나 AdSense 광고 코드를 불러오지 않습니다. 아래 내용은 향후 Google AdSense를 도입할 경우의 정보 처리 안내이며, 현재 광고가 작동한다는 의미는 아닙니다.",
+    "adsStatus": "이 항목은 Google AdSense 광고 코드를 불러오는 페이지에서 정보가 처리되는 방식을 안내합니다.",
     "adsCookies": "Google AdSense를 도입하면 Google 및 서드 파티 광고 제공업체가 쿠키를 사용하여 이 사이트 또는 다른 웹사이트의 이전 방문 기록에 따른 광고를 게재할 수 있습니다. Google 광고 쿠키를 통해 Google과 파트너는 이러한 방문 기록을 바탕으로 개인 맞춤 광고를 제공할 수 있습니다. 광고 제공업체는 자체 정책에 따라 IP 주소, 브라우저 정보, 광고 상호작용 등을 처리할 수 있습니다.",
     "adsChoices": "Google 내 광고 센터에서 개인 맞춤 광고를 관리하거나 거부할 수 있으며, AboutAds.info에서 서드 파티 광고에 대한 선택 방법을 확인할 수 있습니다. 동의가 필요한 지역에서는 관련 광고 저장·정보 처리 전에 동의 안내를 제공하고 해당 안내에서 선택을 변경할 수 있도록 준비합니다. 광고 도입 시 실제 제공업체와 이 방침을 갱신합니다."
   },
@@ -40,7 +40,7 @@
     "filesHeading": "Archivos que conviertes",
     "files": "Los archivos seleccionados, su contenido y los resultados se procesan en el navegador, sin subirlos a un servidor de conversión. Decodex no envía contenido ni nombres de archivos en eventos de analítica. El navegador guarda las descargas en tu dispositivo; pueden permanecer allí hasta que las borres.",
     "adsHeading": "Publicidad y cookies publicitarias",
-    "adsStatus": "Decodex no muestra anuncios ni carga código publicitario de AdSense actualmente. Esta sección explica el tratamiento previsto si se incorpora Google AdSense, no una actividad publicitaria actual.",
+    "adsStatus": "Esta sección explica cómo Google AdSense trata la información en las páginas que cargan su código publicitario.",
     "adsCookies": "Si se incorpora Google AdSense, Google y proveedores publicitarios externos pueden utilizar cookies para mostrar anuncios según visitas anteriores a este u otros sitios. Las cookies publicitarias de Google permiten a Google y sus socios ofrecer anuncios personalizados según esas visitas. Los proveedores pueden tratar direcciones IP, datos del navegador e interacciones publicitarias conforme a sus políticas.",
     "adsChoices": "Puedes gestionar o rechazar los anuncios personalizados de Google en Mi centro de anuncios y consultar las opciones de terceros en AboutAds.info. Cuando sea necesario, se ofrecerá un mensaje de consentimiento antes del almacenamiento o tratamiento publicitario correspondiente, con opciones para cambiar tu elección. Al introducir publicidad se actualizarán los proveedores y esta política."
   },
@@ -55,7 +55,7 @@
     "filesHeading": "Arquivos convertidos",
     "files": "Os arquivos selecionados, seu conteúdo e os resultados são processados no navegador, sem envio a um servidor de conversão. O Decodex não envia conteúdo nem nomes de arquivos em eventos de análise. O navegador salva os downloads no dispositivo, onde podem permanecer até você excluí-los.",
     "adsHeading": "Publicidade e cookies de anúncios",
-    "adsStatus": "O Decodex não exibe anúncios nem carrega código publicitário do AdSense atualmente. Esta seção descreve o tratamento previsto caso o Google AdSense seja adotado, não publicidade ativa hoje.",
+    "adsStatus": "Esta seção explica como o Google AdSense trata as informações nas páginas que carregam seu código publicitário.",
     "adsCookies": "Se o Google AdSense for adotado, o Google e fornecedores terceiros poderão usar cookies para exibir anúncios com base em visitas anteriores a este ou outros sites. Os cookies de anúncios do Google permitem que o Google e seus parceiros ofereçam anúncios personalizados com base nessas visitas. Os fornecedores podem processar IP, dados do navegador e interações com anúncios segundo suas próprias políticas.",
     "adsChoices": "Você pode gerenciar ou desativar anúncios personalizados do Google na Minha central de anúncios e consultar opções de terceiros em AboutAds.info. Quando necessário, haverá uma mensagem de consentimento antes do armazenamento ou tratamento publicitário correspondente, com opções para alterar sua escolha. Os fornecedores e esta política serão atualizados quando os anúncios forem introduzidos."
   },
@@ -70,7 +70,7 @@
     "filesHeading": "Umgewandelte Dateien",
     "files": "Ausgewählte Dateien, ihre Inhalte und die Ergebnisse werden im Browser verarbeitet und nicht auf einen Umwandlungsserver hochgeladen. Decodex sendet weder Dateiinhalte noch Dateinamen als Analyseereignisse. Downloads werden vom Browser auf deinem Gerät gespeichert und können dort bleiben, bis du sie löschst.",
     "adsHeading": "Werbung und Werbe-Cookies",
-    "adsStatus": "Decodex zeigt derzeit keine Werbung und lädt keinen AdSense-Werbecode. Dieser Abschnitt beschreibt die mögliche Verarbeitung bei einer späteren Einführung von Google AdSense; Werbung ist heute nicht aktiv.",
+    "adsStatus": "Dieser Abschnitt erklärt, wie Google AdSense Informationen auf Seiten verarbeitet, die seinen Werbecode laden.",
     "adsCookies": "Bei Einführung von Google AdSense können Google und andere Werbeanbieter Cookies nutzen, um Anzeigen anhand früherer Besuche dieser oder anderer Websites auszuspielen. Google-Werbe-Cookies ermöglichen Google und seinen Partnern personalisierte Werbung anhand dieser Besuche. Anbieter können IP-Adressen, Browserinformationen und Anzeigeninteraktionen nach ihren eigenen Richtlinien verarbeiten.",
     "adsChoices": "Personalisierte Google-Werbung kannst du in Mein Anzeigen-Center verwalten oder deaktivieren; Optionen anderer Anbieter findest du bei AboutAds.info. Wo erforderlich, wird vor entsprechender werbebezogener Speicherung oder Verarbeitung eine Einwilligungsmitteilung mit Änderungsmöglichkeiten bereitgestellt. Bei Einführung von Werbung werden Anbieter und diese Richtlinie aktualisiert."
   },
@@ -85,7 +85,7 @@
     "filesHeading": "変換するファイル",
     "files": "選択したファイル、その内容、変換結果はブラウザーで処理し、変換サーバーにはアップロードしません。Decodexはファイル内容やファイル名を解析イベントに送信しません。ダウンロードはブラウザーが端末に保存し、削除するまで残る場合があります。",
     "adsHeading": "広告と広告Cookie",
-    "adsStatus": "現在Decodexは広告を表示せず、AdSense広告コードも読み込みません。以下は今後Google AdSenseを導入する場合の説明であり、現在広告が稼働していることを意味しません。",
+    "adsStatus": "この項目では、Google AdSense の広告コードを読み込むページでの情報の取り扱いについて説明します。",
     "adsCookies": "Google AdSenseを導入した場合、Googleや第三者の広告配信事業者は、このサイトや他のサイトへの過去の訪問に基づく広告のためにCookieを使用する場合があります。Googleの広告Cookieにより、Googleとパートナーは訪問履歴に基づくパーソナライズ広告を配信できます。事業者は自社の方針に従いIPアドレス、ブラウザー情報、広告操作などを処理する場合があります。",
     "adsChoices": "Googleのマイ アド センターでパーソナライズ広告を管理・無効化でき、AboutAds.infoで第三者の広告に関する選択肢を確認できます。必要な地域では関連する広告用の保存・情報処理の前に同意メッセージを用意し、選択を変更できるようにします。広告導入時に実際の事業者と本方針を更新します。"
   },
@@ -100,7 +100,7 @@
     "filesHeading": "转换的文件",
     "files": "所选文件、文件内容和转换结果在浏览器中处理，不上传至转换服务器。Decodex不会在分析事件中发送文件内容或文件名。浏览器将下载内容保存到设备，可能保留至用户删除。",
     "adsHeading": "广告和广告Cookie",
-    "adsStatus": "Decodex目前不显示广告，也不加载AdSense广告代码。以下说明未来采用Google AdSense时的信息处理方式，不代表目前已启用广告。",
+    "adsStatus": "本节说明 Google AdSense 如何处理加载其广告代码的页面上的信息。",
     "adsCookies": "如果采用Google AdSense，Google和第三方广告提供者可能使用Cookie，根据用户之前访问本站或其他网站的记录展示广告。Google广告Cookie允许Google及其合作伙伴依据这些访问记录提供个性化广告。提供者可能按照各自政策处理IP地址、浏览器信息和广告互动。",
     "adsChoices": "用户可在Google我的广告中心管理或停用个性化广告，并在AboutAds.info查看第三方广告选择。需要同意的地区将在相关广告存储或处理之前提供同意提示，并允许修改选择。启用广告时将更新实际提供者和本政策。"
   },
@@ -115,7 +115,7 @@
     "filesHeading": "Fichiers convertis",
     "files": "Les fichiers sélectionnés, leur contenu et les résultats sont traités dans le navigateur, sans envoi à un serveur de conversion. Decodex n’envoie ni contenu ni nom de fichier dans les événements d’analyse. Le navigateur enregistre les téléchargements sur votre appareil, où ils peuvent rester jusqu’à leur suppression.",
     "adsHeading": "Publicité et cookies publicitaires",
-    "adsStatus": "Decodex n’affiche actuellement aucune publicité et ne charge aucun code publicitaire AdSense. Cette section décrit le traitement envisagé si Google AdSense est introduit, et non une publicité active aujourd’hui.",
+    "adsStatus": "Cette section explique comment Google AdSense traite les informations sur les pages qui chargent son code publicitaire.",
     "adsCookies": "Si Google AdSense est introduit, Google et des fournisseurs publicitaires tiers peuvent utiliser des cookies pour afficher des annonces selon les visites antérieures sur ce site ou d’autres sites. Les cookies publicitaires de Google permettent à Google et à ses partenaires de personnaliser les annonces selon ces visites. Les fournisseurs peuvent traiter les adresses IP, informations du navigateur et interactions publicitaires selon leurs propres politiques.",
     "adsChoices": "Vous pouvez gérer ou désactiver les annonces personnalisées de Google dans Mes préférences publicitaires et consulter les choix des tiers sur AboutAds.info. Si nécessaire, un message de consentement sera proposé avant le stockage ou le traitement publicitaire concerné, avec la possibilité de modifier vos choix. Les fournisseurs et cette politique seront mis à jour lors de l’introduction des annonces."
   },
@@ -130,7 +130,7 @@
     "filesHeading": "File convertiti",
     "files": "I file selezionati, il loro contenuto e i risultati vengono elaborati nel browser, senza caricamento su un server di conversione. Decodex non invia contenuti o nomi dei file negli eventi di analisi. Il browser salva i download sul dispositivo, dove possono rimanere fino alla loro eliminazione.",
     "adsHeading": "Pubblicità e cookie pubblicitari",
-    "adsStatus": "Decodex attualmente non mostra annunci e non carica codice pubblicitario AdSense. Questa sezione descrive il trattamento previsto in caso di introduzione di Google AdSense, non pubblicità attiva oggi.",
+    "adsStatus": "Questa sezione spiega come Google AdSense tratta le informazioni nelle pagine che caricano il suo codice pubblicitario.",
     "adsCookies": "Se viene introdotto Google AdSense, Google e fornitori pubblicitari terzi possono usare cookie per mostrare annunci basati sulle visite precedenti a questo o ad altri siti. I cookie pubblicitari di Google consentono a Google e ai suoi partner di personalizzare gli annunci in base a tali visite. I fornitori possono elaborare IP, dati del browser e interazioni pubblicitarie secondo le proprie politiche.",
     "adsChoices": "Puoi gestire o disattivare gli annunci personalizzati di Google in Il mio centro per gli annunci e consultare le opzioni di terzi su AboutAds.info. Dove necessario, un messaggio di consenso precederà la memorizzazione o il trattamento pubblicitario pertinente e consentirà di modificare le scelte. Fornitori e questa informativa saranno aggiornati all’introduzione degli annunci."
   },
@@ -145,7 +145,7 @@
     "filesHeading": "Bestanden die je omzet",
     "files": "Geselecteerde bestanden, hun inhoud en de resultaten worden in de browser verwerkt, zonder upload naar een conversieserver. Decodex stuurt geen bestandsinhoud of bestandsnamen in analysegebeurtenissen. Downloads worden door de browser op je apparaat opgeslagen en kunnen blijven staan tot je ze verwijdert.",
     "adsHeading": "Advertenties en advertentiecookies",
-    "adsStatus": "Decodex toont momenteel geen advertenties en laadt geen AdSense-advertentiecode. Dit onderdeel beschrijft de mogelijke verwerking als Google AdSense wordt ingevoerd, niet actieve advertenties op dit moment.",
+    "adsStatus": "Dit onderdeel legt uit hoe Google AdSense informatie verwerkt op pagina’s die de advertentiecode laden.",
     "adsCookies": "Als Google AdSense wordt ingevoerd, kunnen Google en externe advertentieaanbieders cookies gebruiken voor advertenties op basis van eerdere bezoeken aan deze of andere websites. Google-advertentiecookies laten Google en partners gepersonaliseerde advertenties op basis van die bezoeken tonen. Aanbieders kunnen IP-adressen, browsergegevens en advertentie-interacties volgens hun eigen beleid verwerken.",
     "adsChoices": "Je kunt gepersonaliseerde Google-advertenties beheren of uitschakelen in Mijn advertentiecentrum en opties van derden bekijken op AboutAds.info. Waar nodig komt er vóór de betreffende advertentieopslag of verwerking een toestemmingsbericht waarmee je keuzes kunt wijzigen. Aanbieders en dit beleid worden bijgewerkt als advertenties worden ingevoerd."
   },
@@ -160,7 +160,7 @@
     "filesHeading": "रूपांतरित फ़ाइलें",
     "files": "चुनी हुई फ़ाइलें, उनकी सामग्री और परिणाम ब्राउज़र में संसाधित होते हैं; रूपांतरण सर्वर पर अपलोड नहीं किए जाते। Decodex फ़ाइल सामग्री या नाम विश्लेषण इवेंट में नहीं भेजता। ब्राउज़र डाउनलोड को डिवाइस पर सहेजता है और वे आपके मिटाने तक रह सकते हैं।",
     "adsHeading": "विज्ञापन और विज्ञापन कुकी",
-    "adsStatus": "Decodex अभी विज्ञापन नहीं दिखाता और AdSense विज्ञापन कोड लोड नहीं करता। यह भाग भविष्य में Google AdSense जोड़ने पर संभावित डेटा प्रक्रिया बताता है; इसका अर्थ यह नहीं कि अभी विज्ञापन सक्रिय हैं।",
+    "adsStatus": "यह भाग बताता है कि Google AdSense अपना विज्ञापन कोड लोड करने वाले पेजों पर जानकारी कैसे संभालता है।",
     "adsCookies": "Google AdSense जोड़ने पर Google और तीसरे पक्ष के विज्ञापन प्रदाता इस या अन्य साइटों की पिछली विज़िट के आधार पर विज्ञापन दिखाने के लिए कुकी उपयोग कर सकते हैं। Google विज्ञापन कुकी Google और उसके भागीदारों को उन विज़िट के आधार पर व्यक्तिगत विज्ञापन दिखाने देती हैं। प्रदाता अपनी नीतियों के अनुसार IP, ब्राउज़र जानकारी और विज्ञापन इंटरैक्शन संसाधित कर सकते हैं।",
     "adsChoices": "Google के मेरा विज्ञापन केंद्र में व्यक्तिगत विज्ञापन प्रबंधित या बंद कर सकते हैं और AboutAds.info पर तीसरे पक्ष के विकल्प देख सकते हैं। जहाँ आवश्यक हो, संबंधित विज्ञापन संग्रहण या डेटा प्रक्रिया से पहले सहमति संदेश दिया जाएगा, जिसमें अपनी पसंद बदल सकेंगे। विज्ञापन शुरू होने पर प्रदाताओं और इस नीति को अपडेट किया जाएगा।"
   },
@@ -175,7 +175,7 @@
     "filesHeading": "Преобразуемые файлы",
     "files": "Выбранные файлы, их содержимое и результаты обрабатываются в браузере, без загрузки на сервер преобразования. Decodex не отправляет содержимое или имена файлов в событиях аналитики. Браузер сохраняет скачанные файлы на устройстве; они могут оставаться там до удаления.",
     "adsHeading": "Реклама и рекламные cookie",
-    "adsStatus": "Сейчас Decodex не показывает рекламу и не загружает рекламный код AdSense. Этот раздел описывает возможную обработку при будущем подключении Google AdSense, а не действующую сегодня рекламу.",
+    "adsStatus": "В этом разделе описано, как Google AdSense обрабатывает информацию на страницах, загружающих его рекламный код.",
     "adsCookies": "При подключении Google AdSense Google и сторонние рекламные поставщики могут использовать cookie для рекламы на основе предыдущих посещений этого и других сайтов. Рекламные cookie Google позволяют Google и партнёрам персонализировать объявления по этим посещениям. Поставщики могут обрабатывать IP-адреса, сведения браузера и взаимодействия с рекламой согласно своим политикам.",
     "adsChoices": "Персонализированной рекламой Google можно управлять или отключить её в Моем центре рекламы; варианты сторонних поставщиков доступны на AboutAds.info. Там, где требуется, перед соответствующим рекламным хранением или обработкой будет показано сообщение о согласии с возможностью изменить выбор. При введении рекламы поставщики и эта политика будут обновлены."
   }
