@@ -4,6 +4,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
 const omitted = new Set(['dist', 'node_modules', 'scripts', 'content']);
+const adsenseCode = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2673251249528164" crossorigin="anonymous"></script>';
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
 const pages = [];
@@ -18,8 +19,16 @@ function copy(directory, prefix = '') {
     if (!/\.(html|css|js|png|ico|svg|jpg|jpeg|webp|woff2?|xml|txt|webmanifest)$/i.test(entry.name)) continue;
     const target = path.join(output, relative);
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.copyFileSync(path.join(directory, entry.name), target);
+    const source = path.join(directory, entry.name);
     if (relative.endsWith('.html')) pages.push(relative);
+    if (entry.name === 'index.html' || entry.name === 'encode.html') {
+      const html = fs.readFileSync(source, 'utf8');
+      if (/<body\b[^>]*\sdata-mode="(?:decode|encode)"/.test(html)) {
+        fs.writeFileSync(target, html.replace('</head>', `${adsenseCode}\n</head>`));
+        continue;
+      }
+    }
+    fs.copyFileSync(source, target);
   }
 }
 copy(root);
