@@ -34,7 +34,12 @@ for (const [lang, text] of Object.entries(copy)) {
   const project = sourceLanguage
     ? about.match(/<h2>(?:Project and feedback|프로젝트와 의견)<\/h2>[\s\S]*?(?=<\/article>)/)?.[0] || ''
     : '<p><a href="https://github.com/cradix256/Decodex">GitHub · Decodex · cradix256</a></p>';
-  const aboutBody = section(text.featuresHeading, [text.features]) + section(text.limitsHeading, [text.limits]) + `<p><a href="privacy.html">${escape(privacyLabel)}</a></p>` + project;
+  const toolLink = lang === 'en'
+    ? '<p>Try the <a href="/">Decodex Base64 tools</a> to convert text and files in your browser.</p>'
+    : lang === 'ko'
+      ? '<p><a href="/ko/">Decodex Base64 변환기</a>에서 텍스트와 파일을 바로 변환할 수 있습니다.</p>'
+      : '';
+  const aboutBody = section(text.featuresHeading, [text.features]) + toolLink + section(text.limitsHeading, [text.limits]) + `<p><a href="privacy.html">${escape(privacyLabel)}</a></p>` + project;
   about = about.replace(/(<article\b[^>]*>)[\s\S]*?<\/article>/, `$1${aboutBody}</article>`);
   about = about.replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*(">)/g, `$1${escape(text.description)}$2`);
   about = about.replace(/(<p class="description">)[\s\S]*?(<\/p>)/, `$1${escape(text.description)}$2`);
