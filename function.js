@@ -210,9 +210,12 @@ async function convert(trigger = 'manual') {
 }
 document.getElementById('converter').addEventListener('submit', event => { event.preventDefault(); convert(); });
 input.addEventListener('input', scheduleAutoConvert);
-if (charsetSelect) charsetSelect.addEventListener('change', () => {
+function updateCharsetCaption() {
   const caption = document.getElementById('charset-value');
   if (caption) caption.textContent = charsetSelect.selectedOptions?.[0]?.textContent || 'UTF-8';
+}
+if (charsetSelect) charsetSelect.addEventListener('change', () => {
+  updateCharsetCaption();
   scheduleAutoConvert();
 });
 input.addEventListener('compositionstart', () => { composing = true; cancelAutoConvert(); cancelAnalytics(); });
@@ -275,10 +278,21 @@ syncCopyButton();
 if (window.location && typeof URLSearchParams !== 'undefined') {
   const preset = new URLSearchParams(window.location.search).get('example');
   const examples = mode === 'encode'
-    ? { unicode: '안녕하세요 😀' }
-    : { base64url: '8J-YgA', padding: 'Zg', unicode: '7JWI64WV7ZWY7IS47JqUIPCfmIA=' };
+    ? { unicode: { value: '안녕하세요 😀' } }
+    : {
+      base64url: { value: '8J-YgA' },
+      padding: { value: 'Zg' },
+      unicode: { value: '7JWI64WV7ZWY7IS47JqUIPCfmIA=' },
+      'hangul-utf8': { value: '7ZWc6riA', encoding: 'utf-8' },
+      'hangul-cp949': { value: 'x9Gx2w==', encoding: 'euc-kr' }
+    };
   if (Object.prototype.hasOwnProperty.call(examples, preset)) {
-    input.value = examples[preset];
+    const example = examples[preset];
+    if (example.encoding && charsetSelect) {
+      charsetSelect.value = example.encoding;
+      updateCharsetCaption();
+    }
+    input.value = example.value;
     scheduleAutoConvert();
   }
 }
