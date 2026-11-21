@@ -48,6 +48,7 @@ for (const [lang, data] of Object.entries(evidence)) {
  const hub = fs.readFileSync(hubPath, 'utf8');
  const hubTitle = hub.match(/<h1[^>]*>([^<]*)<\/h1>/)[1];
  const titles = Object.fromEntries(keys.map(key => [key, files[key].match(/<h1[^>]*>([^<]*)<\/h1>/)[1]]));
+ if (lang === 'ko') titles['base64-korean'] = 'Base64 디코딩 후 한글이 깨질 때 | UTF-8·CP949 비교';
  const resources = exclude => `<section class="guide-resources" data-new-guides><h2>${esc(L[13])}</h2><div class="guide-grid">${keys.filter(key => key !== exclude).map(key => `<a class="guide-card" href="${key}.html"><h3>${titles[key]}</h3><p>${esc(data.scopes[keys.indexOf(key)])}</p></a>`).join('')}</div></section>`;
  for (let i = 0; i < keys.length; i++) {
   const key = keys[i], group = groups[i], file = files[key], page = key + '.html';
@@ -57,11 +58,15 @@ for (const [lang, data] of Object.entries(evidence)) {
   // Only the English and Korean articles use the five-section source layout.
   const keep = i === 2 ? [2,3,4] : i === 3 ? [0,2,4] : [0,1,4];
   const sections = i < 2 ? (extra[lang]?.[i] || []) : extra[lang] ? existingSections.filter((_, n) => keep.includes(n)) : existingSections;
-  const modified = i >= 2 && !extra[lang] ? '2026-11-17' : date;
+  const koreanCharsetGuide = lang === 'ko' && key === 'base64-korean';
+  const modified = koreanCharsetGuide ? '2026-11-21' : i >= 2 && !extra[lang] ? '2026-11-17' : date;
   const encoderLink = i === 1 && charsetLinks
    ? `<p><a href="encode.html">${esc(charsetLinks.encoder)}</a></p>`
    : '';
-  const prose = sections.map(([h,p],n) => `<section id="detail-${n+1}"><h2>${esc(h)}</h2><p>${esc(p)}</p>${n === 0 ? encoderLink : ''}</section>`).join('');
+  const decoderExamples = koreanCharsetGuide
+   ? '<ul><li><code>7ZWc6riA</code> · <a href="./?example=hangul-utf8#converter">UTF-8로 한글 디코딩해 보기</a></li><li><code>x9Gx2w==</code> · <a href="./?example=hangul-cp949#converter">EUC-KR / CP949로 한글 디코딩해 보기</a></li></ul>'
+   : '';
+  const prose = sections.map(([h,p],n) => `<section id="detail-${n+1}"><h2>${esc(h)}</h2><p>${esc(p)}</p>${n === 0 ? decoderExamples + encoderLink : ''}</section>`).join('');
   let head = file.match(/<head>([\s\S]*?)<\/head>/)[1]
    .replace(/\s*<script src="\/(?:file-codec|charsets|guide-cases|guide-lab)\.js[^<]*<\/script>/g, '')
    .replace(/\s*<link rel="stylesheet" href="\/guide-lab\.css[^"]*">/g, '')
@@ -69,6 +74,9 @@ for (const [lang, data] of Object.entries(evidence)) {
    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)} | Decodex</title>`)
    .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*(">)/g, (_,a,b) => a + esc(description) + b)
    .replace(/(<meta property="og:type" content=")[^"]*(">)/, '$1article$2');
+  if (koreanCharsetGuide) {
+   head = head.replace(/(<meta property="og:title" content=")[^"]*(">)/, (_, start, end) => start + esc(title) + ' | Decodex' + end);
+  }
   const schema = [ {'@context':'https://schema.org','@type':'Article', headline:title, description, inLanguage:lang, mainEntityOfPage:url(lang,page), datePublished:'2026-10-03', dateModified:modified, author:{'@type':'Person',name:'cradix256',url:'https://github.com/cradix256'},publisher:{'@type':'Organization',name:'Decodex',url:'https://decodex.fyi/'}}, {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Decodex',item:url(lang,'')},{'@type':'ListItem',position:2,name:hubTitle,item:url(lang,'guides.html')},{'@type':'ListItem',position:3,name:title,item:url(lang,page)}]} ];
   head += `\n<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>\n<link rel="stylesheet" href="/guide-lab.css?v=20261021">\n`;
   for (const src of ['file-codec.js','charsets.js','guide-cases.js','guide-lab.js']) head += `<script src="/${src}?v=20261021" defer></script>\n`;
