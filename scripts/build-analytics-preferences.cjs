@@ -9,7 +9,7 @@ function visit(dir) {
   if(!entry.name.endsWith('.html')) continue;
   let html=fs.readFileSync(file,'utf8');
   if(!html.includes('www.googletagmanager.com/gtag/js')) continue;
-  html=html.replace(/function\.js\?v=[^"\s]+/g,'function.js?v=20261031analytics1');
+  html=html.replace(/function\.js\?v=[^"\s]+/g,'function.js?v=20261121hangul1');
   html=html.replace(/\s*<script src="\/analytics-preferences\.js[^\"]*"><\/script>/g,'');
   html=html.replace(/(<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js[^\"]*"><\/script>)/,'<script src="/analytics-preferences.js?v=20261031b"></script>\n$1');
   fs.writeFileSync(file,html);count++;
