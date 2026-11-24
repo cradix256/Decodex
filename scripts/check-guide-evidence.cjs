@@ -31,6 +31,14 @@ const groups = ['errors','charset','url','padding','javascript'];
       assert.equal((html.match(/data-guide-lab=/g)||[]).length,1);
       for (const file of ['guide-cases.js','guide-lab.js','charsets.js','file-codec.js']) assert.equal(html.split('/'+file+'?').length-1,1);
       assert.equal(html.split('/guide-lab.css?').length-1,1);
+      const hasComparison = lang === 'ko' && keys[i] === 'base64-korean';
+      assert.equal((html.match(/data-charset-comparison\b/g) || []).length, Number(hasComparison));
+      assert.equal(html.split('/charset-comparison.js?').length - 1, Number(hasComparison));
+      if (hasComparison) {
+        assert.match(html, /href="#charset-comparison"/);
+        assert.match(html, /data-charset-output="utf-8"/);
+        assert.match(html, /data-charset-output="euc-kr"/);
+      }
       assert.ok(html.includes(data.scopes[i].replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')));
       const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)[1]);
       if (translated && articles[keys[i]]) {
@@ -54,6 +62,7 @@ const groups = ['errors','charset','url','padding','javascript'];
     for (const page of ['index.html','encode.html']) {
       const html=fs.readFileSync(path.join(root,dir,page),'utf8');
       assert.equal((html.match(/class="guide-discovery"/g)||[]).length,1);
+      if (lang === 'ko' && page === 'index.html') assert.match(html, /href="base64-korean\.html#charset-comparison"/);
     }
   }
   console.log(`PASS ${count} measured fixtures; independent UTF-8/CP949 bytes; 60 localized articles, metadata, assets, links and anchors; 24 discovery menus`);
