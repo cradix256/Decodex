@@ -1,6 +1,6 @@
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const assert = require('node:assert/strict');
-const {webcrypto} = require('node:crypto');
+const {createHash, webcrypto} = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const context = {window:{}, TextEncoder, TextDecoder, Uint8Array, atob, btoa, URLSearchParams, crypto:webcrypto};
 vm.createContext(context);
@@ -20,6 +20,14 @@ const groups = ['errors','charset','url','padding','javascript'];
   assert.equal(iconv.encode('한글','cp949').toString('base64'),'x9Gx2w==');
   assert.equal(Buffer.from('한글').toString('base64'),'7ZWc6riA');
   assert.equal(Buffer.from('é').toString('base64'),'w6k=');
+  const png = fs.readFileSync(path.join(root, 'examples/sample-grid.png'));
+  const base64 = fs.readFileSync(path.join(root, 'examples/sample-grid.png.base64.txt'), 'utf8');
+  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+  assert.equal(png.readUInt32BE(16), 8);
+  assert.equal(png.readUInt32BE(20), 8);
+  assert.equal(context.decodexFiles.encode(png), base64.trim());
+  assert.deepEqual(Buffer.from(context.decodexFiles.decode(base64)), png);
+  const pngDigest = createHash('sha256').update(png).digest('hex');
   const locales = require('../content/guide-evidence.json');
   for (const [lang,data] of Object.entries(locales)) {
     const dir = lang === 'en' ? '' : lang.toLowerCase();
@@ -59,9 +67,21 @@ const groups = ['errors','charset','url','padding','javascript'];
         if (target.hash) assert.ok(fs.readFileSync(filename,'utf8').includes(`id="${target.hash.slice(1)}"`),`${lang}: missing anchor ${ref}`);
       }
     }
+    if (!translated) {
+      const hub = fs.readFileSync(path.join(root, dir, 'guides.html'), 'utf8');
+      assert.match(hub, /id="file-practice"/);
+      assert.ok(hub.includes(pngDigest));
+      for (const target of ['/examples/sample-grid.png', '/examples/sample-grid.png.base64.txt', 'encode.html#file-converter', './#file-converter']) {
+        assert.ok(hub.includes(`href="${target}"`), `${lang}: missing exercise link ${target}`);
+      }
+    }
     for (const page of ['index.html','encode.html']) {
       const html=fs.readFileSync(path.join(root,dir,page),'utf8');
       assert.equal((html.match(/class="guide-discovery"/g)||[]).length,1);
+      if (!translated) {
+        assert.match(html, /href="guides\.html#file-practice"/);
+        assert.match(html, /id="file-converter"/);
+      }
       if (lang === 'ko' && page === 'index.html') assert.match(html, /href="base64-korean\.html#charset-comparison"/);
     }
   }

@@ -1,5 +1,6 @@
 // Final editorial pass: preserve URLs, give each guide one job, publish reproducible evidence.
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+const { createHash } = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const evidence = require('../content/guide-evidence.json');
 const sandbox = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'guide-cases.js'), 'utf8'), sandbox);
@@ -60,6 +61,45 @@ const charsetComparison = `<section class="charset-comparison" id="charset-compa
   </form>
   <p class="charset-comparison-note">두 결과가 모두 나오면 알고 있는 원문이나 원본 시스템의 인코딩 설정과 대조하세요.</p>
 </section>`;
+const practice = {
+ en: {
+  title: 'Restore a sample PNG from Base64',
+  original: 'Download the original PNG',
+  encoded: 'Download the Base64 text file',
+  encode: 'Open the file encoder',
+  decode: 'Open the file decoder',
+  steps: [
+   'Download the 8 × 8 checkerboard PNG. To make your own Base64 text file, add the PNG to the file encoder, convert it and download the result. The example text file below contains the same encoded data.',
+   'Add sample-grid.png.base64.txt to the file decoder, convert it and download the restored PNG. The decoder restores the original name, sample-grid.png.',
+   'Open the newly downloaded PNG and check that it shows the same 8 × 8 checkerboard as the original. For a byte-for-byte check, calculate the SHA-256 of both files and compare it with the digest below.',
+  ],
+ },
+ ko: {
+  title: 'Base64에서 PNG 파일 복원하기',
+  original: '원본 PNG 다운로드',
+  encoded: 'Base64 텍스트 파일 다운로드',
+  encode: '파일 인코더 열기',
+  decode: '파일 디코더 열기',
+  steps: [
+   '8 × 8 격자 PNG를 내려받으세요. 직접 Base64 텍스트 파일을 만들려면 PNG를 파일 인코더에 넣어 변환하고 결과를 내려받으세요. 아래 예제 텍스트 파일에도 같은 데이터가 들어 있어요.',
+   'sample-grid.png.base64.txt를 파일 디코더에 넣어 변환한 뒤 PNG를 내려받으세요. 디코더가 원래 파일 이름인 sample-grid.png를 복원합니다.',
+   '새로 내려받은 PNG를 열어 원본과 같은 8 × 8 격자무늬가 나오는지 확인하세요. 두 파일의 내용이 바이트 단위로 일치하는지 확인하려면 SHA-256을 구해 아래 값과 비교하세요.',
+  ],
+ },
+};
+const pngDigest = createHash('sha256').update(fs.readFileSync(path.join(root, 'examples/sample-grid.png'))).digest('hex');
+
+function renderFilePractice(exercise) {
+ if (!exercise) return '';
+ return `<section id="file-practice">
+  <h2>${esc(exercise.title)}</h2>
+  <ol>
+   <li>${esc(exercise.steps[0])} <a href="/examples/sample-grid.png" download>${esc(exercise.original)}</a> · <a href="encode.html#file-converter">${esc(exercise.encode)}</a></li>
+   <li>${esc(exercise.steps[1])} <a href="/examples/sample-grid.png.base64.txt" download>${esc(exercise.encoded)}</a> · <a href="./#file-converter">${esc(exercise.decode)}</a></li>
+   <li>${esc(exercise.steps[2])}<pre><code>${pngDigest}</code></pre></li>
+  </ol>
+ </section>`;
+}
 const sourceLinks = [
  ['RFC 4648','https://www.rfc-editor.org/rfc/rfc4648'],
  ['MDN · TextDecoder','https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder'],
@@ -70,6 +110,7 @@ const sourceLinks = [
 for (const [lang, data] of Object.entries(evidence)) {
  const dir = directory(lang), L = data.ui;
  const charsetLinks = charsetGuideLinks[lang];
+ const exercise = practice[lang];
  const files = Object.fromEntries(keys.map(key => [key, fs.readFileSync(path.join(root, dir, key + '.html'), 'utf8')]));
  const articles = JSON.parse(fs.readFileSync(path.join(root, 'content', `guides-${lang}.json`), 'utf8'));
  const hubPath = path.join(root, dir, 'guides.html');
@@ -122,7 +163,7 @@ for (const [lang, data] of Object.entries(evidence)) {
   fs.writeFileSync(path.join(root,dir,page), `<!DOCTYPE html>\n<html lang="${lang}"><head>${head}</head><body data-lang="${lang}">${header}${main}${footer}</body></html>\n`);
  }
  // Turn the index into a problem-based directory, rather than repeated introductions.
- const hubMain = `<main class="info-page" data-guide-directory><section class="intro"><p class="eyebrow">DECODEX · BASE64</p><h1>${hubTitle}</h1><p class="description">${esc(L[13])}</p></section><article class="info-content">${resources('')}<h2>${esc(L[14])}</h2><p>${esc(data.method)}</p><p>${esc(data.limits)}</p><p><a href="./">Base64 → Text</a> · <a href="encode.html">Text → Base64</a></p></article></main>`;
+ const hubMain = `<main class="info-page" data-guide-directory><section class="intro"><p class="eyebrow">DECODEX · BASE64</p><h1>${hubTitle}</h1><p class="description">${esc(L[13])}</p></section><article class="info-content">${resources('')}<h2>${esc(L[14])}</h2><p>${esc(data.method)}</p><p>${esc(data.limits)}</p><p><a href="./">Base64 → Text</a> · <a href="encode.html">Text → Base64</a></p>${renderFilePractice(exercise)}</article></main>`;
  fs.writeFileSync(hubPath, hub.replace(/<main\b[\s\S]*?<\/main>/, hubMain).replace(/\s*<link rel="stylesheet" href="\/guide-lab\.css[^"]*">/g,''));
  for (const page of ['about.html','privacy.html','contact.html']) {
   const file = path.join(root,dir,page);
@@ -139,7 +180,8 @@ for (const [lang, data] of Object.entries(evidence)) {
   }
   const helpLabel = esc(helpLabels[lang.toLowerCase()]);
   const compareLink = lang === 'ko' && page === 'index.html' ? '<a href="base64-korean.html#charset-comparison">한글 깨짐 해결</a>' : '';
-  const nav = `<nav class="guide-discovery" aria-label="${helpLabel}">${compareLink}<a href="guides.html">${helpLabel}</a></nav>`;
+  const exerciseLink = exercise ? `<a href="guides.html#file-practice">${esc(exercise.title)}</a>` : '';
+  const nav = `<nav class="guide-discovery" aria-label="${helpLabel}">${compareLink}${exerciseLink}<a href="guides.html">${helpLabel}</a></nav>`;
   html = html.replace(/(<form id="converter"[\s\S]*?<\/form>)/, '$1' + nav);
   if (!html.includes('/guide-lab.css')) html = html.replace('</head>','<link rel="stylesheet" href="/guide-lab.css?v=20261021">\n</head>');
   fs.writeFileSync(file,html);
