@@ -1,0 +1,122 @@
+{
+  "en": {
+    "format": "Base64 output format",
+    "normalize": "Decode Base64 portion",
+    "charset": "Change character encoding",
+    "file": "Restore as a file",
+    "wrappedMessage": "The Base64 value is wrapped in quotes or a data URL. Decode the Base64 portion.",
+    "fileMessage": "Use file decoding to download the original bytes.",
+    "openUrl": "Open in a new tab",
+    "inputLimit": "Text input is too large. Use the file converter for larger data."
+  },
+  "ko": {
+    "format": "Base64 출력 형식",
+    "normalize": "Base64 부분만 디코딩",
+    "charset": "문자 인코딩 바꾸기",
+    "file": "파일로 복원",
+    "wrappedMessage": "따옴표나 데이터 URL이 포함돼 있습니다. Base64 부분만 골라 디코딩할 수 있습니다.",
+    "fileMessage": "파일 디코딩에서 원본 바이트를 복원해 다운로드할 수 있습니다.",
+    "openUrl": "새 탭에서 열기",
+    "inputLimit": "텍스트 입력이 너무 큽니다. 더 큰 데이터는 파일 변환을 이용하세요."
+  },
+  "zh-CN": {
+    "format": "Base64 输出格式",
+    "normalize": "仅解码 Base64 部分",
+    "charset": "更改字符编码",
+    "file": "还原为文件",
+    "wrappedMessage": "Base64 值包含引号或数据 URL 前缀。可以只解码 Base64 部分。",
+    "fileMessage": "使用文件解码功能下载还原后的原始字节。",
+    "openUrl": "在新标签页打开",
+    "inputLimit": "输入文本过大。请使用文件转换功能处理较大的数据。"
+  },
+  "es": {
+    "format": "Formato de salida Base64",
+    "normalize": "Decodificar la parte Base64",
+    "charset": "Cambiar la codificación de caracteres",
+    "file": "Recuperar como archivo",
+    "wrappedMessage": "El valor Base64 está entre comillas o en una URL de datos. Puedes decodificar solo la parte Base64.",
+    "fileMessage": "Usa la decodificación de archivos para descargar los bytes originales.",
+    "openUrl": "Abrir en una pestaña nueva",
+    "inputLimit": "El texto de entrada es demasiado grande. Usa el conversor de archivos para datos de mayor tamaño."
+  },
+  "hi": {
+    "format": "Base64 आउटपुट फ़ॉर्मेट",
+    "normalize": "Base64 वाला हिस्सा डिकोड करें",
+    "charset": "कैरेक्टर एन्कोडिंग बदलें",
+    "file": "फ़ाइल के रूप में वापस पाएँ",
+    "wrappedMessage": "Base64 मान उद्धरण चिह्नों के अंदर है या डेटा URL का हिस्सा है। सिर्फ़ Base64 वाला हिस्सा डिकोड करें।",
+    "fileMessage": "मूल बाइट डाउनलोड करने के लिए फ़ाइल डिकोडिंग इस्तेमाल करें।",
+    "openUrl": "नए टैब में खोलें",
+    "inputLimit": "इनपुट टेक्स्ट बहुत बड़ा है। बड़े डेटा के लिए फ़ाइल कन्वर्टर का इस्तेमाल करें।"
+  },
+  "ru": {
+    "format": "Формат результата Base64",
+    "normalize": "Декодировать часть Base64",
+    "charset": "Сменить кодировку",
+    "file": "Восстановить как файл",
+    "wrappedMessage": "Значение Base64 заключено в кавычки или входит в URL данных. Можно декодировать только часть Base64.",
+    "fileMessage": "Декодируйте данные как файл, чтобы скачать исходные байты.",
+    "openUrl": "Открыть в новой вкладке",
+    "inputLimit": "Введённый текст слишком велик. Для больших данных используйте конвертер файлов."
+  },
+  "fr": {
+    "format": "Format de sortie Base64",
+    "normalize": "Décoder la partie Base64",
+    "charset": "Changer l’encodage des caractères",
+    "file": "Restaurer sous forme de fichier",
+    "wrappedMessage": "La valeur Base64 figure entre guillemets ou dans une URL de données. Vous pouvez décoder uniquement la partie Base64.",
+    "fileMessage": "Utilisez le décodage de fichiers pour télécharger les octets d’origine.",
+    "openUrl": "Ouvrir dans un nouvel onglet",
+    "inputLimit": "Le texte saisi est trop volumineux. Utilisez le convertisseur de fichiers pour les données plus volumineuses."
+  },
+  "pt-BR": {
+    "format": "Formato de saída Base64",
+    "normalize": "Decodificar a parte em Base64",
+    "charset": "Mudar a codificação de caracteres",
+    "file": "Restaurar como arquivo",
+    "wrappedMessage": "O valor Base64 está entre aspas ou em uma URL de dados. Você pode decodificar só a parte em Base64.",
+    "fileMessage": "Use a decodificação de arquivos para baixar os bytes originais.",
+    "openUrl": "Abrir em uma nova aba",
+    "inputLimit": "O texto inserido é grande demais. Use o conversor de arquivos para dados maiores."
+  },
+  "de": {
+    "format": "Base64-Ausgabeformat",
+    "normalize": "Base64-Teil decodieren",
+    "charset": "Zeichenkodierung ändern",
+    "file": "Als Datei wiederherstellen",
+    "wrappedMessage": "Der Base64-Wert steht in Anführungszeichen oder in einer Daten-URL. Sie können nur den Base64-Teil decodieren.",
+    "fileMessage": "Verwenden Sie die Dateidecodierung, um die ursprünglichen Bytes herunterzuladen.",
+    "openUrl": "In einem neuen Tab öffnen",
+    "inputLimit": "Der eingegebene Text ist zu groß. Verwenden Sie für größere Daten den Dateikonverter."
+  },
+  "ja": {
+    "format": "Base64 の出力形式",
+    "normalize": "Base64 部分だけをデコード",
+    "charset": "文字エンコーディングを変更",
+    "file": "ファイルとして復元",
+    "wrappedMessage": "Base64 の値が引用符で囲まれているか、データ URL に含まれています。Base64 部分だけをデコードできます。",
+    "fileMessage": "元のバイト列をダウンロードするには、ファイルのデコード機能を使ってください。",
+    "openUrl": "新しいタブで開く",
+    "inputLimit": "入力テキストが大きすぎます。大きなデータにはファイル変換を使ってください。"
+  },
+  "it": {
+    "format": "Formato di output Base64",
+    "normalize": "Decodifica la parte Base64",
+    "charset": "Cambia la codifica dei caratteri",
+    "file": "Ripristina come file",
+    "wrappedMessage": "Il valore Base64 è racchiuso tra virgolette o fa parte di un URL di dati. Puoi decodificare solo la parte Base64.",
+    "fileMessage": "Usa la decodifica dei file per scaricare i byte originali.",
+    "openUrl": "Apri in una nuova scheda",
+    "inputLimit": "Il testo inserito è troppo grande. Usa il convertitore di file per dati più grandi."
+  },
+  "nl": {
+    "format": "Base64-uitvoerindeling",
+    "normalize": "Base64-deel decoderen",
+    "charset": "Tekencodering wijzigen",
+    "file": "Als bestand herstellen",
+    "wrappedMessage": "De Base64-waarde staat tussen aanhalingstekens of in een gegevens-URL. Je kunt alleen het Base64-deel decoderen.",
+    "fileMessage": "Gebruik bestandsdecodering om de oorspronkelijke bytes te downloaden.",
+    "openUrl": "Openen in een nieuw tabblad",
+    "inputLimit": "De ingevoerde tekst is te groot. Gebruik de bestandsconverter voor grotere gegevens."
+  }
+}

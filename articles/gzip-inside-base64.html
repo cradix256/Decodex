@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decode a Base64 string starting with H4sI and decompress gzip | Decodex</title>
+<meta name="description" content="A successful Base64 decode can produce compressed data. Follow a 23-byte gzip member all the way back to the text OK and its final newline.">
+<link rel="canonical" href="https://decodex.fyi/articles/gzip-inside-base64.html">
+<link rel="alternate" hreflang="en" href="https://decodex.fyi/articles/gzip-inside-base64.html">
+<link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/articles/gzip-inside-base64.html">
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/articles/gzip-inside-base64.html">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<meta name="color-scheme" content="light dark">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<script src="/language.js" defer></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Decode a Base64 string starting with H4sI and decompress gzip","description":"A successful Base64 decode can produce compressed data. Follow a 23-byte gzip member all the way back to the text OK and its final newline.","inLanguage":"en","mainEntityOfPage":"https://decodex.fyi/articles/gzip-inside-base64.html","author":{"@type":"Organization","name":"Decodex","url":"https://decodex.fyi/about.html"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/"},{"@type":"ListItem","position":2,"name":"Base64 practical guides","item":"https://decodex.fyi/guides.html"},{"@type":"ListItem","position":3,"name":"Decode a Base64 string starting with H4sI and decompress gzip","item":"https://decodex.fyi/articles/gzip-inside-base64.html"}]}]</script>
+<script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
+<meta property="og:title" content="Decode a Base64 string starting with H4sI and decompress gzip | Decodex">
+<meta property="og:description" content="A successful Base64 decode can produce compressed data. Follow a 23-byte gzip member all the way back to the text OK and its final newline.">
+<meta property="og:url" content="https://decodex.fyi/articles/gzip-inside-base64.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head><body data-lang="en">
+<header class="header">
+    <a class="brand" href="/" aria-label="Decodex home"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a>
+    <div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Dark mode</span></button><nav class="language-switch" aria-label="Language"><details class="language-menu"><summary>🌐 English</summary><div class="language-options"><a href="/articles/gzip-inside-base64.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/ko/articles/gzip-inside-base64.html" lang="ko" hreflang="ko">한국어</a></div></details></nav></div>
+  </header>
+<main class="info-page" data-editorial-guide="gzip-inside-base64">
+<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Decodex</a> → <a href="/guides.html">Base64 practical guides</a></nav>
+<article><header class="intro"><h1>Decode a Base64 string starting with H4sI and decompress gzip</h1><p class="description">A successful Base64 decode can produce compressed data. Follow a 23-byte gzip member all the way back to the text OK and its final newline.</p><p class="article-byline"><a href="/about.html">Decodex</a></p></header>
+<div class="info-content">
+<section><h2>Reverse the operations in order</h2><p>This sample started as UTF-8 text, was compressed with gzip, then encoded in Base64. Restore the bytes, decompress them and only then read the text. Switching character encodings while the payload is still compressed will not reveal the message.</p></section>
+<section><h2>Inspect the header and the actual result</h2><p>Run the Python snippet. Its first line prints 1f8b08 23. The first two bytes identify gzip and 08 selects DEFLATE compression. The second line prints a byte string with OK followed by a single newline. Using repr makes that final byte visible.</p><pre class="article-code"><code>import base64, gzip
+value = &quot;H4sIAAAAAAAC//P35gIAP2zfdwMAAAA=&quot;
+packed = base64.b64decode(value, validate=True)
+print(packed[:3].hex(), len(packed))
+print(repr(gzip.decompress(packed)))</code></pre></section>
+<section><h2>Identify which step failed</h2><p>A matching header can survive truncation. If Base64 decoding succeeds but decompression fails, compare the transmitted length with the source. If you already have plain text after the first step, check whether the producer applied compression before attempting another transformation.</p></section>
+<p><a href="/#file-converter">Open the file decoder</a></p>
+<section class="article-related"><h2>Related guides</h2><ul><li><a href="/articles/base64-png-signature.html">Does a Base64 string starting with iVBOR contain a PNG?</a></li><li><a href="/articles/python-base64-bytes.html">Encode Unicode and validate Base64 text in Python</a></li></ul></section>
+<section class="article-references"><h2>References</h2><ul><li><a href="https://datatracker.ietf.org/doc/html/rfc1952">RFC 1952 · GZIP</a></li><li><a href="https://docs.python.org/3/library/gzip.html">Python · gzip</a></li></ul></section>
+</div></article></main>
+<footer><span>© Decodex</span><nav class="footer-links" aria-label="Site information"><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav></footer></body></html>

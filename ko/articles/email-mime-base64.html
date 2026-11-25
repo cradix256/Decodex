@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이메일 원문에서 Base64 첨부파일만 추출하는 방법 | Decodex</title>
+<meta name="description" content="MIME 경계선과 헤더를 읽어 첨부파일 본문 두 줄을 골라냅니다. 복원한 5바이트에 원문 메일의 줄바꿈이 들어가는지도 확인하세요.">
+<link rel="canonical" href="https://decodex.fyi/ko/articles/email-mime-base64.html">
+<link rel="alternate" hreflang="en" href="https://decodex.fyi/articles/email-mime-base64.html">
+<link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/articles/email-mime-base64.html">
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/articles/email-mime-base64.html">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<meta name="color-scheme" content="light dark">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<script src="/language.js" defer></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"이메일 원문에서 Base64 첨부파일만 추출하는 방법","description":"MIME 경계선과 헤더를 읽어 첨부파일 본문 두 줄을 골라냅니다. 복원한 5바이트에 원문 메일의 줄바꿈이 들어가는지도 확인하세요.","inLanguage":"ko","mainEntityOfPage":"https://decodex.fyi/ko/articles/email-mime-base64.html","author":{"@type":"Organization","name":"Decodex","url":"https://decodex.fyi/ko/about.html"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/ko/"},{"@type":"ListItem","position":2,"name":"Base64 실전 가이드","item":"https://decodex.fyi/ko/guides.html"},{"@type":"ListItem","position":3,"name":"이메일 원문에서 Base64 첨부파일만 추출하는 방법","item":"https://decodex.fyi/ko/articles/email-mime-base64.html"}]}]</script>
+<script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
+<meta property="og:title" content="이메일 원문에서 Base64 첨부파일만 추출하는 방법 | Decodex">
+<meta property="og:description" content="MIME 경계선과 헤더를 읽어 첨부파일 본문 두 줄을 골라냅니다. 복원한 5바이트에 원문 메일의 줄바꿈이 들어가는지도 확인하세요.">
+<meta property="og:url" content="https://decodex.fyi/ko/articles/email-mime-base64.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head><body data-lang="ko">
+<header class="header">
+    <a class="brand" href="/ko/" aria-label="Decodex 홈"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a>
+    <div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">다크 모드</span></button><nav class="language-switch" aria-label="언어"><details class="language-menu"><summary>🌐 한국어</summary><div class="language-options"><a href="/articles/email-mime-base64.html" lang="en" hreflang="en">English</a><a href="/ko/articles/email-mime-base64.html" lang="ko" hreflang="ko" aria-current="page">한국어</a></div></details></nav></div>
+  </header>
+<main class="info-page" data-editorial-guide="email-mime-base64">
+<nav class="article-breadcrumb" aria-label="현재 위치"><a href="/ko/">Decodex</a> → <a href="/ko/guides.html">Base64 실전 가이드</a></nav>
+<article><header class="intro"><h1>이메일 원문에서 Base64 첨부파일만 추출하는 방법</h1><p class="description">MIME 경계선과 헤더를 읽어 첨부파일 본문 두 줄을 골라냅니다. 복원한 5바이트에 원문 메일의 줄바꿈이 들어가는지도 확인하세요.</p><p class="article-byline"><a href="/ko/about.html">Decodex</a></p></header>
+<div class="info-content">
+<section><h2>첨부파일에 해당하는 부분을 찾으세요</h2><p>메일의 원본 보기에서 multipart 메시지를 열면 각 부분이 boundary 값으로 구분됩니다. 예시는 boundary가 sample인 메시지의 한 부분입니다. 해당 부분의 Content-Transfer-Encoding이 base64인지 확인한 뒤, 헤더 다음 빈 줄을 찾으세요.</p></section>
+<section><h2>빈 줄부터 다음 경계선 전까지만 복사하세요</h2><p>예시에서 필요한 줄은 AAEC와 /v8=입니다. 두 줄을 이은 AAEC/v8=를 복원하면 00 01 02 FE FF가 나옵니다. MIME Base64 본문은 한 줄이 최대 76자이며 더 짧게 접을 수도 있습니다. 여기에 쓰인 줄바꿈은 첨부파일 바이트에 들어가지 않습니다.</p><pre class="article-code"><code>--sample
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+
+AAEC
+/v8=
+--sample--</code></pre></section>
+<section><h2>첨부파일이 여러 개라면 파서를 쓰세요</h2><p>메일 전체에서 공백만 지운 뒤 디코딩하면 헤더의 영문자까지 본문으로 섞입니다. .eml을 프로그램으로 처리할 때는 Python의 email 파서로 각 MIME 부분을 순회하고 해당 첨부 부분의 get_payload(decode=True)로 바이트를 얻으세요.</p></section>
+<p><a href="/ko/#file-converter">파일 디코더 열기</a></p>
+<section class="article-related"><h2>함께 읽을 글</h2><ul><li><a href="/ko/articles/base64-newline-lf-crlf.html">터미널과 웹의 Base64 결과가 다르면 LF와 CRLF를 확인하세요</a></li><li><a href="/ko/articles/file-round-trip-checksum.html">Base64로 복원한 파일이 원본과 같은지 SHA-256으로 확인하기</a></li></ul></section>
+<section class="article-references"><h2>참고 자료</h2><ul><li><a href="https://datatracker.ietf.org/doc/html/rfc2045#section-6.8">RFC 2045 · Base64 Content-Transfer-Encoding</a></li><li><a href="https://datatracker.ietf.org/doc/html/rfc2046#section-5.1.1">RFC 2046 · Multipart syntax</a></li><li><a href="https://docs.python.org/3/library/email.compat32-message.html#email.message.Message.get_payload">Python · get_payload</a></li></ul></section>
+</div></article></main>
+<footer><span>© Decodex</span><nav class="footer-links" aria-label="사이트 정보"><a href="/ko/guides.html">사용 안내</a><a href="/ko/about.html">사이트 소개</a><a href="/ko/privacy.html">개인정보처리방침</a><a href="/ko/contact.html">문의</a></nav></footer></body></html>

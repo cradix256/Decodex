@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why identical-looking Unicode filenames produce different Base64 | Decodex</title>
+<meta name="description" content="Compare composed and decomposed forms of é and the Korean syllable 가. The rendered names can match even though the UTF-8 bytes differ.">
+<link rel="canonical" href="https://decodex.fyi/articles/unicode-normalization-base64.html">
+<link rel="alternate" hreflang="en" href="https://decodex.fyi/articles/unicode-normalization-base64.html">
+<link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/articles/unicode-normalization-base64.html">
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/articles/unicode-normalization-base64.html">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<meta name="color-scheme" content="light dark">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<script src="/language.js" defer></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Why identical-looking Unicode filenames produce different Base64","description":"Compare composed and decomposed forms of é and the Korean syllable 가. The rendered names can match even though the UTF-8 bytes differ.","inLanguage":"en","mainEntityOfPage":"https://decodex.fyi/articles/unicode-normalization-base64.html","author":{"@type":"Organization","name":"Decodex","url":"https://decodex.fyi/about.html"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/"},{"@type":"ListItem","position":2,"name":"Base64 practical guides","item":"https://decodex.fyi/guides.html"},{"@type":"ListItem","position":3,"name":"Why identical-looking Unicode filenames produce different Base64","item":"https://decodex.fyi/articles/unicode-normalization-base64.html"}]}]</script>
+<script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
+<meta property="og:title" content="Why identical-looking Unicode filenames produce different Base64 | Decodex">
+<meta property="og:description" content="Compare composed and decomposed forms of é and the Korean syllable 가. The rendered names can match even though the UTF-8 bytes differ.">
+<meta property="og:url" content="https://decodex.fyi/articles/unicode-normalization-base64.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head><body data-lang="en">
+<header class="header">
+    <a class="brand" href="/" aria-label="Decodex home"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a>
+    <div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Dark mode</span></button><nav class="language-switch" aria-label="Language"><details class="language-menu"><summary>🌐 English</summary><div class="language-options"><a href="/articles/unicode-normalization-base64.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/ko/articles/unicode-normalization-base64.html" lang="ko" hreflang="ko">한국어</a></div></details></nav></div>
+  </header>
+<main class="info-page" data-editorial-guide="unicode-normalization-base64">
+<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Decodex</a> → <a href="/guides.html">Base64 practical guides</a></nav>
+<article><header class="intro"><h1>Why identical-looking Unicode filenames produce different Base64</h1><p class="description">Compare composed and decomposed forms of é and the Korean syllable 가. The rendered names can match even though the UTF-8 bytes differ.</p><p class="article-byline"><a href="/about.html">Decodex</a></p></header>
+<div class="info-content">
+<section><h2>Isolate the filename as text</h2><p>This experiment encodes the filename string, independently of any file contents. A Korean syllable can be stored as U+AC00 or as the pair U+1100 U+1161. A font can draw both sequences as 가, hiding the difference during a visual comparison.</p></section>
+<section><h2>Compare the four byte sequences</h2><p>The composed Korean sample takes three UTF-8 bytes. Its decomposed equivalent takes six. The letter é likewise has a single-code-point form and an e followed by a combining accent. Decode the rows as UTF-8 to see how little the display reveals about byte length.</p><div class="article-table"><table><caption>Input bytes and Base64 output</caption><thead><tr><th scope="col">Input</th><th scope="col">Bytes in hexadecimal</th><th scope="col">Base64</th></tr></thead><tbody><tr><td><code>é · NFC</code></td><td><code>C3 A9</code></td><td><code>w6k=</code></td></tr><tr><td><code>é · NFD</code></td><td><code>65 CC 81</code></td><td><code>ZcyB</code></td></tr><tr><td><code>가 · NFC</code></td><td><code>EA B0 80</code></td><td><code>6rCA</code></td></tr><tr><td><code>가 · NFD</code></td><td><code>E1 84 80 E1 85 A1</code></td><td><code>4YSA4YWh</code></td></tr></tbody></table></div></section>
+<section><h2>Choose a comparison rule</h2><p>For a name lookup, normalize both candidate strings with JavaScript name.normalize(&quot;NFC&quot;) before comparing. For a byte-for-byte round trip or a digest of the original name, keep the exact source value. Applying normalization silently changes what will be encoded next.</p></section>
+<p><a href="/encode.html#converter">Open the text encoder</a></p>
+<section class="article-related"><h2>Related guides</h2><ul><li><a href="/articles/utf16-byte-order.html">Decode UTF-16LE and UTF-16BE Base64 when text contains NUL bytes</a></li><li><a href="/articles/base64-newline-lf-crlf.html">Why Base64 output differs between echo and a web encoder</a></li></ul></section>
+<section class="article-references"><h2>References</h2><ul><li><a href="https://www.unicode.org/reports/tr15/">Unicode · Normalization Forms</a></li></ul></section>
+</div></article></main>
+<footer><span>© Decodex</span><nav class="footer-links" aria-label="Site information"><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav></footer></body></html>

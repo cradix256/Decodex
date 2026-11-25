@@ -6,26 +6,13 @@
   <meta name="description" content="Base64とBase64URLの違い：文字・パディング・変換例 · Base64末尾の=と==とは：パディングとエラーの原因 · JavaScriptで日本語をBase64変換：btoaのUnicodeエラー対策">
   <title>ガイド | Decodex</title>
   <link rel="canonical" href="https://decodex.fyi/ja/guides.html">
-  <meta property="og:title" content="ガイド | Decodex">
-  <meta property="og:description" content="Base64とBase64URLの違い：文字・パディング・変換例 · Base64末尾の=と==とは：パディングとエラーの原因 · JavaScriptで日本語をBase64変換：btoaのUnicodeエラー対策">
-  <meta property="og:url" content="https://decodex.fyi/ja/guides.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Decodex">
   <link rel="icon" href="https://decodex.fyi/favicon.ico" sizes="16x16 32x32 48x48 96x96">
   <link rel="icon" type="image/png" href="https://decodex.fyi/decodexFavicon.png" sizes="96x96">
   <meta name="color-scheme" content="light dark">
   <script src="/locales/ja.js?v=20261010b"></script>
 <script src="/theme.js?v=20261010b"></script>
-  <link rel="stylesheet" href="/style.css?v=20261119b">
+  <link rel="stylesheet" href="/style.css?v=20261010b">
   <script src="/language.js?v=20261010b"></script>
-<script src="/analytics-preferences.js?v=20261031b"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XVJFGV14XL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XVJFGV14XL');
-  </script>
 <link rel="alternate" hreflang="en" href="https://decodex.fyi/guides.html">
 <link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/guides.html">
 <link rel="alternate" hreflang="es" href="https://decodex.fyi/es/guides.html">
@@ -38,4 +25,14 @@
 <link rel="alternate" hreflang="nl" href="https://decodex.fyi/nl/guides.html">
 <link rel="alternate" hreflang="hi" href="https://decodex.fyi/hi/guides.html">
 <link rel="alternate" hreflang="ru" href="https://decodex.fyi/ru/guides.html">
-<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/guides.html"></head><body data-lang="ja"><header class="header"><a class="brand" href="./" aria-label="Decodex"><img src="/decodexLogo.png" alt="Decodex" width="2172" height="724"></a><div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="ダークモード" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">ダークモード</span></button><nav class="language-switch" aria-label="言語"><details class="language-menu"><summary>🌐 日本語</summary><div class="language-options"><a href="/guides.html" lang="en" hreflang="en">English</a><a href="/ko/guides.html" lang="ko" hreflang="ko">한국어</a><a href="/zh-cn/guides.html" lang="zh-CN" hreflang="zh-CN">简体中文</a><a href="/es/guides.html" lang="es" hreflang="es">Español</a><a href="/hi/guides.html" lang="hi" hreflang="hi">हिन्दी</a><a href="/ru/guides.html" lang="ru" hreflang="ru">Русский</a><a href="/fr/guides.html" lang="fr" hreflang="fr">Français</a><a href="/pt-br/guides.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="/de/guides.html" lang="de" hreflang="de">Deutsch</a><a href="/ja/guides.html" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="/it/guides.html" lang="it" hreflang="it">Italiano</a><a href="/nl/guides.html" lang="nl" hreflang="nl">Nederlands</a></div></details></nav></div></header><main class="info-page" data-guide-directory><section class="intro"><p class="eyebrow">DECODEX · BASE64</p><h1>ガイド</h1><p class="description">問題に合うガイド</p></section><article class="info-content"><section class="guide-resources" data-new-guides><h2>問題に合うガイド</h2><div class="guide-grid"><a class="guide-card" href="base64-errors.html"><h3>Base64のエラーを解決する</h3><p>Base64の形式、文字の解釈、ファイル復元のどの段階で失敗したかを切り分けます。</p></a><a class="guide-card" href="base64-korean.html"><h3>UTF-8で韓国語や絵文字をBase64に変換</h3><p>同じ文字列のUTF-8とCP949のバイトを比較します。ページの言語から元の文字コードは判別できません。</p></a><a class="guide-card" href="base64url.html"><h3>Base64とBase64URLの違い：文字・パディング・変換例</h3><p>Base64の値をURLのクエリーに入れ、取り出す過程を確認します。</p></a><a class="guide-card" href="base64-padding.html"><h3>Base64末尾の=と==とは：パディングとエラーの原因</h3><p>バイトのまとまりからパディング数を求め、不完全な末尾を判定します。</p></a><a class="guide-card" href="javascript-base64.html"><h3>JavaScriptで日本語をBase64変換：btoaのUnicodeエラー対策</h3><p>JavaScriptでUnicodeを変換し、btoaが成功してもUTF-8にならない例を確認します。</p></a></div></section><h2>検証方法</h2><p>公開用の固定入力を、変換ツールと同じファイル・文字コードの処理系およびブラウザーAPIで検証します。期待値はJavaScriptなしでも読めます。ボタンは端末内で実行し、データをアップロードしません。</p><p>2026-10-21確認。小さな入力と100,000文字の例で正確さを調べ、速度は測りません。4バイトのファイルは合成データでPNGやPDFではありません。SHA-256の一致は安全性を保証しません。ブラウザーの対応状況で結果が変わる場合があります。</p><p><a href="./">Base64 → Text</a> · <a href="encode.html">Text → Base64</a></p></article></main><footer><span>© Decodex</span><nav class="footer-links"><a href="guides.html">ガイド</a><a href="about.html">Decodexについて</a><a href="privacy.html">プライバシー</a><a href="contact.html">お問い合わせ</a></nav></footer></body></html>
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/guides.html"><script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
+<meta property="og:title" content="ガイド | Decodex">
+<meta property="og:description" content="Base64とBase64URLの違い：文字・パディング・変換例 · Base64末尾の=と==とは：パディングとエラーの原因 · JavaScriptで日本語をBase64変換：btoaのUnicodeエラー対策">
+<meta property="og:url" content="https://decodex.fyi/ja/guides.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head><body data-lang="ja"><header class="header"><a class="brand" href="./" aria-label="Decodex"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a><div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="ダークモード" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">ダークモード</span></button><nav class="language-switch" aria-label="言語"><details class="language-menu"><summary>🌐 日本語</summary><div class="language-options"><a href="/guides.html" lang="en" hreflang="en">English</a><a href="/ko/guides.html" lang="ko" hreflang="ko">한국어</a><a href="/zh-cn/guides.html" lang="zh-CN" hreflang="zh-CN">简体中文</a><a href="/es/guides.html" lang="es" hreflang="es">Español</a><a href="/hi/guides.html" lang="hi" hreflang="hi">हिन्दी</a><a href="/ru/guides.html" lang="ru" hreflang="ru">Русский</a><a href="/fr/guides.html" lang="fr" hreflang="fr">Français</a><a href="/pt-br/guides.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="/de/guides.html" lang="de" hreflang="de">Deutsch</a><a href="/ja/guides.html" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="/it/guides.html" lang="it" hreflang="it">Italiano</a><a href="/nl/guides.html" lang="nl" hreflang="nl">Nederlands</a></div></details></nav></div></header><main class="info-page" data-guide-directory><section class="intro"><p class="eyebrow">DECODEX · BASE64</p><h1>ガイド</h1><p class="description">問題に合うガイド</p></section><article class="info-content"><section class="guide-resources" data-new-guides><h2>問題に合うガイド</h2><div class="guide-grid"><a class="guide-card" href="base64-errors.html"><h3>Base64のエラーを解決する</h3><p>Base64の形式、文字の解釈、ファイル復元のどの段階で失敗したかを切り分けます。</p></a><a class="guide-card" href="base64-korean.html"><h3>UTF-8で韓国語や絵文字をBase64に変換</h3><p>同じ文字列のUTF-8とCP949のバイトを比較します。ページの言語から元の文字コードは判別できません。</p></a><a class="guide-card" href="base64url.html"><h3>Base64とBase64URLの違い：文字・パディング・変換例</h3><p>Base64の値をURLのクエリーに入れ、取り出す過程を確認します。</p></a><a class="guide-card" href="base64-padding.html"><h3>Base64末尾の=と==とは：パディングとエラーの原因</h3><p>バイトのまとまりからパディング数を求め、不完全な末尾を判定します。</p></a><a class="guide-card" href="javascript-base64.html"><h3>JavaScriptで日本語をBase64変換：btoaのUnicodeエラー対策</h3><p>JavaScriptでUnicodeを変換し、btoaが成功してもUTF-8にならない例を確認します。</p></a></div></section><h2>検証方法</h2><p>公開用の固定入力を、変換ツールと同じファイル・文字コードの処理系およびブラウザーAPIで検証します。期待値はJavaScriptなしでも読めます。ボタンは端末内で実行し、データをアップロードしません。</p><p>2026-10-21確認。小さな入力と100,000文字の例で正確さを調べ、速度は測りません。4バイトのファイルは合成データでPNGやPDFではありません。SHA-256の一致は安全性を保証しません。ブラウザーの対応状況で結果が変わる場合があります。</p><p><a href="./">Base64 → Text</a> · <a href="encode.html">Text → Base64</a></p></article></main><footer><span>© Decodex</span><nav class="footer-links"><a href="guides.html">ガイド</a><a href="about.html">Decodexについて</a><a href="privacy.html">プライバシー</a><a href="contact.html">お問い合わせ</a></nav></footer></body></html>

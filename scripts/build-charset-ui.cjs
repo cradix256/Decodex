@@ -27,12 +27,9 @@ for(const [lang,L] of Object.entries(labels)){
   html=html.replace(/(<div class="panel-heading"><label id="input-label"[\s\S]*?<\/label>)(?:<span class="badge">[^<]*<\/span>)?/,`$1${actions}`);
   html=html.replace(/\s*<div class="panel-footer">[\s\S]*?<\/div>/g,'');
   const actionHint=`<p class="output-action-hint">${escape(mode==='decode'?L.source:L.output)} · <span id="charset-value">UTF-8</span></p>`;
-  // Unwrap a previously generated link preview before rebuilding pinned pages.
+  // Remove link overlays from older generated pages.
   html=html.replace(/<div class="result-display">(<textarea id="result"[\s\S]*?<\/textarea>)<div id="result-link-preview"[\s\S]*?<\/div><\/div>/g,'$1');
-  const resultField = mode === 'decode'
-    ? '<div class="result-display">$1<div id="result-link-preview" class="result-link-preview" aria-labelledby="output-label" hidden><a id="result-link" class="result-link" target="_blank" rel="noopener noreferrer"></a></div></div>'
-    : '$1';
-  html=html.replace(/(<textarea id="result"[\s\S]*?<\/textarea>)/,`${resultField}<div class="output-actions">${actionHint}${copy}</div>`);
+  html=html.replace(/(<textarea id="result"[\s\S]*?<\/textarea>)/,`$1<div class="output-actions">${actionHint}${copy}</div>`);
   html=html.replace(/\s*<p id="charset-hint"[\s\S]*?<\/p>/g,'').replace('</form>',`<p id="charset-hint" class="charset-hint">${escape(L[mode+'Hint'])}</p></form>`);
   fs.writeFileSync(file,html.replace(/\n[ \t]*\n+/g,'\n'));
  }

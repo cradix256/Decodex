@@ -1,0 +1,42 @@
+{
+  "es": [
+    [["Distingue el formato de la lectura del texto", "Prueba SGVsbG8= y confirma que aparece Hello. Zg= falla antes de leer texto porque el relleno está incompleto. En cambio, /w== sí es Base64 y recupera el byte FF, que no es UTF-8 válido."], ["Conserva el dato original", "Comprueba si se perdió un carácter al copiarlo y recupera el valor de origen. Si esperabas una imagen o PDF, usa el conversor de archivos: cambiar la codificación no convierte bytes binarios en texto."]],
+    [["Reconoce un resultado legible pero incorrecto", "Café en UTF-8 da Q2Fmw6k=. Al decodificarlo como Windows-1252 aparece CafÃ© sin que falle Base64. Vuelve a seleccionar UTF-8 y comprueba la palabra completa."], ["Elige la codificación que indique el emisor", "7ZWc6riA y x9Gx2w== representan 한글 con UTF-8 y CP949 respectivamente. Usa la codificación del origen para leer los bytes. No vuelvas a codificar el texto dañado."]]
+  ],
+  "pt-BR": [
+    [["Descubra em qual etapa houve erro", "Teste SGVsbG8= para obter Hello. Zg= tem preenchimento inválido. Já /w== é Base64 válido e recupera o byte FF, que não forma texto UTF-8."], ["Volte ao valor de origem", "Se o dado foi truncado, recupere-o antes de tentar novamente. Para imagens ou PDFs, escolha o conversor de arquivos e compare o arquivo recuperado com o original."]],
+    [["Compare UTF-8 com Windows-1252", "O texto Café em UTF-8 gera Q2Fmw6k=. A leitura em Windows-1252 mostra CafÃ©. Selecione UTF-8 para recuperar Café a partir dos mesmos bytes."], ["Confira a origem dos bytes", "7ZWc6riA (UTF-8) e x9Gx2w== (CP949) representam 한글. Escolha a codificação usada pelo sistema de origem e confira uma palavra conhecida antes de copiar o resultado."]]
+  ],
+  "de": [
+    [["Base64-Fehler von Textfehlern unterscheiden", "SGVsbG8= ergibt Hello. Zg= hat eine unvollständige Auffüllung. /w== ist gültiges Base64, stellt aber das Byte FF dar, das allein kein gültiger UTF-8-Text ist."], ["Die ursprünglichen Bytes wiederherstellen", "Wurde ein Zeichen abgeschnitten, kopiere den vollständigen Wert neu. Bei PNG oder PDF ist der Dateikonverter richtig: Die Zeichenauswahl ändert das Dateiformat nicht."]],
+    [["Umlaute mit der richtigen Codierung lesen", "Grüße ergibt in UTF-8 R3LDvMOfZQ==. Liest du diese Bytes als Windows-1252, erscheinen falsche Zeichen. Wähle wieder UTF-8 und vergleiche mit der Originalzeile."], ["Codierung der Quelle prüfen", "7ZWc6riA und x9Gx2w== ergeben beide 한글, mit UTF-8 beziehungsweise CP949. Frage beim Quellsystem nach der Zeichencodierung und verwende die ursprüngliche Base64-Zeile."]]
+  ],
+  "ja": [
+    [["Base64 の形式と文字コードを切り分ける", "まず SGVsbG8= を入力して Hello が表示されるか確認します。Zg= はパディングの形式エラーです。一方、/w== は有効な Base64 ですが、復元した FF は単独では UTF-8 として読めません。"], ["欠けた文字やファイルの扱いを確認する", "途中で切れた値は送信元から取得し直します。PNG や PDF を復元する場合はファイル変換を使い、元のファイルと比較してください。"]],
+    [["Shift_JIS の例で文字化けを再現する", "gqCCog== をテキスト欄に入れ、最初に UTF-8 で読みます。このバイト列は UTF-8 として無効です。Shift_JIS に切り替えると「あい」が表示されます。"], ["送信元の文字コードに合わせる", "同じ「あい」を UTF-8 でエンコードすると 44GC44GE になります。Base64 では元の文字コードが分からないため、送信元の設定を確認し、元の値から変換し直します。"]]
+  ],
+  "zh-CN": [
+    [["区分 Base64 格式错误与文字乱码", "先输入 SGVsbG8=，应得到 Hello。Zg= 的填充不完整；/w== 则是有效的 Base64，但还原出的 FF 字节无法单独作为 UTF-8 读取。"], ["保留原始数据", "如果复制时漏掉了字符，请向来源重新获取完整数据。PNG 或 PDF 应使用文件转换器还原，再与原文件对比。"]],
+    [["复现 GB18030 字节的解读错误", "将 xOO6ww== 粘贴到文本解码器。选择 UTF-8 时会报错，切换为 GB18030 后应得到“你好”。相同的文字用 UTF-8 编码后是 5L2g5aW9。"], ["检查来源的编码设置", "Base64 只保存字节。应根据发送端设置选择字符编码，并用原始 Base64 值验证熟悉的字词。"]]
+  ],
+  "fr": [
+    [["Repérer l’étape qui échoue", "SGVsbG8= donne Hello. Le remplissage de Zg= est incomplet. /w== est pourtant du Base64 valide : il redonne l’octet FF, qui ne forme pas seul du texte UTF-8."], ["Revenir aux données d’origine", "Si la chaîne est tronquée, récupérez-la entièrement à la source. Pour un PNG ou un PDF, utilisez le convertisseur de fichiers et comparez le fichier obtenu à l’original."]],
+    [["Reproduire le problème avec un accent", "Café en UTF-8 devient Q2Fmw6k=. Le décoder en Windows-1252 affiche CafÃ© sans erreur Base64. Sélectionnez UTF-8 pour retrouver Café."], ["Vérifier le choix de l’émetteur", "7ZWc6riA et x9Gx2w== représentent 한글 en UTF-8 et en CP949. Choisissez l’encodage employé à la source et repartez de la valeur Base64 initiale."]]
+  ],
+  "it": [
+    [["Isola il tipo di errore", "SGVsbG8= deve produrre Hello. Zg= non supera il controllo del padding. /w== invece è Base64 valido, ma restituisce il byte FF, che da solo non è testo UTF-8."], ["Recupera il valore completo", "Se mancano caratteri, copia di nuovo il valore dalla fonte. Per un PNG o un PDF usa il convertitore di file e confronta il risultato con l’originale."]],
+    [["Riproduci un accento illeggibile", "Café in UTF-8 produce Q2Fmw6k=. La lettura degli stessi byte in Windows-1252 mostra CafÃ©. Seleziona UTF-8 per recuperare il testo corretto."], ["Controlla la codifica del mittente", "7ZWc6riA e x9Gx2w== rappresentano 한글 in UTF-8 e CP949. Usa la codifica indicata dal sistema di origine e ripeti la conversione partendo dal Base64 iniziale."]]
+  ],
+  "nl": [
+    [["Scheid syntaxis van tekstcodering", "SGVsbG8= levert Hello op. Zg= heeft onvolledige opvulling. /w== is geldige Base64, maar het teruggewonnen byte FF is op zichzelf geen geldige UTF-8."], ["Gebruik de oorspronkelijke gegevens", "Haal een afgekapt fragment opnieuw op bij de bron. Herstel een PNG of PDF via de bestandsconverter en vergelijk de uitvoer met het oorspronkelijke bestand."]],
+    [["Test een accent met twee coderingen", "Café in UTF-8 wordt Q2Fmw6k=. Met Windows-1252 verschijnt CafÃ© terwijl de Base64-stap slaagt. Selecteer UTF-8 opnieuw om Café te lezen."], ["Volg de codering van de bron", "7ZWc6riA en x9Gx2w== zijn beide 한글, gecodeerd met UTF-8 respectievelijk CP949. Controleer de instelling van de bron en decodeer de oorspronkelijke waarde opnieuw."]]
+  ],
+  "hi": [
+    [["पता लगाएँ कि गलती किस चरण में है", "SGVsbG8= डालने पर Hello दिखना चाहिए। Zg= में पैडिंग अधूरी है। /w== मान्य Base64 है, लेकिन इससे मिलने वाला FF बाइट अकेले UTF-8 पाठ नहीं है।"], ["मूल डेटा दोबारा लें", "अगर कॉपी करते समय वर्ण छूट गए हों तो स्रोत से पूरा मान लें। PNG या PDF के लिए फ़ाइल कन्वर्टर का इस्तेमाल करें और नतीजे को मूल फ़ाइल से मिलाएँ।"]],
+    [["देवनागरी पाठ के साथ जाँच करें", "नमस्ते को UTF-8 में एन्कोड करें और उसी मान को UTF-8 डिकोडर में खोलें। Windows-1252 चुनने पर अक्षर बिगड़ सकते हैं, भले Base64 सही हो। फिर UTF-8 चुनकर मूल शब्द से तुलना करें।"], ["स्रोत की कैरेक्टर एन्कोडिंग चुनें", "7ZWc6riA और x9Gx2w== दोनों का पाठ 한글 है, लेकिन पहले में UTF-8 और दूसरे में CP949 है। बिगड़े हुए पाठ की जगह मूल Base64 मान से दोबारा शुरू करें।"]]
+  ],
+  "ru": [
+    [["Отделите ошибку формата от ошибки чтения текста", "SGVsbG8= должно дать Hello. В Zg= нарушено дополнение. /w== — корректное Base64, но полученный байт FF сам по себе не является текстом UTF-8."], ["Возьмите полные исходные данные", "Если строка обрезана, скопируйте её заново из источника. Для PNG или PDF используйте конвертер файлов и сравните восстановленный файл с оригиналом."]],
+    [["Воспроизведите искажение текста", "Закодируйте Привет в UTF-8 и откройте значение в декодере. В Windows-1252 результат изменится, хотя Base64 может быть корректным. Переключитесь обратно на UTF-8 и сверьте слово."], ["Уточните кодировку источника", "7ZWc6riA и x9Gx2w== дают 한글 при выборе UTF-8 и CP949 соответственно. Выбирайте кодировку отправителя и используйте первоначальную строку Base64."]]
+  ]
+}

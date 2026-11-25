@@ -8,7 +8,7 @@
 .guide-lab [role=status] { min-height:1.6em; font-weight:600; }
 .guide-lab .primary-button { max-width:100%; white-space:normal; text-align:left; }
 .guide-lab button[hidden] { display:none; }
-.guide-discovery { margin:1rem 0 1.5rem; font-size:.85rem; line-height:1.9; color:var(--muted); }
+.guide-discovery { display:flex; flex-wrap:wrap; gap:.25rem 1rem; margin:1rem 0 1.5rem; font-size:.85rem; line-height:1.9; color:var(--muted); }
 .guide-discovery a { color:var(--green); text-underline-offset:3px; }
 .article-toc { display:flex; flex-wrap:wrap; gap:10px 20px; }
 .info-content .article-code { max-width:100%; overflow-x:auto; }

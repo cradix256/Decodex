@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose the right Java Base64 decoder for basic, URL or MIME input | Decodex</title>
+<meta name="description" content="Decode three representations of the bytes FB FF in JShell. Match the decoder to an API parameter, a standard field or a wrapped mail body.">
+<link rel="canonical" href="https://decodex.fyi/articles/java-base64-decoders.html">
+<link rel="alternate" hreflang="en" href="https://decodex.fyi/articles/java-base64-decoders.html">
+<link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/articles/java-base64-decoders.html">
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/articles/java-base64-decoders.html">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<meta name="color-scheme" content="light dark">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<script src="/language.js" defer></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Choose the right Java Base64 decoder for basic, URL or MIME input","description":"Decode three representations of the bytes FB FF in JShell. Match the decoder to an API parameter, a standard field or a wrapped mail body.","inLanguage":"en","mainEntityOfPage":"https://decodex.fyi/articles/java-base64-decoders.html","author":{"@type":"Organization","name":"Decodex","url":"https://decodex.fyi/about.html"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/"},{"@type":"ListItem","position":2,"name":"Base64 practical guides","item":"https://decodex.fyi/guides.html"},{"@type":"ListItem","position":3,"name":"Choose the right Java Base64 decoder for basic, URL or MIME input","item":"https://decodex.fyi/articles/java-base64-decoders.html"}]}]</script>
+<script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
+<meta property="og:title" content="Choose the right Java Base64 decoder for basic, URL or MIME input | Decodex">
+<meta property="og:description" content="Decode three representations of the bytes FB FF in JShell. Match the decoder to an API parameter, a standard field or a wrapped mail body.">
+<meta property="og:url" content="https://decodex.fyi/articles/java-base64-decoders.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head><body data-lang="en">
+<header class="header">
+    <a class="brand" href="/" aria-label="Decodex home"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a>
+    <div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Dark mode</span></button><nav class="language-switch" aria-label="Language"><details class="language-menu"><summary>🌐 English</summary><div class="language-options"><a href="/articles/java-base64-decoders.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/ko/articles/java-base64-decoders.html" lang="ko" hreflang="ko">한국어</a></div></details></nav></div>
+  </header>
+<main class="info-page" data-editorial-guide="java-base64-decoders">
+<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Decodex</a> → <a href="/guides.html">Base64 practical guides</a></nav>
+<article><header class="intro"><h1>Choose the right Java Base64 decoder for basic, URL or MIME input</h1><p class="description">Decode three representations of the bytes FB FF in JShell. Match the decoder to an API parameter, a standard field or a wrapped mail body.</p><p class="article-byline"><a href="/about.html">Decodex</a></p></header>
+<div class="info-content">
+<section><h2>Select a decoder from the sender’s format</h2><p>java.util.Base64 supplies getDecoder(), getUrlDecoder() and getMimeDecoder(). The URL alphabet uses - and _ where the basic alphabet uses + and /. The MIME decoder accepts wrapped mail bodies and skips other characters outside its alphabet too.</p></section>
+<section><h2>Compare the byte arrays in JShell</h2><p>Run the lines below in JShell. Standard +/8=, unpadded URL-safe -_8 and the wrapped MIME value all yield the same two bytes. The first output is true and the next is FB FF. Comparing through new String can obscure the distinction because these bytes are binary.</p><pre class="article-code"><code>import java.util.Base64;
+import java.util.Arrays;
+byte[] plain = Base64.getDecoder().decode(&quot;+/8=&quot;);
+byte[] url = Base64.getUrlDecoder().decode(&quot;-_8&quot;);
+byte[] mail = Base64.getMimeDecoder().decode(&quot;+/\r\n8=&quot;);
+System.out.println(Arrays.equals(plain, url) &amp;&amp; Arrays.equals(url, mail));
+System.out.printf(&quot;%02X %02X%n&quot;, plain[0], plain[1]);</code></pre></section>
+<section><h2>Keep strict fields strict</h2><p>For a single-line basic Base64 field, use the basic decoder so unexpected characters remain visible as failures. For email, use a MIME parser to isolate the body first. Alphabetic characters in a header also belong to the Base64 alphabet, so the MIME decoder cannot remove headers for you.</p></section>
+<p><a href="/#converter">Open the text decoder</a></p>
+<section class="article-related"><h2>Related guides</h2><ul><li><a href="/articles/email-mime-base64.html">Extract a Base64 attachment from a MIME email</a></li><li><a href="/articles/json-binary-field.html">Decode a Base64 file field from a JSON API response</a></li></ul></section>
+<section class="article-references"><h2>References</h2><ul><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Base64.html">Java · java.util.Base64</a></li><li><a href="https://datatracker.ietf.org/doc/html/rfc2045#section-6.8">RFC 2045 · Base64 Content-Transfer-Encoding</a></li></ul></section>
+</div></article></main>
+<footer><span>© Decodex</span><nav class="footer-links" aria-label="Site information"><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav></footer></body></html>

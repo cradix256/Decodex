@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decode UTF-16LE and UTF-16BE Base64 when text contains NUL bytes | Decodex</title>
+<meta name="description" content="Encode the same Latin and Korean characters in both byte orders. Use their code units to choose the correct setting even when the sample has no BOM.">
+<link rel="canonical" href="https://decodex.fyi/articles/utf16-byte-order.html">
+<link rel="alternate" hreflang="en" href="https://decodex.fyi/articles/utf16-byte-order.html">
+<link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/articles/utf16-byte-order.html">
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/articles/utf16-byte-order.html">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<meta name="color-scheme" content="light dark">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<script src="/language.js" defer></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Decode UTF-16LE and UTF-16BE Base64 when text contains NUL bytes","description":"Encode the same Latin and Korean characters in both byte orders. Use their code units to choose the correct setting even when the sample has no BOM.","inLanguage":"en","mainEntityOfPage":"https://decodex.fyi/articles/utf16-byte-order.html","author":{"@type":"Organization","name":"Decodex","url":"https://decodex.fyi/about.html"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/"},{"@type":"ListItem","position":2,"name":"Base64 practical guides","item":"https://decodex.fyi/guides.html"},{"@type":"ListItem","position":3,"name":"Decode UTF-16LE and UTF-16BE Base64 when text contains NUL bytes","item":"https://decodex.fyi/articles/utf16-byte-order.html"}]}]</script>
+<script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
+<meta property="og:title" content="Decode UTF-16LE and UTF-16BE Base64 when text contains NUL bytes | Decodex">
+<meta property="og:description" content="Encode the same Latin and Korean characters in both byte orders. Use their code units to choose the correct setting even when the sample has no BOM.">
+<meta property="og:url" content="https://decodex.fyi/articles/utf16-byte-order.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head><body data-lang="en">
+<header class="header">
+    <a class="brand" href="/" aria-label="Decodex home"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a>
+    <div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Dark mode</span></button><nav class="language-switch" aria-label="Language"><details class="language-menu"><summary>🌐 English</summary><div class="language-options"><a href="/articles/utf16-byte-order.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/ko/articles/utf16-byte-order.html" lang="ko" hreflang="ko">한국어</a></div></details></nav></div>
+  </header>
+<main class="info-page" data-editorial-guide="utf16-byte-order">
+<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Decodex</a> → <a href="/guides.html">Base64 practical guides</a></nav>
+<article><header class="intro"><h1>Decode UTF-16LE and UTF-16BE Base64 when text contains NUL bytes</h1><p class="description">Encode the same Latin and Korean characters in both byte orders. Use their code units to choose the correct setting even when the sample has no BOM.</p><p class="article-byline"><a href="/about.html">Decodex</a></p></header>
+<div class="info-content">
+<section><h2>Group the bytes in pairs</h2><p>The code units for A and 가 are 0041 and AC00. Little-endian UTF-16 stores the low byte of each pair first. Big-endian UTF-16 stores the high byte first. ASCII-heavy UTF-16 data read as UTF-8 often shows unexpected NUL characters.</p></section>
+<section><h2>Restore the same two characters twice</h2><p>Paste the first Base64 sample into Decodex and select UTF-16LE as the source encoding. Use UTF-16BE for the second sample. Each gives A가 with its matching setting. Both samples omit the BOM so you can see the byte order without that extra marker.</p><div class="article-table"><table><caption>Input bytes and Base64 output</caption><thead><tr><th scope="col">Input</th><th scope="col">Bytes in hexadecimal</th><th scope="col">Base64</th></tr></thead><tbody><tr><td><code>A가 · UTF-16LE</code></td><td><code>41 00 00 AC</code></td><td><code>QQAArA==</code></td></tr><tr><td><code>A가 · UTF-16BE</code></td><td><code>00 41 AC 00</code></td><td><code>AEGsAA==</code></td></tr></tbody></table></div></section>
+<section><h2>Resolve an ambiguous file</h2><p>For a file known to be UTF-16, an initial FF FE identifies little-endian order and FE FF identifies big-endian order. Without a BOM, consult the producer or check a known word. Runs of zero bytes also occur in binary formats, so they are only a clue.</p></section>
+<p><a href="/#converter">Open the text decoder</a></p>
+<section class="article-related"><h2>Related guides</h2><ul><li><a href="/articles/utf8-bom-base64.html">Why a Base64 CSV starts with 77u/ and its first column looks wrong</a></li><li><a href="/articles/unicode-normalization-base64.html">Why identical-looking Unicode filenames produce different Base64</a></li></ul></section>
+<section class="article-references"><h2>References</h2><ul><li><a href="https://www.unicode.org/faq/utf_bom.html">Unicode · UTF and byte order marks</a></li></ul></section>
+</div></article></main>
+<footer><span>© Decodex</span><nav class="footer-links" aria-label="Site information"><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav></footer></body></html>

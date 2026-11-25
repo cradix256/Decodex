@@ -1,6 +1,6 @@
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const assert = require('node:assert/strict');
-const {createHash, webcrypto} = require('node:crypto');
+const {createHash,webcrypto} = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const context = {window:{}, TextEncoder, TextDecoder, Uint8Array, atob, btoa, URLSearchParams, crypto:webcrypto};
 vm.createContext(context);
@@ -20,19 +20,27 @@ const groups = ['errors','charset','url','padding','javascript'];
   assert.equal(iconv.encode('한글','cp949').toString('base64'),'x9Gx2w==');
   assert.equal(Buffer.from('한글').toString('base64'),'7ZWc6riA');
   assert.equal(Buffer.from('é').toString('base64'),'w6k=');
-  const png = fs.readFileSync(path.join(root, 'examples/sample-grid.png'));
-  const base64 = fs.readFileSync(path.join(root, 'examples/sample-grid.png.base64.txt'), 'utf8');
-  assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
-  assert.equal(png.readUInt32BE(16), 8);
-  assert.equal(png.readUInt32BE(20), 8);
-  assert.equal(context.decodexFiles.encode(png), base64.trim());
-  assert.deepEqual(Buffer.from(context.decodexFiles.decode(base64)), png);
-  const pngDigest = createHash('sha256').update(png).digest('hex');
   const locales = require('../content/guide-evidence.json');
+  const png = fs.readFileSync(path.join(root,'examples/sample-grid.png'));
+  const base64 = fs.readFileSync(path.join(root,'examples/sample-grid.png.base64.txt'),'utf8');
+  assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(png.readUInt32BE(16),8);
+  assert.equal(png.readUInt32BE(20),8);
+  assert.equal(context.decodexFiles.encode(png),base64.trim());
+  assert.deepEqual(Buffer.from(context.decodexFiles.decode(base64)),png);
+  const pngDigest = createHash('sha256').update(png).digest('hex');
+  const localizedSections = require('../content/localized-guide-sections.json');
+  const contactCopy = require('../content/contact-copy.json');
   for (const [lang,data] of Object.entries(locales)) {
     const dir = lang === 'en' ? '' : lang.toLowerCase();
     const translated = lang !== 'en' && lang !== 'ko';
     const articles = require(`../content/guides-${lang}.json`);
+    const contact = fs.readFileSync(path.join(root,dir,'contact.html'),'utf8');
+    const privacy = fs.readFileSync(path.join(root,dir,'privacy.html'),'utf8');
+    assert.equal((contact.match(/href="mailto:cradix256@gmail\.com"/g) || []).length,1);
+    assert.doesNotMatch(contact, /github\.com\/cradix256\/Decodex\/issues/i);
+    assert.doesNotMatch(privacy, /GitHub Issues|public-issue|공개 문의 플랫폼/i);
+    assert.ok(privacy.includes(contactCopy[lang][2]), `${lang}: email handling disclosure is published`);
     for (let i = 0; i < keys.length; i++) {
       const html = fs.readFileSync(path.join(root,dir,keys[i]+'.html'),'utf8');
       assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
@@ -49,6 +57,10 @@ const groups = ['errors','charset','url','padding','javascript'];
       }
       assert.ok(html.includes(data.scopes[i].replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')));
       const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)[1]);
+      if (translated && i < 2) {
+        assert.ok(localizedSections[lang]?.[i]?.length >= 2);
+        assert.equal((html.match(/<section id="detail-\d+">/g) || []).length, localizedSections[lang][i].length);
+      }
       if (translated && articles[keys[i]]) {
         assert.equal((html.match(/<section id="detail-\d+">/g) || []).length, articles[keys[i]].sections.length, `${lang}/${keys[i]}: all localized sections must be published`);
       }
@@ -64,25 +76,34 @@ const groups = ['errors','charset','url','padding','javascript'];
         const target = new URL(ref,'https://decodex.fyi/'+(dir ? dir+'/' : '')+keys[i]+'.html');
         const filename = path.join(root,decodeURIComponent(target.pathname)+(target.pathname.endsWith('/')?'index.html':''));
         assert.ok(fs.existsSync(filename), `${lang}: missing ${ref}`);
-        if (target.hash) assert.ok(fs.readFileSync(filename,'utf8').includes(`id="${target.hash.slice(1)}"`),`${lang}: missing anchor ${ref}`);
-      }
-    }
-    if (!translated) {
-      const hub = fs.readFileSync(path.join(root, dir, 'guides.html'), 'utf8');
-      assert.match(hub, /id="file-practice"/);
-      assert.ok(hub.includes(pngDigest));
-      for (const target of ['/examples/sample-grid.png', '/examples/sample-grid.png.base64.txt', 'encode.html#file-converter', './#file-converter']) {
-        assert.ok(hub.includes(`href="${target}"`), `${lang}: missing exercise link ${target}`);
+        if (target.hash) {
+          const anchor = /^#example=[a-z0-9-]+$/.test(target.hash) ? 'converter' : target.hash.slice(1);
+          assert.ok(fs.readFileSync(filename,'utf8').includes(`id="${anchor}"`),`${lang}: missing anchor ${ref}`);
+        }
       }
     }
     for (const page of ['index.html','encode.html']) {
       const html=fs.readFileSync(path.join(root,dir,page),'utf8');
       assert.equal((html.match(/class="guide-discovery"/g)||[]).length,1);
-      if (!translated) {
-        assert.match(html, /href="guides\.html#file-practice"/);
-        assert.match(html, /id="file-converter"/);
+      for (const side of ['left', 'right']) {
+        assert.equal(html.split(`<aside class="home-ad home-ad-${side}"`).length - 1, 1, `${lang}/${page}: ${side} ad panel`);
       }
       if (lang === 'ko' && page === 'index.html') assert.match(html, /href="base64-korean\.html#charset-comparison"/);
+      if (!translated) {
+        assert.match(html, /href="guides.html#file-practice"/);
+        assert.match(html, /id="file-converter"/);
+        for (const example of page === 'index.html' ? ['base64url','padding-error'] : ['hangul-utf8','hangul-cp949']) {
+          assert.ok(html.includes(`#example=${example}`));
+        }
+      }
+    }
+    if (!translated) {
+      const hub = fs.readFileSync(path.join(root,dir,'guides.html'),'utf8');
+      assert.match(hub, /id="file-practice"/);
+      for (const target of ['/examples/sample-grid.png','/examples/sample-grid.png.base64.txt','encode.html#file-converter','./#file-converter']) {
+        assert.ok(hub.includes(`href="${target}"`));
+      }
+      assert.ok(hub.includes(pngDigest));
     }
   }
   console.log(`PASS ${count} measured fixtures; independent UTF-8/CP949 bytes; 60 localized articles, metadata, assets, links and anchors; 24 discovery menus`);

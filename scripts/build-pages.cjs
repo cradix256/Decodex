@@ -1,44 +1,94 @@
-// Package the already generated site without publishing source data or dependencies.
+// Package generated pages and explicitly listed browser assets.
 const fs = require('node:fs');
 const path = require('node:path');
-const root = path.resolve(__dirname, '..');
-const output = path.join(root, 'dist');
-const omitted = new Set(['dist', 'node_modules', 'scripts', 'content']);
-const adsenseCode = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2673251249528164" crossorigin="anonymous"></script>';
-fs.rmSync(output, { recursive: true, force: true });
-fs.mkdirSync(output, { recursive: true });
-const pages = [];
-function copy(directory, prefix = '') {
-  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    if (entry.name.startsWith('.') || omitted.has(entry.name)) continue;
-    const relative = path.posix.join(prefix, entry.name);
-    if (entry.isDirectory()) {
-      copy(path.join(directory, entry.name), relative);
-      continue;
+const { root, output, origin, settingsPage, sitemapRoutes, pageFile, publisherId, fingerprint, checksum } = require('./site-release.cjs');
+const { addPrivateTools } = require('./build-private-tools.cjs');
+
+const routes = sitemapRoutes(root);
+const assets = [
+  'style.css', 'home-toolbar.css', 'home-header.css', 'home-ads.css', 'text-converter.css',
+  'guide-lab.css', 'charset-comparison.css', 'theme.js', 'language.js',
+  'analytics-preferences.js', 'function.js', 'charsets.js', 'charset-messages.js',
+  'file-labels.js', 'file-codec.js', 'file-worker.js', 'file-converter.js',
+  'guide-lab.js', 'guide-cases.js', 'charset-comparison.js',
+  'decodexLogo.png', 'decodexLogo.webp', 'decodexFavicon.png', 'favicon.ico',
+  'vendor/legacy-encoder.js', 'vendor/LICENSES.txt',
+  'examples/sample-grid.png', 'examples/sample-grid.png.base64.txt',
+  ...fs.readdirSync(path.join(root, 'locales')).filter(file => file.endsWith('.js')).sort().map(file => 'locales/' + file)
+];
+const files = [...new Set([...assets, ...routes.map(pageFile), settingsPage, 'robots.txt', 'sitemap.xml', 'ads.txt'])];
+const sourceRoot = fs.realpathSync(root);
+const sources = new Map(files.map(file => {
+  const source = path.join(sourceRoot, file);
+  if (fs.realpathSync(source) !== source || !fs.statSync(source).isFile()) {
+    throw new Error('Expected a regular file in the source tree: ' + file);
+  }
+  return [file, fs.readFileSync(source)];
+}));
+const versioned = new Set(assets.filter(file => /\.(?:css|js|webp)$/.test(file)));
+const assetVersion = fingerprint([...sources].filter(([file]) => versioned.has(file))).slice(0, 16);
+const updateVersion = file => (original, attribute, url) => {
+  const asset = new URL(url, origin + '/' + file).pathname.slice(1);
+  return versioned.has(asset) ? attribute + url + '?v=' + assetVersion : original;
+};
+const adsense = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-' +
+  publisherId(root) + '" crossorigin="anonymous"></script>';
+
+const published = new Map();
+for (const [file, content] of sources) {
+  if (file.endsWith('.html')) {
+    let html = content.toString('utf8').replace(/((?:src|href)=")(\/?[\w./-]+)(?:\?v=[\w.-]+)?(?=")/g, updateVersion(file));
+    if (/<body\b[^>]*\sdata-mode="(?:decode|encode)"/.test(html)) {
+      html = html.replace('</head>', adsense + '\n</head>');
     }
-    if (!/\.(html|css|js|png|ico|svg|jpg|jpeg|webp|woff2?|xml|txt|webmanifest)$/i.test(entry.name)) continue;
-    const target = path.join(output, relative);
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    const source = path.join(directory, entry.name);
-    if (relative.endsWith('.html')) pages.push(relative);
-    if (entry.name === 'index.html' || entry.name === 'encode.html') {
-      const html = fs.readFileSync(source, 'utf8');
-      if (/<body\b[^>]*\sdata-mode="(?:decode|encode)"/.test(html)) {
-        fs.writeFileSync(target, html.replace('</head>', `${adsenseCode}\n</head>`));
-        continue;
-      }
-    }
-    fs.copyFileSync(source, target);
+    published.set(file, Buffer.from(html));
+  } else if (file.endsWith('.js')) {
+    const javascript = content.toString('utf8').replace(/(['"])(\/[\w./-]+)\?v=[\w.-]+(?=\1)/g, updateVersion(file));
+    published.set(file, Buffer.from(javascript));
+  } else {
+    published.set(file, content);
   }
 }
-copy(root);
-// Keep .html canonical and permanently redirect the extensionless aliases.
-const rules = pages.filter(file => path.posix.basename(file) !== 'index.html').flatMap(file => {
-  const alias = file.slice(0, -5);
-  return [`/${file} /${alias} 200`, `/${alias} /${file} 301`];
-});
-fs.writeFileSync(path.join(output, '_redirects'), rules.join('\n') + '\n');
-// Only the custom domain should appear in search; do not index Pages aliases.
-fs.writeFileSync(path.join(output, '_headers'), 'https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n');
-fs.writeFileSync(path.join(output, '404.html'), '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Decodex</title><body><main><h1>Page not found / 페이지를 찾을 수 없습니다</h1><p><a href="/">Decodex Base64 decoder</a></p></main></body></html>\n');
-console.log(`Cloudflare Pages: packaged ${pages.length} HTML pages; generated ${rules.length / 2} canonical redirects.`);
+
+const privateRoutes = addPrivateTools(published, routes);
+// Preserve the existing .html canonicals and legacy query strings on Pages.
+const htmlRoutes = [...routes, ...privateRoutes, '/' + settingsPage].filter(route => route.endsWith('.html'));
+const rules = htmlRoutes.map(route => `${route} ${route.slice(0, -5)} 200`);
+published.set('_redirects', Buffer.from(rules.join('\n') + '\n'));
+published.set('_headers', Buffer.from([
+  '/*',
+  '  X-Content-Type-Options: nosniff',
+  '  Referrer-Policy: strict-origin-when-cross-origin',
+  '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
+  "  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'",
+  '/private/*',
+  '  X-Robots-Tag: noindex',
+  '  ! Referrer-Policy',
+  '  Referrer-Policy: no-referrer',
+  '  Cross-Origin-Opener-Policy: same-origin',
+  '  ! Content-Security-Policy',
+  "  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; worker-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-ancestors 'none'",
+  '/file-worker.js',
+  '  ! Content-Security-Policy',
+  "  Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'none'",
+  '/release.json',
+  '  Cache-Control: no-cache',
+  'https://:project.pages.dev/*',
+  '  X-Robots-Tag: noindex',
+  'https://:version.:project.pages.dev/*',
+  '  X-Robots-Tag: noindex',
+  ''
+].join('\n')));
+published.set('404.html', Buffer.from('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Decodex</title><body><main><h1>Page not found / 페이지를 찾을 수 없습니다</h1><p><a href="/">Decodex Base64 decoder</a></p></main></body></html>\n'));
+
+const commit = process.env.CF_PAGES_COMMIT_SHA;
+const hashes = Object.fromEntries([...published.keys()].sort().map(file => [file, checksum(published.get(file))]));
+const release = { fingerprint: fingerprint(published), files: hashes, ...(commit && /^[a-f0-9]{40}$/i.test(commit) ? { commit } : {}) };
+published.set('release.json', Buffer.from(JSON.stringify(release) + '\n'));
+fs.rmSync(output, { recursive: true, force: true });
+for (const [file, content] of published) {
+  const target = path.join(output, file);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, content);
+}
+console.log(`Cloudflare Pages: packaged ${routes.length} sitemap routes, ${rules.length} preserved .html URLs, release ${release.fingerprint.slice(0, 16)}.`);

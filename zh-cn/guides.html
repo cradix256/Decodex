@@ -6,26 +6,13 @@
   <meta name="description" content="Base64与Base64URL的区别：字符、填充和解码示例 · Base64末尾的=和==是什么意思：填充与错误排查 · JavaScript中文Base64转换：解决btoa的Unicode错误">
   <title>指南 | Decodex</title>
   <link rel="canonical" href="https://decodex.fyi/zh-cn/guides.html">
-  <meta property="og:title" content="指南 | Decodex">
-  <meta property="og:description" content="Base64与Base64URL的区别：字符、填充和解码示例 · Base64末尾的=和==是什么意思：填充与错误排查 · JavaScript中文Base64转换：解决btoa的Unicode错误">
-  <meta property="og:url" content="https://decodex.fyi/zh-cn/guides.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Decodex">
   <link rel="icon" href="https://decodex.fyi/favicon.ico" sizes="16x16 32x32 48x48 96x96">
   <link rel="icon" type="image/png" href="https://decodex.fyi/decodexFavicon.png" sizes="96x96">
   <meta name="color-scheme" content="light dark">
   <script src="/locales/zh-CN.js?v=20261010b"></script>
 <script src="/theme.js?v=20261010b"></script>
-  <link rel="stylesheet" href="/style.css?v=20261119b">
+  <link rel="stylesheet" href="/style.css?v=20261010b">
   <script src="/language.js?v=20261010b"></script>
-<script src="/analytics-preferences.js?v=20261031b"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XVJFGV14XL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XVJFGV14XL');
-  </script>
 <link rel="alternate" hreflang="en" href="https://decodex.fyi/guides.html">
 <link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/guides.html">
 <link rel="alternate" hreflang="es" href="https://decodex.fyi/es/guides.html">
@@ -38,4 +25,14 @@
 <link rel="alternate" hreflang="nl" href="https://decodex.fyi/nl/guides.html">
 <link rel="alternate" hreflang="hi" href="https://decodex.fyi/hi/guides.html">
 <link rel="alternate" hreflang="ru" href="https://decodex.fyi/ru/guides.html">
-<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/guides.html"></head><body data-lang="zh-CN"><header class="header"><a class="brand" href="./" aria-label="Decodex"><img src="/decodexLogo.png" alt="Decodex" width="2172" height="724"></a><div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">深色模式</span></button><nav class="language-switch" aria-label="语言"><details class="language-menu"><summary>🌐 简体中文</summary><div class="language-options"><a href="/guides.html" lang="en" hreflang="en">English</a><a href="/ko/guides.html" lang="ko" hreflang="ko">한국어</a><a href="/zh-cn/guides.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="/es/guides.html" lang="es" hreflang="es">Español</a><a href="/hi/guides.html" lang="hi" hreflang="hi">हिन्दी</a><a href="/ru/guides.html" lang="ru" hreflang="ru">Русский</a><a href="/fr/guides.html" lang="fr" hreflang="fr">Français</a><a href="/pt-br/guides.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="/de/guides.html" lang="de" hreflang="de">Deutsch</a><a href="/ja/guides.html" lang="ja" hreflang="ja">日本語</a><a href="/it/guides.html" lang="it" hreflang="it">Italiano</a><a href="/nl/guides.html" lang="nl" hreflang="nl">Nederlands</a></div></details></nav></div></header><main class="info-page" data-guide-directory><section class="intro"><p class="eyebrow">DECODEX · BASE64</p><h1>指南</h1><p class="description">按问题选择指南</p></section><article class="info-content"><section class="guide-resources" data-new-guides><h2>按问题选择指南</h2><div class="guide-grid"><a class="guide-card" href="base64-errors.html"><h3>解决Base64解码错误</h3><p>区分Base64格式错误、文本解释错误和文件还原问题。</p></a><a class="guide-card" href="base64-korean.html"><h3>使用UTF-8转换韩文和表情符号</h3><p>比较相同文本在UTF-8和CP949中的字节。网站语言无法确定原始编码。</p></a><a class="guide-card" href="base64url.html"><h3>Base64与Base64URL的区别：字符、填充和解码示例</h3><p>跟踪Base64值经过URL查询参数的过程。</p></a><a class="guide-card" href="base64-padding.html"><h3>Base64末尾的=和==是什么意思：填充与错误排查</h3><p>从字节分组计算填充，并识别不完整的结尾。</p></a><a class="guide-card" href="javascript-base64.html"><h3>JavaScript中文Base64转换：解决btoa的Unicode错误</h3><p>用JavaScript处理Unicode，检查btoa成功却未生成UTF-8的情况。</p></a></div></section><h2>验证方法</h2><p>固定的公开输入使用与转换工具相同的文件和字符编解码器及浏览器API。无需JavaScript也能阅读预期结果；按钮在本地运行验证，不上传数据。</p><p>2026-10-21核验。小样本和100,000字符输入用于验证正确性，不测试速度。四字节文件是合成数据，并非PNG或PDF。SHA-256一致不代表文件安全。结果可能受浏览器支持影响。</p><p><a href="./">Base64 → Text</a> · <a href="encode.html">Text → Base64</a></p></article></main><footer><span>© Decodex</span><nav class="footer-links"><a href="guides.html">指南</a><a href="about.html">关于Decodex</a><a href="privacy.html">隐私政策</a><a href="contact.html">联系我们</a></nav></footer></body></html>
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/guides.html"><script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
+<meta property="og:title" content="指南 | Decodex">
+<meta property="og:description" content="Base64与Base64URL的区别：字符、填充和解码示例 · Base64末尾的=和==是什么意思：填充与错误排查 · JavaScript中文Base64转换：解决btoa的Unicode错误">
+<meta property="og:url" content="https://decodex.fyi/zh-cn/guides.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head><body data-lang="zh-CN"><header class="header"><a class="brand" href="./" aria-label="Decodex"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a><div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">深色模式</span></button><nav class="language-switch" aria-label="语言"><details class="language-menu"><summary>🌐 简体中文</summary><div class="language-options"><a href="/guides.html" lang="en" hreflang="en">English</a><a href="/ko/guides.html" lang="ko" hreflang="ko">한국어</a><a href="/zh-cn/guides.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="/es/guides.html" lang="es" hreflang="es">Español</a><a href="/hi/guides.html" lang="hi" hreflang="hi">हिन्दी</a><a href="/ru/guides.html" lang="ru" hreflang="ru">Русский</a><a href="/fr/guides.html" lang="fr" hreflang="fr">Français</a><a href="/pt-br/guides.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="/de/guides.html" lang="de" hreflang="de">Deutsch</a><a href="/ja/guides.html" lang="ja" hreflang="ja">日本語</a><a href="/it/guides.html" lang="it" hreflang="it">Italiano</a><a href="/nl/guides.html" lang="nl" hreflang="nl">Nederlands</a></div></details></nav></div></header><main class="info-page" data-guide-directory><section class="intro"><p class="eyebrow">DECODEX · BASE64</p><h1>指南</h1><p class="description">按问题选择指南</p></section><article class="info-content"><section class="guide-resources" data-new-guides><h2>按问题选择指南</h2><div class="guide-grid"><a class="guide-card" href="base64-errors.html"><h3>解决Base64解码错误</h3><p>区分Base64格式错误、文本解释错误和文件还原问题。</p></a><a class="guide-card" href="base64-korean.html"><h3>使用UTF-8转换韩文和表情符号</h3><p>比较相同文本在UTF-8和CP949中的字节。网站语言无法确定原始编码。</p></a><a class="guide-card" href="base64url.html"><h3>Base64与Base64URL的区别：字符、填充和解码示例</h3><p>跟踪Base64值经过URL查询参数的过程。</p></a><a class="guide-card" href="base64-padding.html"><h3>Base64末尾的=和==是什么意思：填充与错误排查</h3><p>从字节分组计算填充，并识别不完整的结尾。</p></a><a class="guide-card" href="javascript-base64.html"><h3>JavaScript中文Base64转换：解决btoa的Unicode错误</h3><p>用JavaScript处理Unicode，检查btoa成功却未生成UTF-8的情况。</p></a></div></section><h2>验证方法</h2><p>固定的公开输入使用与转换工具相同的文件和字符编解码器及浏览器API。无需JavaScript也能阅读预期结果；按钮在本地运行验证，不上传数据。</p><p>2026-10-21核验。小样本和100,000字符输入用于验证正确性，不测试速度。四字节文件是合成数据，并非PNG或PDF。SHA-256一致不代表文件安全。结果可能受浏览器支持影响。</p><p><a href="./">Base64 → Text</a> · <a href="encode.html">Text → Base64</a></p></article></main><footer><span>© Decodex</span><nav class="footer-links"><a href="guides.html">指南</a><a href="about.html">关于Decodex</a><a href="privacy.html">隐私政策</a><a href="contact.html">联系我们</a></nav></footer></body></html>

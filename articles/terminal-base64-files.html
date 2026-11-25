@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encode and restore a file with base64 on macOS and GNU/Linux | Decodex</title>
+<meta name="description" content="Use native command flags for the same small PNG, then compare the original with the decoded file using cmp. No binary data needs to go to the terminal.">
+<link rel="canonical" href="https://decodex.fyi/articles/terminal-base64-files.html">
+<link rel="alternate" hreflang="en" href="https://decodex.fyi/articles/terminal-base64-files.html">
+<link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/articles/terminal-base64-files.html">
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/articles/terminal-base64-files.html">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<meta name="color-scheme" content="light dark">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<script src="/language.js" defer></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Encode and restore a file with base64 on macOS and GNU/Linux","description":"Use native command flags for the same small PNG, then compare the original with the decoded file using cmp. No binary data needs to go to the terminal.","inLanguage":"en","mainEntityOfPage":"https://decodex.fyi/articles/terminal-base64-files.html","author":{"@type":"Organization","name":"Decodex","url":"https://decodex.fyi/about.html"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/"},{"@type":"ListItem","position":2,"name":"Base64 practical guides","item":"https://decodex.fyi/guides.html"},{"@type":"ListItem","position":3,"name":"Encode and restore a file with base64 on macOS and GNU/Linux","item":"https://decodex.fyi/articles/terminal-base64-files.html"}]}]</script>
+<script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
+<meta property="og:title" content="Encode and restore a file with base64 on macOS and GNU/Linux | Decodex">
+<meta property="og:description" content="Use native command flags for the same small PNG, then compare the original with the decoded file using cmp. No binary data needs to go to the terminal.">
+<meta property="og:url" content="https://decodex.fyi/articles/terminal-base64-files.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head><body data-lang="en">
+<header class="header">
+    <a class="brand" href="/" aria-label="Decodex home"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a>
+    <div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Dark mode</span></button><nav class="language-switch" aria-label="Language"><details class="language-menu"><summary>🌐 English</summary><div class="language-options"><a href="/articles/terminal-base64-files.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/ko/articles/terminal-base64-files.html" lang="ko" hreflang="ko">한국어</a></div></details></nav></div>
+  </header>
+<main class="info-page" data-editorial-guide="terminal-base64-files">
+<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Decodex</a> → <a href="/guides.html">Base64 practical guides</a></nav>
+<article><header class="intro"><h1>Encode and restore a file with base64 on macOS and GNU/Linux</h1><p class="description">Use native command flags for the same small PNG, then compare the original with the decoded file using cmp. No binary data needs to go to the terminal.</p><p class="article-byline"><a href="/about.html">Decodex</a></p></header>
+<div class="info-content">
+<section><h2>Put the sample in a fresh working directory</h2><p>Download the original PNG below as sample-grid.png. Passing it as a file preserves every byte. Use an empty directory because the example writes sample.b64 and restored.png beside the original.</p></section>
+<section><h2>Run the pair for your operating system</h2><p>The macOS system tool uses -i and -o for paths and -D for decoding. GNU coreutils supports --wrap=0 to suppress wrapped lines in encoded output. Run the two lines for your implementation, then run the shared cmp command at the end.</p><pre class="article-code"><code># macOS
+base64 -i sample-grid.png -o sample.b64
+base64 -D -i sample.b64 -o restored.png
+
+# GNU/Linux (GNU coreutils)
+base64 --wrap=0 sample-grid.png &gt; sample.b64
+base64 --decode sample.b64 &gt; restored.png
+
+# macOS / Linux
+cmp sample-grid.png restored.png &amp;&amp; echo OK</code></pre><p><a href="/examples/sample-grid.png" download>Download the original PNG</a> · <a href="/examples/sample-grid.png.base64.txt" download>Download its Base64 text</a></p></section>
+<section><h2>Read the comparison result</h2><p>If the restored bytes match, cmp succeeds and the shell prints OK. If an option is rejected, use command -v base64 to see which executable your shell chose. If the local round trip works but an API rejects the result, check whether it expects a single-line field.</p></section>
+<p><a href="/encode.html#file-converter">Open the file encoder</a></p>
+<section class="article-related"><h2>Related guides</h2><ul><li><a href="/articles/base64-newline-lf-crlf.html">Why Base64 output differs between echo and a web encoder</a></li><li><a href="/articles/file-round-trip-checksum.html">Verify a Base64 file round trip with SHA-256</a></li></ul></section>
+<section class="article-references"><h2>References</h2><ul><li><a href="https://www.gnu.org/software/coreutils/manual/html_node/base64-invocation.html">GNU coreutils · base64</a></li></ul></section>
+</div></article></main>
+<footer><span>© Decodex</span><nav class="footer-links" aria-label="Site information"><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav></footer></body></html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to extract Base64 from a data URL | Decodex</title>
+<meta name="description" content="Two data URLs can carry the same text using entirely different syntax. Use the comma and the base64 marker to identify what to decode.">
+<link rel="canonical" href="https://decodex.fyi/articles/data-url-to-base64.html">
+<link rel="alternate" hreflang="en" href="https://decodex.fyi/articles/data-url-to-base64.html">
+<link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/articles/data-url-to-base64.html">
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/articles/data-url-to-base64.html">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<meta name="color-scheme" content="light dark">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<script src="/language.js" defer></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"How to extract Base64 from a data URL","description":"Two data URLs can carry the same text using entirely different syntax. Use the comma and the base64 marker to identify what to decode.","inLanguage":"en","mainEntityOfPage":"https://decodex.fyi/articles/data-url-to-base64.html","author":{"@type":"Organization","name":"Decodex","url":"https://decodex.fyi/about.html"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/"},{"@type":"ListItem","position":2,"name":"Base64 practical guides","item":"https://decodex.fyi/guides.html"},{"@type":"ListItem","position":3,"name":"How to extract Base64 from a data URL","item":"https://decodex.fyi/articles/data-url-to-base64.html"}]}]</script>
+<script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
+<meta property="og:title" content="How to extract Base64 from a data URL | Decodex">
+<meta property="og:description" content="Two data URLs can carry the same text using entirely different syntax. Use the comma and the base64 marker to identify what to decode.">
+<meta property="og:url" content="https://decodex.fyi/articles/data-url-to-base64.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head><body data-lang="en">
+<header class="header">
+    <a class="brand" href="/" aria-label="Decodex home"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a>
+    <div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Dark mode</span></button><nav class="language-switch" aria-label="Language"><details class="language-menu"><summary>🌐 English</summary><div class="language-options"><a href="/articles/data-url-to-base64.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/ko/articles/data-url-to-base64.html" lang="ko" hreflang="ko">한국어</a></div></details></nav></div>
+  </header>
+<main class="info-page" data-editorial-guide="data-url-to-base64">
+<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Decodex</a> → <a href="/guides.html">Base64 practical guides</a></nav>
+<article><header class="intro"><h1>How to extract Base64 from a data URL</h1><p class="description">Two data URLs can carry the same text using entirely different syntax. Use the comma and the base64 marker to identify what to decode.</p><p class="article-byline"><a href="/about.html">Decodex</a></p></header>
+<div class="info-content">
+<section><h2>Read the header up to the first comma</h2><p>The header carries the media type and any parameters. A final ;base64 marker tells you to Base64-decode the part after the comma. A charset parameter tells you how to read the resulting bytes as text. It makes no change to the Base64 alphabet.</p></section>
+<section><h2>Decode one Korean character two ways</h2><p>Copy 64iI from the first line into the UTF-8 text decoder to get 눈. In the second line, the three percent escapes stand for the bytes EB 88 88. Percent-decode those bytes and read them as UTF-8 to get the same character.</p><pre class="article-code"><code>data:text/plain;charset=utf-8;base64,64iI
+data:text/plain;charset=utf-8,%EB%88%88</code></pre></section>
+<section><h2>Send the representation the receiver expects</h2><p>For a PNG data URL, Decodex file decoding accepts the entire URL in a text file. For an API field that requires raw Base64, send only the part after the first comma. The image/png label comes from the producer. Check the restored file if its contents matter.</p></section>
+<p><a href="/#converter">Open the text decoder</a></p>
+<section class="article-related"><h2>Related guides</h2><ul><li><a href="/articles/browser-file-preview.html">FileReader.readAsDataURL or Blob.arrayBuffer for a browser file?</a></li><li><a href="/articles/json-binary-field.html">Decode a Base64 file field from a JSON API response</a></li></ul></section>
+<section class="article-references"><h2>References</h2><ul><li><a href="https://datatracker.ietf.org/doc/html/rfc2397">RFC 2397 · data URL</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsDataURL">MDN · FileReader.readAsDataURL()</a></li></ul></section>
+</div></article></main>
+<footer><span>© Decodex</span><nav class="footer-links" aria-label="Site information"><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav></footer></body></html>

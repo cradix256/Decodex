@@ -1,3 +1,23 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>내 방문 통계 제외 설정 | Decodex</title><script src="/analytics-preferences.js?v=20261031b"></script><style>body{max-width:640px;margin:64px auto;padding:0 24px;font-family:system-ui,sans-serif;line-height:1.7;color:#172622}h1{font-size:26px}a{color:#126a4a}nav{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0}</style></head>
-<body><h1>내 방문 통계 제외 설정</h1><p id="analytics-preference-status" role="status"></p><p>이 설정은 현재 브라우저에 저장되며, Decodex의 모든 언어와 페이지에 적용됩니다. 다른 기기·브라우저에서는 각각 설정해 주세요. 쿠키와 사이트 데이터를 삭제하면 다시 설정해야 합니다.</p><nav><a href="?analytics=off">내 방문 통계에서 제외하기</a><a href="?analytics=on">통계 수집 다시 켜기</a></nav><a href="/ko/">Decodex로 돌아가기 →</a></body></html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>내 방문 통계 제외 설정 | Decodex</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/analytics-preferences.js?v=20261125b"></script>
+</head>
+<body>
+  <main class="info-page info-content" data-analytics-settings>
+    <h1>내 방문 통계 제외 설정</h1>
+    <p id="analytics-preference-status" role="status" data-analytics-preference-status
+      data-included="이 브라우저에서 디코덱스 방문 통계가 허용되어 있습니다."
+      data-excluded="이 브라우저에서 디코덱스 방문 통계가 꺼져 있습니다."></p>
+    <p>이 설정은 현재 브라우저에 저장되며, 디코덱스의 모든 언어에 적용됩니다. 다른 기기나 브라우저에서는 각각 설정해 주세요. 쿠키와 사이트 데이터를 삭제하면 다시 설정해야 합니다.</p>
+    <p>설정 화면에서는 방문 통계를 수집하지 않습니다. 허용을 선택하면 이후 방문부터 적용됩니다.</p>
+    <p><button type="button" class="info-action" data-analytics-choice="exclude">내 방문 통계에서 제외하기</button> <button type="button" class="info-action" data-analytics-choice="allow">방문 통계 허용</button></p>
+    <a href="/ko/">디코덱스로 돌아가기 →</a>
+  </main>
+</body>
+</html>

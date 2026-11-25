@@ -19,13 +19,14 @@ for(const lang of langs)for(const key of ['base64url','base64-padding','javascri
  const schemas=JSON.parse(html.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)[1]);
  assert.equal(schemas[0].headline,article.title);assert.equal(schemas[0].inLanguage,lang);
  assert.equal(schemas[1].itemListElement.length,3);
- assert.ok(html.includes('?example='));
+ assert.match(html, /href="[^"?]*#example=[a-z0-9-]+"/);
  assert.equal((html.match(/data-new-guides/g)||[]).length,1);
 }
-for(const [mode,preset,result] of [['decode','base64url','😀'],['decode','padding','f'],['decode','unicode','안녕하세요 😀'],['encode','unicode','7JWI64WV7ZWY7IS47JqUIPCfmIA='],['decode','unknown','']]){
- const nodes={};const node=id=>nodes[id]??={value:'',textContent:'',classList:{toggle(){}},addEventListener(){},setAttribute(){},removeAttribute(){}};
+for(const [mode,preset,result] of [['decode','base64url','😀'],['decode','padding','f'],['decode','unicode','안녕하세요 😀'],['encode','unicode','7JWI64WV7ZWY7IS47JqUIPCfmIA='],['decode','unknown','']])for(const legacy of [true,false]){
+ const nodes={};const node=id=>nodes[id]??={value:'',textContent:'',classList:{toggle(){}},addEventListener(){},setAttribute(){},removeAttribute(){},scrollIntoView(){}};
  const tasks=[];
- const ctx={MutationObserver:class {observe(){} disconnect(){}},window:{location:{search:'?example='+preset}},URL,URLSearchParams,TextEncoder,TextDecoder,Uint8Array,atob,btoa,setTimeout(fn){tasks.push(fn);return tasks.length},clearTimeout(){},document:{body:{dataset:{lang:'ko',mode}},getElementById:node,createElement:()=>node('result-link'),querySelector:()=>({append(){}})},navigator:{}};
+ const location=legacy?{search:`?example=${preset}`,hash:'#converter'}:{search:'',hash:`#example=${preset}`};
+ const ctx={MutationObserver:class {observe(){} disconnect(){}},window:{location,addEventListener(){}},URL,URLSearchParams,TextEncoder,TextDecoder,Uint8Array,atob,btoa,setTimeout(fn){tasks.push(fn);return tasks.length},clearTimeout(){},document:{body:{dataset:{lang:'ko',mode}},getElementById:node,createElement:()=>node('result-link'),querySelector:()=>({append(){}}),addEventListener(){}},navigator:{}};
  vm.runInNewContext(fs.readFileSync(path.join(root,'function.js'),'utf8'),ctx);
  tasks.shift()?.();
  assert.equal(node('result').value,result);
@@ -53,4 +54,49 @@ for(const lang of langs)for(const mode of ['decode','encode']){
 }
 context.value='U0dWc2JHOD0=';assert.equal(vm.runInContext('base64ToUtf8(base64ToUtf8(value))',context),'Hello');
 for(const [text,value] of [['Hello','SGVsbG8='],['Hello ','SGVsbG8g'],['Hello\n','SGVsbG8K']])assert.equal(Buffer.from(text).toString('base64'),value);
-console.log('PASS 36 guide metadata; 24 inline converter explanations and native encoding examples; UTF-8 round-trips, malformed input, large text and preset links');
+const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+const titles=new Set();
+for(const [,canonical] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)){
+ const pathname=new URL(canonical).pathname;
+ const html=fs.readFileSync(path.join(root,pathname,pathname.endsWith('/')?'index.html':''),'utf8');
+ const title=html.match(/<title>([^<]+)<\/title>/)[1];
+ const description=html.match(/<meta name="description" content="([^"]+)">/)[1];
+ assert.ok(!titles.has(title),`Duplicate title for ${canonical}: ${title}`);
+ titles.add(title);
+ assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`));
+ assert.ok(html.includes(`<meta property="og:url" content="${canonical}">`));
+ assert.ok(html.includes(`<meta property="og:title" content="${title.replaceAll('"','&quot;')}">`));
+ assert.ok(html.includes(`<meta property="og:description" content="${description}">`));
+ assert.doesNotMatch(html,/href="[^"#]*\?example=|&amp;amp; troubleshooting/);
+}
+const {articles, languages, home, articlePath} = require('../content/field-guides/catalog.cjs');
+const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname));
+const descriptions = new Set();
+const textContent = value => value.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>');
+for (const lang of languages) {
+  const folder = lang === 'en' ? '' : lang;
+  const hub = fs.readFileSync(path.join(root, folder, 'guides.html'), 'utf8');
+  const front = fs.readFileSync(path.join(root, folder, 'index.html'), 'utf8');
+  assert.match(front, /<nav class="guide-discovery"[^>]*>[^]*?<a href="guides\.html">/);
+  for (const article of articles) {
+    const route = articlePath(lang, article.slug);
+    assert(sitemapUrls.has(route), route + ' in sitemap');
+    assert(hub.includes(`href="${route}"`), route + ' in guide directory');
+    const html = fs.readFileSync(path.join(root, route), 'utf8');
+    const [schema, breadcrumb] = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)[1]);
+    assert.equal(schema.headline, textContent(html.match(/<h1>([^<]+)<\/h1>/)[1]));
+    assert.equal(schema.inLanguage, lang);
+    assert.equal(schema.mainEntityOfPage, 'https://decodex.fyi' + route);
+    assert.equal(breadcrumb.itemListElement[1].item, 'https://decodex.fyi' + home(lang) + 'guides.html');
+    assert.equal(breadcrumb.itemListElement.at(-1).item, schema.mainEntityOfPage);
+    assert(!descriptions.has(schema.description), route + ' repeated description');
+    descriptions.add(schema.description);
+    for (const [, paragraph] of article[lang].sections) {
+      assert(textContent(html).includes(paragraph), route + ' missing article body');
+      assert(!textContent(front).includes(paragraph), route + ' article body on converter home');
+    }
+    for (const related of article.related) assert(html.includes(`href="${articlePath(lang, related)}"`), route + ' related link');
+  }
+}
+assert.equal(titles.size, 132 + articles.length * languages.length);
+console.log(`PASS ${titles.size} page titles and search/share metadata, guide discovery, article bodies, breadcrumbs and converter presets`);

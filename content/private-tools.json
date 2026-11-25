@@ -1,0 +1,74 @@
+{
+  "en": {
+    "label": "Private conversion",
+    "description": "This page loads no ads or visit analytics.",
+    "exit": "Back to the standard converter",
+    "local": "Text and files are converted in your browser."
+  },
+  "ko": {
+    "label": "비공개 변환",
+    "description": "이 화면에서는 광고와 방문 분석을 불러오지 않습니다.",
+    "exit": "일반 변환기로 돌아가기",
+    "local": "텍스트와 파일은 브라우저 안에서 변환합니다."
+  },
+  "de": {
+    "label": "Private Umwandlung",
+    "description": "Diese Seite wird ohne Werbung und Besuchsstatistik geladen.",
+    "exit": "Zur Standard-Umwandlung",
+    "local": "Text und Dateien werden im Browser umgewandelt."
+  },
+  "es": {
+    "label": "Conversión privada",
+    "description": "Esta página no carga anuncios ni estadísticas de visitas.",
+    "exit": "Volver al conversor habitual",
+    "local": "El texto y los archivos se convierten en el navegador."
+  },
+  "fr": {
+    "label": "Conversion privée",
+    "description": "Cette page ne charge ni publicité ni mesure d’audience.",
+    "exit": "Revenir au convertisseur standard",
+    "local": "Les textes et les fichiers sont convertis dans votre navigateur."
+  },
+  "hi": {
+    "label": "निजी रूपांतरण",
+    "description": "यह पेज विज्ञापन या विज़िट का विश्लेषण लोड नहीं करता।",
+    "exit": "सामान्य कन्वर्टर पर लौटें",
+    "local": "टेक्स्ट और फ़ाइलों का रूपांतरण आपके ब्राउज़र में होता है।"
+  },
+  "it": {
+    "label": "Conversione privata",
+    "description": "Questa pagina non carica annunci né statistiche sulle visite.",
+    "exit": "Torna al convertitore standard",
+    "local": "I testi e i file vengono convertiti nel browser."
+  },
+  "ja": {
+    "label": "プライベート変換",
+    "description": "このページでは広告やアクセス解析を読み込みません。",
+    "exit": "通常の変換ツールに戻る",
+    "local": "テキストとファイルはブラウザー内で変換されます。"
+  },
+  "nl": {
+    "label": "Privé converteren",
+    "description": "Deze pagina laadt geen advertenties of bezoekstatistieken.",
+    "exit": "Terug naar de standaardconverter",
+    "local": "Tekst en bestanden worden in je browser geconverteerd."
+  },
+  "pt-BR": {
+    "label": "Conversão privada",
+    "description": "Esta página não carrega anúncios nem estatísticas de visitas.",
+    "exit": "Voltar ao conversor padrão",
+    "local": "O texto e os arquivos são convertidos no seu navegador."
+  },
+  "ru": {
+    "label": "Конфиденциальное преобразование",
+    "description": "Эта страница не загружает рекламу и аналитику посещений.",
+    "exit": "Вернуться к обычному конвертеру",
+    "local": "Текст и файлы преобразуются в вашем браузере."
+  },
+  "zh-CN": {
+    "label": "私密转换",
+    "description": "此页面不加载广告或访问分析。",
+    "exit": "返回标准转换工具",
+    "local": "文本和文件在你的浏览器中转换。"
+  }
+}

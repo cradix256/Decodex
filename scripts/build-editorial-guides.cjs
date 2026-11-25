@@ -1,8 +1,10 @@
 // Final editorial pass: preserve URLs, give each guide one job, publish reproducible evidence.
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
-const { createHash } = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const evidence = require('../content/guide-evidence.json');
+const localizedSections = require('../content/localized-guide-sections.json');
+const fieldGuides = require('./build-field-guides.cjs');
+const { createHash } = require('node:crypto');
 const sandbox = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'guide-cases.js'), 'utf8'), sandbox);
 const fixtures = sandbox.decodexGuideCases.cases;
 const keys = ['base64-errors', 'base64-korean', 'base64url', 'base64-padding', 'javascript-base64'];
@@ -64,6 +66,10 @@ const charsetComparison = `<section class="charset-comparison" id="charset-compa
 const practice = {
  en: {
   title: 'Restore a sample PNG from Base64',
+  problems: 'Try a common problem',
+  garbled: 'Compare UTF-8 and CP949',
+  url: 'Try Base64URL',
+  padding: 'Reproduce a padding error',
   original: 'Download the original PNG',
   encoded: 'Download the Base64 text file',
   encode: 'Open the file encoder',
@@ -76,6 +82,10 @@ const practice = {
  },
  ko: {
   title: 'Base64에서 PNG 파일 복원하기',
+  problems: '문제별 예제',
+  garbled: '한글 깨짐 · UTF-8과 CP949 비교',
+  url: 'Base64URL 실행',
+  padding: '패딩 오류 재현',
   original: '원본 PNG 다운로드',
   encoded: 'Base64 텍스트 파일 다운로드',
   encode: '파일 인코더 열기',
@@ -88,18 +98,6 @@ const practice = {
  },
 };
 const pngDigest = createHash('sha256').update(fs.readFileSync(path.join(root, 'examples/sample-grid.png'))).digest('hex');
-
-function renderFilePractice(exercise) {
- if (!exercise) return '';
- return `<section id="file-practice">
-  <h2>${esc(exercise.title)}</h2>
-  <ol>
-   <li>${esc(exercise.steps[0])} <a href="/examples/sample-grid.png" download>${esc(exercise.original)}</a> · <a href="encode.html#file-converter">${esc(exercise.encode)}</a></li>
-   <li>${esc(exercise.steps[1])} <a href="/examples/sample-grid.png.base64.txt" download>${esc(exercise.encoded)}</a> · <a href="./#file-converter">${esc(exercise.decode)}</a></li>
-   <li>${esc(exercise.steps[2])}<pre><code>${pngDigest}</code></pre></li>
-  </ol>
- </section>`;
-}
 const sourceLinks = [
  ['RFC 4648','https://www.rfc-editor.org/rfc/rfc4648'],
  ['MDN · TextDecoder','https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder'],
@@ -110,25 +108,25 @@ const sourceLinks = [
 for (const [lang, data] of Object.entries(evidence)) {
  const dir = directory(lang), L = data.ui;
  const charsetLinks = charsetGuideLinks[lang];
- const exercise = practice[lang];
  const files = Object.fromEntries(keys.map(key => [key, fs.readFileSync(path.join(root, dir, key + '.html'), 'utf8')]));
  const articles = JSON.parse(fs.readFileSync(path.join(root, 'content', `guides-${lang}.json`), 'utf8'));
  const hubPath = path.join(root, dir, 'guides.html');
  const hub = fs.readFileSync(hubPath, 'utf8');
- const hubTitle = hub.match(/<h1[^>]*>([^<]*)<\/h1>/)[1];
+ const directoryLabels = fieldGuides.labels[lang];
+ const hubTitle = directoryLabels?.hub || hub.match(/<h1[^>]*>([^<]*)<\/h1>/)[1];
  const titles = Object.fromEntries(keys.map(key => [key, files[key].match(/<h1[^>]*>([^<]*)<\/h1>/)[1]]));
  if (lang === 'ko') titles['base64-korean'] = 'Base64 디코딩 후 한글이 깨질 때 | UTF-8·CP949 비교';
- const resources = exclude => `<section class="guide-resources" data-new-guides><h2>${esc(L[13])}</h2><div class="guide-grid">${keys.filter(key => key !== exclude).map(key => `<a class="guide-card" href="${key}.html"><h3>${titles[key]}</h3><p>${esc(data.scopes[keys.indexOf(key)])}</p></a>`).join('')}</div></section>`;
+ const resources = (exclude, id = '', heading = L[13]) => `<section class="guide-resources" data-new-guides${id ? ` id="${id}"` : ''}><h2>${esc(heading)}</h2><div class="guide-grid">${keys.filter(key => key !== exclude).map(key => `<a class="guide-card" href="${key}.html"><h3>${titles[key]}</h3><p>${esc(data.scopes[keys.indexOf(key)])}</p></a>`).join('')}</div></section>`;
  for (let i = 0; i < keys.length; i++) {
   const key = keys[i], group = groups[i], file = files[key], page = key + '.html';
   const title = articles[key]?.title || titles[key];
+  const koreanCharsetGuide = lang === 'ko' && key === 'base64-korean';
+  const description = koreanCharsetGuide ? `입력한 Base64를 UTF-8과 CP949로 바로 비교하세요. ${data.scopes[i]}` : data.scopes[i];
   const existingSections = articles[key]?.sections || [];
   // Only the English and Korean articles use the five-section source layout.
   const keep = i === 2 ? [2,3,4] : i === 3 ? [0,2,4] : [0,1,4];
-  const sections = i < 2 ? (extra[lang]?.[i] || []) : extra[lang] ? existingSections.filter((_, n) => keep.includes(n)) : existingSections;
-  const koreanCharsetGuide = lang === 'ko' && key === 'base64-korean';
-  const description = koreanCharsetGuide ? `입력한 Base64를 UTF-8과 CP949로 바로 비교하세요. ${data.scopes[i]}` : data.scopes[i];
-  const modified = koreanCharsetGuide ? '2026-11-25' : i >= 2 && !extra[lang] ? '2026-11-17' : date;
+  const sections = i < 2 ? (extra[lang] || localizedSections[lang])[i] : extra[lang] ? existingSections.filter((_, n) => keep.includes(n)) : existingSections;
+  const modified = i < 2 && !extra[lang] ? '2026-11-23' : koreanCharsetGuide ? '2026-11-25' : i >= 2 && !extra[lang] ? '2026-11-17' : date;
   const encoderLink = i === 1 && charsetLinks
    ? `<p><a href="encode.html">${esc(charsetLinks.encoder)}</a></p>`
    : '';
@@ -147,7 +145,7 @@ for (const [lang, data] of Object.entries(evidence)) {
    head = head.replace(/(<meta property="og:title" content=")[^"]*(">)/, (_, start, end) => start + esc(title) + ' | Decodex' + end);
   }
   const schema = [ {'@context':'https://schema.org','@type':'Article', headline:title, description, inLanguage:lang, mainEntityOfPage:url(lang,page), datePublished:'2026-10-03', dateModified:modified, author:{'@type':'Person',name:'cradix256',url:'https://github.com/cradix256'},publisher:{'@type':'Organization',name:'Decodex',url:'https://decodex.fyi/'}}, {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Decodex',item:url(lang,'')},{'@type':'ListItem',position:2,name:hubTitle,item:url(lang,'guides.html')},{'@type':'ListItem',position:3,name:title,item:url(lang,page)}]} ];
-  head += `\n<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>\n<link rel="stylesheet" href="/guide-lab.css?v=20261021">\n`;
+  head += `\n<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>\n<link rel="stylesheet" href="/guide-lab.css?v=20261123">\n`;
   for (const src of ['file-codec.js','charsets.js','guide-cases.js','guide-lab.js']) head += `<script src="/${src}?v=20261021" defer></script>\n`;
   if (koreanCharsetGuide) head += '<link rel="stylesheet" href="/charset-comparison.css?v=20261125">\n<script src="/charset-comparison.js?v=20261125" defer></script>\n';
   const tests = fixtures.filter(c => c.group === group);
@@ -163,8 +161,10 @@ for (const [lang, data] of Object.entries(evidence)) {
   fs.writeFileSync(path.join(root,dir,page), `<!DOCTYPE html>\n<html lang="${lang}"><head>${head}</head><body data-lang="${lang}">${header}${main}${footer}</body></html>\n`);
  }
  // Turn the index into a problem-based directory, rather than repeated introductions.
- const hubMain = `<main class="info-page" data-guide-directory><section class="intro"><p class="eyebrow">DECODEX · BASE64</p><h1>${hubTitle}</h1><p class="description">${esc(L[13])}</p></section><article class="info-content">${resources('')}<h2>${esc(L[14])}</h2><p>${esc(data.method)}</p><p>${esc(data.limits)}</p><p><a href="./">Base64 → Text</a> · <a href="encode.html">Text → Base64</a></p>${renderFilePractice(exercise)}</article></main>`;
- fs.writeFileSync(hubPath, hub.replace(/<main\b[\s\S]*?<\/main>/, hubMain).replace(/\s*<link rel="stylesheet" href="\/guide-lab\.css[^"]*">/g,''));
+ const exercise = practice[lang];
+ const filePractice = exercise ? `<section id="file-practice"><h2>${esc(exercise.title)}</h2><ol><li>${esc(exercise.steps[0])} <a href="/examples/sample-grid.png" download>${esc(exercise.original)}</a> · <a href="encode.html#file-converter">${esc(exercise.encode)}</a></li><li>${esc(exercise.steps[1])} <a href="/examples/sample-grid.png.base64.txt" download>${esc(exercise.encoded)}</a> · <a href="./#file-converter">${esc(exercise.decode)}</a></li><li>${esc(exercise.steps[2])}<pre><code>${pngDigest}</code></pre></li></ol></section>` : '';
+ const hubMain = `<main class="info-page" data-guide-directory><section class="intro"><p class="eyebrow">DECODEX · BASE64</p><h1>${hubTitle}</h1><p class="description">${esc(directoryLabels?.intro || L[13])}</p></section><article class="info-content">${fieldGuides.renderDirectory(lang)}${resources('', directoryLabels ? 'guide-basics' : '', directoryLabels?.basics)}<h2>${esc(L[14])}</h2><p>${esc(data.method)}</p><p>${esc(data.limits)}</p><p><a href="./">Base64 → Text</a> · <a href="encode.html">Text → Base64</a></p></article></main>`;
+ fs.writeFileSync(hubPath, hub.replace(/<main\b[\s\S]*?<\/main>/, hubMain.replace('</article>', filePractice + '</article>')).replace(/\s*<link rel="stylesheet" href="\/guide-lab\.css[^"]*">/g,''));
  for (const page of ['about.html','privacy.html','contact.html']) {
   const file = path.join(root,dir,page);
   fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace(/\s*<link rel="stylesheet" href="\/guide-lab\.css[^"]*">/g,''));
@@ -178,12 +178,19 @@ for (const [lang, data] of Object.entries(evidence)) {
    const guideLink = `<p data-charset-guide><a href="base64-korean.html">${esc(charsetLinks.guide)}</a></p>`;
    html = html.replace(/(<section class="converter-topic" id="decode-topic-1">[\s\S]*?)(<\/section>)/, (_, topic, end) => topic + guideLink + end);
   }
-  const helpLabel = esc(helpLabels[lang.toLowerCase()]);
-  const compareLink = lang === 'ko' && page === 'index.html' ? '<a href="base64-korean.html#charset-comparison">한글 깨짐 해결</a>' : '';
-  const exerciseLink = exercise ? `<a href="guides.html#file-practice">${esc(exercise.title)}</a>` : '';
-  const nav = `<nav class="guide-discovery" aria-label="${helpLabel}">${compareLink}${exerciseLink}<a href="guides.html">${helpLabel}</a></nav>`;
+  const helpLabel = helpLabels[lang.toLowerCase()];
+  const charsetGuide = lang === 'ko' ? 'base64-korean.html#charset-comparison' : 'base64-korean.html';
+  const sample = lang === 'ko' ? '한글' : 'Korean';
+  const demoLinks = page === 'encode.html'
+   ? [['?example=hangul-utf8#converter', `${sample} · UTF-8`], ['?example=hangul-cp949#converter', `${sample} · CP949`]]
+   : [[charsetGuide, exercise?.garbled], ['?example=base64url#converter', exercise?.url], ['?example=padding-error#converter', exercise?.padding]];
+  const links = exercise
+   ? [...demoLinks, ['guides.html#file-practice', exercise.title], ['guides.html', directoryLabels.hub]]
+   : [['guides.html', helpLabel]];
+  const nav = `<nav class="guide-discovery" aria-label="${esc(exercise?.problems || helpLabel)}">${links.map(([href,label]) => `<a href="${href}">${esc(label)}</a>`).join('')}</nav>`;
   html = html.replace(/(<form id="converter"[\s\S]*?<\/form>)/, '$1' + nav);
-  if (!html.includes('/guide-lab.css')) html = html.replace('</head>','<link rel="stylesheet" href="/guide-lab.css?v=20261021">\n</head>');
+  html = html.replace(/\s*<link rel="stylesheet" href="\/guide-lab\.css[^"]*">/g,'');
+  html = html.replace('</head>','<link rel="stylesheet" href="/guide-lab.css?v=20261123">\n</head>');
   fs.writeFileSync(file,html);
  }
 }

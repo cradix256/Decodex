@@ -14,7 +14,10 @@ const url = (lang,page)=>'/'+dirs[lang]+(page==='index.html'?'':page);
 const escape = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function alternates(page) {return [...Object.keys(names).map(lang=>`<link rel="alternate" hreflang="${lang}" href="https://decodex.fyi${url(lang,page)}">`),`<link rel="alternate" hreflang="x-default" href="https://decodex.fyi${url('en',page)}">`].join('\n');}
 function menu(lang,page,label) {return `<nav class="language-switch" aria-label="${escape(label)}"><details class="language-menu"><summary>🌐 ${names[lang]}</summary><div class="language-options">${menuOrder.map(l=>`<a href="${url(l,page)}" lang="${l}" hreflang="${l}"${l===lang?' aria-current="page"':''}>${names[l]}</a>`).join('')}</div></details></nav>`;}
-const baseHead=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/<head>([\s\S]*?)<\/head>/)[1].replace(/\s*<link rel="stylesheet" href="\/home-(?:toolbar|ads|header)\.css[^"]*">/g,'').replace(/\s*<script src="\/file-(?:labels|codec|converter)\.js[^<]*<\/script>/g,'').replace(/\s*<script src="\/charset(?:s|-messages)\.js[^<]*<\/script>/g,'');
+const baseHead=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/<head>([\s\S]*?)<\/head>/)[1]
+ .replace(/\s*<link rel="stylesheet" href="\/(?:home-(?:toolbar|ads|header)|text-converter)\.css[^"]*">/g,'')
+ .replace(/\s*<script src="\/file-(?:labels|codec|converter)\.js[^<]*<\/script>/g,'')
+ .replace(/\s*<script src="\/charset(?:s|-messages)\.js[^<]*<\/script>/g,'');
 for (const lang of Object.keys(names).filter(l=>!['en','ko'].includes(l))) {
  const d=JSON.parse(fs.readFileSync(path.join(root,'locales',lang+'.json'),'utf8'));
  const e=k=>escape(d[k]);
@@ -44,7 +47,7 @@ for (const lang of Object.keys(names).filter(l=>!['en','ko'].includes(l))) {
    let content='';
    if(page==='about.html') content=`<p>${e('aboutText')}</p><p>${e('local')}</p><p>${e('security')}</p><p><a href="https://github.com/cradix256/Decodex">GitHub · Decodex</a></p>`;
    if(page==='privacy.html') content=`<p>2026-10-03</p>${d.privacyText.split(/(?<=。)|(?<=[.!])\s+/u).filter(Boolean).reduce((a,s,i)=>{if(i%3===0)a.push([]);a.at(-1).push(s);return a;},[]).map(a=>`<p>${escape(a.join(' '))}</p>`).join('')}<p><a href="https://policies.google.com/privacy">Google · ${e('privacy')}</a> · <a href="https://policies.google.com/technologies/partner-sites">Google Analytics</a> · <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics Opt-out</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub · ${e('privacy')}</a> · <a href="contact.html">${e('contact')}</a></p>`;
-   if(page==='contact.html') content=`<p>${e('contactText')}</p><p><a class="primary-button" href="https://github.com/cradix256/Decodex/issues/new/choose">GitHub Issues →</a></p>`;
+   if(page==='contact.html') content=`<p>${e('contactText')}</p>`;
    if(page==='guides.html') content=`<p>${e('decodeDesc')}</p>${help}`;
    if(page==='base64-errors.html') content=`<p>${e('errorsText')}</p><pre><code>SGVsbG8= → Hello\nSGVsbG8 → Hello\nSGVs bG8= → Hello</code></pre><p>${e('security')}</p>${help}`;
    if(page==='base64-korean.html') content=`<p>${e('utf8Text')}</p><pre><code>안녕하세요 😀\n↕\n7JWI64WV7ZWY7IS47JqUIPCfmIA=</code></pre><p><a href="encode.html">${e('encode')}</a> · <a href="./">${e('decode')}</a></p>${help}`;
@@ -73,21 +76,21 @@ require('./build-charset-ui.cjs');
 
 require('./build-file-ui.cjs');
 
+// Refresh converter styles after generating the English, Korean and localized tools.
+for (const lang of Object.keys(names)) {
+ for (const page of ['index.html', 'encode.html']) {
+  const file = path.join(root, dirs[lang], page);
+  const html = fs.readFileSync(file, 'utf8');
+  fs.writeFileSync(file, html.replace(/(style\.css)\?v=[^"\s]+/g, '$1?v=20261118a'));
+ }
+}
+
 require('./build-info-pages.cjs');
 
 require('./build-editorial-guides.cjs');
-
-
+require('./build-field-guides.cjs').buildArticles();
 require('./build-home-toolbar.cjs');
-
+require('./build-text-converter.cjs');
+require('./build-presentation.cjs');
 require('./build-analytics-preferences.cjs');
-
-// Refresh the shared stylesheet on converters, guides and information pages.
-for (const directory of Object.values(dirs)) {
- const localeDir = path.join(root, directory);
- for (const page of fs.readdirSync(localeDir).filter(file => file.endsWith('.html'))) {
-  const file = path.join(localeDir, page);
-  const html = fs.readFileSync(file, 'utf8');
-  fs.writeFileSync(file, html.replace(/(style\.css)\?v=[^"\s]+/g, '$1?v=20261119b'));
- }
-}
+require('./build-seo.cjs');

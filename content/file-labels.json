@@ -18,7 +18,10 @@
     "Converting…",
     "Download result",
     "Conversion complete. Download your result below.",
-    "Could not read this file. Please try again."
+    "Could not read this file. Please try again.",
+    "Cancel conversion",
+    "Conversion canceled. You can retry with the same file.",
+    "This file type can run code or open another site. Open it only if you trust its source."
   ],
   "ko": [
     "파일 인코딩",
@@ -39,7 +42,10 @@
     "변환 중…",
     "결과 다운로드",
     "변환이 완료됐습니다. 아래에서 결과를 다운로드하세요.",
-    "파일을 읽을 수 없습니다. 다시 시도하세요."
+    "파일을 읽을 수 없습니다. 다시 시도하세요.",
+    "변환 취소",
+    "변환을 취소했습니다. 같은 파일로 다시 시도할 수 있습니다.",
+    "이 형식의 파일은 코드를 실행하거나 다른 사이트를 열 수 있습니다. 출처를 신뢰할 수 있을 때만 여세요."
   ],
   "es": [
     "Codificación de archivos",
@@ -60,7 +66,10 @@
     "Convirtiendo…",
     "Descargar resultado",
     "Conversión completada. Descarga el resultado abajo.",
-    "No se pudo leer el archivo. Inténtalo de nuevo."
+    "No se pudo leer el archivo. Inténtalo de nuevo.",
+    "Cancelar conversión",
+    "Conversión cancelada. Puedes volver a intentarlo con el mismo archivo.",
+    "Este tipo de archivo puede ejecutar código o abrir otro sitio. Ábrelo solo si confías en su origen."
   ],
   "pt-BR": [
     "Codificação de arquivos",
@@ -81,7 +90,10 @@
     "Convertendo…",
     "Baixar resultado",
     "Conversão concluída. Baixe o resultado abaixo.",
-    "Não foi possível ler o arquivo. Tente novamente."
+    "Não foi possível ler o arquivo. Tente novamente.",
+    "Cancelar conversão",
+    "Conversão cancelada. Você pode tentar novamente com o mesmo arquivo.",
+    "Esse tipo de arquivo pode executar código ou abrir outro site. Abra-o apenas se confiar na origem."
   ],
   "de": [
     "Dateikodierung",
@@ -102,7 +114,10 @@
     "Wird umgewandelt…",
     "Ergebnis herunterladen",
     "Umwandlung abgeschlossen. Ergebnis unten herunterladen.",
-    "Datei konnte nicht gelesen werden. Bitte erneut versuchen."
+    "Datei konnte nicht gelesen werden. Bitte erneut versuchen.",
+    "Umwandlung abbrechen",
+    "Umwandlung abgebrochen. Du kannst es mit derselben Datei erneut versuchen.",
+    "Dieser Dateityp kann Code ausführen oder eine andere Website öffnen. Öffnen Sie die Datei nur, wenn Sie ihrer Quelle vertrauen."
   ],
   "ja": [
     "ファイルのエンコード",
@@ -123,7 +138,10 @@
     "変換中…",
     "結果をダウンロード",
     "変換が完了しました。下から結果をダウンロードできます。",
-    "ファイルを読み込めません。もう一度お試しください。"
+    "ファイルを読み込めません。もう一度お試しください。",
+    "変換をキャンセル",
+    "変換をキャンセルしました。同じファイルでもう一度変換できます。",
+    "この種類のファイルはコードを実行したり、別のサイトを開いたりする可能性があります。提供元を信頼できる場合にのみ開いてください。"
   ],
   "zh-CN": [
     "文件编码",
@@ -144,7 +162,10 @@
     "正在转换…",
     "下载结果",
     "转换完成，请在下方下载结果。",
-    "无法读取文件，请重试。"
+    "无法读取文件，请重试。",
+    "取消转换",
+    "已取消转换。可以使用同一个文件重试。",
+    "此类文件可能运行代码或打开其他网站。请仅在信任来源时打开。"
   ],
   "fr": [
     "Encodage de fichiers",
@@ -165,7 +186,10 @@
     "Conversion…",
     "Télécharger le résultat",
     "Conversion terminée. Téléchargez le résultat ci-dessous.",
-    "Impossible de lire le fichier. Veuillez réessayer."
+    "Impossible de lire le fichier. Veuillez réessayer.",
+    "Annuler la conversion",
+    "Conversion annulée. Vous pouvez réessayer avec le même fichier.",
+    "Ce type de fichier peut exécuter du code ou ouvrir un autre site. Ouvrez-le uniquement si sa source est fiable."
   ],
   "it": [
     "Codifica dei file",
@@ -186,7 +210,10 @@
     "Conversione…",
     "Scarica risultato",
     "Conversione completata. Scarica il risultato qui sotto.",
-    "Impossibile leggere il file. Riprova."
+    "Impossibile leggere il file. Riprova.",
+    "Annulla conversione",
+    "Conversione annullata. Puoi riprovare con lo stesso file.",
+    "Questo tipo di file può eseguire codice o aprire un altro sito. Aprilo solo se la fonte è attendibile."
   ],
   "nl": [
     "Bestanden coderen",
@@ -207,7 +234,10 @@
     "Bezig met omzetten…",
     "Resultaat downloaden",
     "Omzetting voltooid. Download het resultaat hieronder.",
-    "Het bestand kon niet worden gelezen. Probeer opnieuw."
+    "Het bestand kon niet worden gelezen. Probeer opnieuw.",
+    "Omzetten annuleren",
+    "Omzetting geannuleerd. Je kunt het opnieuw proberen met hetzelfde bestand.",
+    "Dit bestandstype kan code uitvoeren of een andere website openen. Open het alleen als je de bron vertrouwt."
   ],
   "hi": [
     "फ़ाइल एन्कोडिंग",
@@ -228,7 +258,10 @@
     "बदला जा रहा है…",
     "परिणाम डाउनलोड करें",
     "बदलाव पूरा हुआ। नीचे परिणाम डाउनलोड करें।",
-    "फ़ाइल पढ़ी नहीं जा सकी। फिर कोशिश करें।"
+    "फ़ाइल पढ़ी नहीं जा सकी। फिर कोशिश करें।",
+    "बदलाव रद्द करें",
+    "बदलाव रद्द कर दिया गया। आप उसी फ़ाइल के साथ फिर कोशिश कर सकते हैं।",
+    "इस तरह की फ़ाइल कोड चला सकती है या दूसरी साइट खोल सकती है। स्रोत पर भरोसा होने पर ही इसे खोलें।"
   ],
   "ru": [
     "Кодирование файлов",
@@ -249,6 +282,9 @@
     "Преобразование…",
     "Скачать результат",
     "Преобразование завершено. Скачайте результат ниже.",
-    "Не удалось прочитать файл. Попробуйте ещё раз."
+    "Не удалось прочитать файл. Попробуйте ещё раз.",
+    "Отменить преобразование",
+    "Преобразование отменено. Можно повторить попытку с тем же файлом.",
+    "Файл этого типа может выполнять код или открывать другой сайт. Открывайте его только при доверии к источнику."
   ]
 }

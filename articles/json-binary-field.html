@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decode a Base64 file field from a JSON API response | Decodex</title>
+<meta name="description" content="Extract the file field, parse JSON escapes and restore the three bytes 00 FF 41. Keep the filename separate from the data you decode.">
+<link rel="canonical" href="https://decodex.fyi/articles/json-binary-field.html">
+<link rel="alternate" hreflang="en" href="https://decodex.fyi/articles/json-binary-field.html">
+<link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/articles/json-binary-field.html">
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/articles/json-binary-field.html">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<meta name="color-scheme" content="light dark">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<script src="/language.js" defer></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Decode a Base64 file field from a JSON API response","description":"Extract the file field, parse JSON escapes and restore the three bytes 00 FF 41. Keep the filename separate from the data you decode.","inLanguage":"en","mainEntityOfPage":"https://decodex.fyi/articles/json-binary-field.html","author":{"@type":"Organization","name":"Decodex","url":"https://decodex.fyi/about.html"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/"},{"@type":"ListItem","position":2,"name":"Base64 practical guides","item":"https://decodex.fyi/guides.html"},{"@type":"ListItem","position":3,"name":"Decode a Base64 file field from a JSON API response","item":"https://decodex.fyi/articles/json-binary-field.html"}]}]</script>
+<script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
+<meta property="og:title" content="Decode a Base64 file field from a JSON API response | Decodex">
+<meta property="og:description" content="Extract the file field, parse JSON escapes and restore the three bytes 00 FF 41. Keep the filename separate from the data you decode.">
+<meta property="og:url" content="https://decodex.fyi/articles/json-binary-field.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head><body data-lang="en">
+<header class="header">
+    <a class="brand" href="/" aria-label="Decodex home"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a>
+    <div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Dark mode</span></button><nav class="language-switch" aria-label="Language"><details class="language-menu"><summary>🌐 English</summary><div class="language-options"><a href="/articles/json-binary-field.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/ko/articles/json-binary-field.html" lang="ko" hreflang="ko">한국어</a></div></details></nav></div>
+  </header>
+<main class="info-page" data-editorial-guide="json-binary-field">
+<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Decodex</a> → <a href="/guides.html">Base64 practical guides</a></nav>
+<article><header class="intro"><h1>Decode a Base64 file field from a JSON API response</h1><p class="description">Extract the file field, parse JSON escapes and restore the three bytes 00 FF 41. Keep the filename separate from the data you decode.</p><p class="article-byline"><a href="/about.html">Decodex</a></p></header>
+<div class="info-content">
+<section><h2>Locate the binary field in the response</h2><p>JSON has no dedicated file type, so an API may represent bytes as a string. In this example, name holds the filename and data holds the Base64. Check the actual field contract for the key name and whether it uses standard Base64 or the URL-safe alphabet.</p></section>
+<section><h2>Parse the JSON and restore the bytes</h2><p>This Node.js example prints 3 00ff41. JSON.parse handles the surrounding quotes and JSON escapes. To compare with the website, save AP9B alone in a text file and use file decoding. Byte FF on its own is invalid UTF-8, making a text preview a poor comparison here.</p><pre class="article-code"><code>const body = JSON.stringify({name: &quot;swatch.bin&quot;, data: &quot;AP9B&quot;});
+const record = JSON.parse(body);
+const bytes = Buffer.from(record.data, &quot;base64&quot;);
+console.log(bytes.length, bytes.toString(&quot;hex&quot;));</code></pre></section>
+<section><h2>Preserve the other response fields</h2><p>If the JSON source contains an escaped slash, parse the record before inspecting the value. Stripping quotes and backslashes from the whole response can alter unrelated fields. The filename and media type are metadata, so keep them separately when writing the decoded bytes.</p></section>
+<p><a href="/#file-converter">Open the file decoder</a></p>
+<section class="article-related"><h2>Related guides</h2><ul><li><a href="/articles/data-url-to-base64.html">How to extract Base64 from a data URL</a></li><li><a href="/articles/base64-file-size.html">How much file data fits in a 1 MB Base64 field?</a></li></ul></section>
+<section class="article-references"><h2>References</h2><ul><li><a href="https://datatracker.ietf.org/doc/html/rfc8259#section-7">RFC 8259 · JSON strings</a></li><li><a href="https://nodejs.org/api/buffer.html">Node.js · Buffer</a></li></ul></section>
+</div></article></main>
+<footer><span>© Decodex</span><nav class="footer-links" aria-label="Site information"><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav></footer></body></html>

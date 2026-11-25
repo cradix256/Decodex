@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert hex to Base64 without encoding the hex digits as text | Decodex</title>
+<meta name="description" content="The input 00ff41 can lead to AP9B or MDBmZjQx. Compare the two byte sequences and pick the one required by the receiving format.">
+<link rel="canonical" href="https://decodex.fyi/articles/hex-versus-base64.html">
+<link rel="alternate" hreflang="en" href="https://decodex.fyi/articles/hex-versus-base64.html">
+<link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/articles/hex-versus-base64.html">
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/articles/hex-versus-base64.html">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<meta name="color-scheme" content="light dark">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<script src="/language.js" defer></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Convert hex to Base64 without encoding the hex digits as text","description":"The input 00ff41 can lead to AP9B or MDBmZjQx. Compare the two byte sequences and pick the one required by the receiving format.","inLanguage":"en","mainEntityOfPage":"https://decodex.fyi/articles/hex-versus-base64.html","author":{"@type":"Organization","name":"Decodex","url":"https://decodex.fyi/about.html"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/"},{"@type":"ListItem","position":2,"name":"Base64 practical guides","item":"https://decodex.fyi/guides.html"},{"@type":"ListItem","position":3,"name":"Convert hex to Base64 without encoding the hex digits as text","item":"https://decodex.fyi/articles/hex-versus-base64.html"}]}]</script>
+<script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
+<meta property="og:title" content="Convert hex to Base64 without encoding the hex digits as text | Decodex">
+<meta property="og:description" content="The input 00ff41 can lead to AP9B or MDBmZjQx. Compare the two byte sequences and pick the one required by the receiving format.">
+<meta property="og:url" content="https://decodex.fyi/articles/hex-versus-base64.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head><body data-lang="en">
+<header class="header">
+    <a class="brand" href="/" aria-label="Decodex home"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a>
+    <div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Dark mode</span></button><nav class="language-switch" aria-label="Language"><details class="language-menu"><summary>🌐 English</summary><div class="language-options"><a href="/articles/hex-versus-base64.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/ko/articles/hex-versus-base64.html" lang="ko" hreflang="ko">한국어</a></div></details></nav></div>
+  </header>
+<main class="info-page" data-editorial-guide="hex-versus-base64">
+<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Decodex</a> → <a href="/guides.html">Base64 practical guides</a></nav>
+<article><header class="intro"><h1>Convert hex to Base64 without encoding the hex digits as text</h1><p class="description">The input 00ff41 can lead to AP9B or MDBmZjQx. Compare the two byte sequences and pick the one required by the receiving format.</p><p class="article-byline"><a href="/about.html">Decodex</a></p></header>
+<div class="info-content">
+<section><h2>Establish what the six digits represent</h2><p>In hexadecimal notation, two digits describe one byte. The string 00ff41 can describe the three bytes 00, FF and 41. Typing the six digits into a text encoder instead supplies six ASCII characters, each with its own byte value.</p></section>
+<section><h2>Compare both results side by side</h2><p>The first row parses the hex notation. The second encodes the digits literally. In Node.js, Buffer.from(&quot;00ff41&quot;, &quot;hex&quot;).toString(&quot;base64&quot;) produces the first row. Enter 00ff41 in the Decodex text encoder to reproduce the second.</p><div class="article-table"><table><caption>Input bytes and Base64 output</caption><thead><tr><th scope="col">Input</th><th scope="col">Bytes in hexadecimal</th><th scope="col">Base64</th></tr></thead><tbody><tr><td><code>0x00 0xFF 0x41</code></td><td><code>00 FF 41</code></td><td><code>AP9B</code></td></tr><tr><td><code>&quot;00ff41&quot; · ASCII</code></td><td><code>30 30 66 66 34 31</code></td><td><code>MDBmZjQx</code></td></tr></tbody></table></div></section>
+<section><h2>Check the protocol length</h2><p>If the device specification calls for a three-byte field, verify the decoded length before sending it. Validate complete pairs and the allowed hex digits when implementing an input field. Some library functions stop at the first invalid pair and return a shorter result.</p></section>
+<p><a href="/encode.html#converter">Open the text encoder</a></p>
+<section class="article-related"><h2>Related guides</h2><ul><li><a href="/articles/json-binary-field.html">Decode a Base64 file field from a JSON API response</a></li><li><a href="/articles/node-buffer-view.html">Base64-encode only a Uint8Array slice with Node.js Buffer</a></li></ul></section>
+<section class="article-references"><h2>References</h2><ul><li><a href="https://datatracker.ietf.org/doc/html/rfc4648">RFC 4648 · Base16, Base32, Base64</a></li><li><a href="https://nodejs.org/api/buffer.html">Node.js · Buffer</a></li></ul></section>
+</div></article></main>
+<footer><span>© Decodex</span><nav class="footer-links" aria-label="Site information"><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav></footer></body></html>

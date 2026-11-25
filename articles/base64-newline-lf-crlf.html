@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Base64 output differs between echo and a web encoder | Decodex</title>
+<meta name="description" content="Trace the difference to the final byte. Compare OK with no newline, a Unix LF and a Windows CRLF, then reproduce the exact input in a shell.">
+<link rel="canonical" href="https://decodex.fyi/articles/base64-newline-lf-crlf.html">
+<link rel="alternate" hreflang="en" href="https://decodex.fyi/articles/base64-newline-lf-crlf.html">
+<link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/articles/base64-newline-lf-crlf.html">
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/articles/base64-newline-lf-crlf.html">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<meta name="color-scheme" content="light dark">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<script src="/language.js" defer></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Why Base64 output differs between echo and a web encoder","description":"Trace the difference to the final byte. Compare OK with no newline, a Unix LF and a Windows CRLF, then reproduce the exact input in a shell.","inLanguage":"en","mainEntityOfPage":"https://decodex.fyi/articles/base64-newline-lf-crlf.html","author":{"@type":"Organization","name":"Decodex","url":"https://decodex.fyi/about.html"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/"},{"@type":"ListItem","position":2,"name":"Base64 practical guides","item":"https://decodex.fyi/guides.html"},{"@type":"ListItem","position":3,"name":"Why Base64 output differs between echo and a web encoder","item":"https://decodex.fyi/articles/base64-newline-lf-crlf.html"}]}]</script>
+<script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
+<meta property="og:title" content="Why Base64 output differs between echo and a web encoder | Decodex">
+<meta property="og:description" content="Trace the difference to the final byte. Compare OK with no newline, a Unix LF and a Windows CRLF, then reproduce the exact input in a shell.">
+<meta property="og:url" content="https://decodex.fyi/articles/base64-newline-lf-crlf.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head><body data-lang="en">
+<header class="header">
+    <a class="brand" href="/" aria-label="Decodex home"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a>
+    <div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Dark mode</span></button><nav class="language-switch" aria-label="Language"><details class="language-menu"><summary>🌐 English</summary><div class="language-options"><a href="/articles/base64-newline-lf-crlf.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/ko/articles/base64-newline-lf-crlf.html" lang="ko" hreflang="ko">한국어</a></div></details></nav></div>
+  </header>
+<main class="info-page" data-editorial-guide="base64-newline-lf-crlf">
+<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Decodex</a> → <a href="/guides.html">Base64 practical guides</a></nav>
+<article><header class="intro"><h1>Why Base64 output differs between echo and a web encoder</h1><p class="description">Trace the difference to the final byte. Compare OK with no newline, a Unix LF and a Windows CRLF, then reproduce the exact input in a shell.</p><p class="article-byline"><a href="/about.html">Decodex</a></p></header>
+<div class="info-content">
+<section><h2>Decode both results before changing settings</h2><p>A typical echo OK command writes a newline after OK. Typing OK into a web text box usually supplies only the two letters. Decode both outputs and compare the byte counts to distinguish a different input from a different encoding setting.</p></section>
+<section><h2>Read the last byte of each sample</h2><p>The first visible line of all three decoded examples says OK. Their lengths are two, three and four bytes. LF is 0A and CRLF is 0D 0A. Looking at the padding alone cannot tell you which line ending the original file contained.</p><div class="article-table"><table><caption>Input bytes and Base64 output</caption><thead><tr><th scope="col">Input</th><th scope="col">Bytes in hexadecimal</th><th scope="col">Base64</th></tr></thead><tbody><tr><td><code>OK</code></td><td><code>4F 4B</code></td><td><code>T0s=</code></td></tr><tr><td><code>OK + LF</code></td><td><code>4F 4B 0A</code></td><td><code>T0sK</code></td></tr><tr><td><code>OK + CRLF</code></td><td><code>4F 4B 0D 0A</code></td><td><code>T0sNCg==</code></td></tr></tbody></table></div></section>
+<section><h2>Repeat with controlled input</h2><p>Run printf %s OK | base64 for a two-byte input and an output of T0s=. For a whole file, read it directly rather than moving its contents through an editor that normalizes newlines. Line wrapping added to the encoded output is a separate operation from a newline inside the original text.</p></section>
+<p><a href="/#converter">Open the text decoder</a></p>
+<section class="article-related"><h2>Related guides</h2><ul><li><a href="/articles/terminal-base64-files.html">Encode and restore a file with base64 on macOS and GNU/Linux</a></li><li><a href="/articles/utf8-bom-base64.html">Why a Base64 CSV starts with 77u/ and its first column looks wrong</a></li></ul></section>
+<section class="article-references"><h2>References</h2><ul><li><a href="https://docs.python.org/3/library/stdtypes.html#bytes-objects">Python · bytes</a></li></ul></section>
+</div></article></main>
+<footer><span>© Decodex</span><nav class="footer-links" aria-label="Site information"><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav></footer></body></html>

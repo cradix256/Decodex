@@ -3,7 +3,7 @@
     "decode": {
       "heading": "Base64 디코딩 방법과 사용 예제",
       "intro": "Base64 디코딩은 문자열로 표현된 데이터를 원래 바이트로 되돌리는 과정입니다. 위의 텍스트 변환 영역에서는 한글·영문·이모지를 선택한 문자 인코딩으로 읽을 수 있습니다. 이미지·PDF 등은 아래 파일 디코딩 영역에서 Base64 텍스트 파일을 선택해 복원하고 다운로드하세요.",
-      "firstStep": "입력 칸에 Base64 문자열을 붙여넣으세요. JSON의 따옴표나 data:text/plain;base64, 같은 접두사는 빼고 변환할 부분만 넣으세요.",
+      "firstStep": "입력 칸에 Base64 문자열을 붙여넣으세요. JSON 따옴표로 감싼 값이나 텍스트 데이터 URL에는 Base64 부분만 디코딩하는 버튼이 표시됩니다.",
       "formatHeading": "지원하는 Base64 형식과 패딩",
       "errorsHeading": "Base64 디코딩 오류 해결",
       "faqHeading": "자주 묻는 질문",
@@ -87,7 +87,7 @@
         {
           "heading": "JSON 값과 여러 번 인코딩된 문자열 디코딩",
           "paragraphs": [
-            "API 응답이 {\"data\":\"SGVsbG8=\"}라면 JSON 전체가 아니라 data 값인 SGVsbG8=만 넣으세요. data:text/plain;base64,SGVsbG8= 형태의 데이터 URL도 쉼표 뒤의 Base64 부분만 입력합니다. %3D 같은 URL 이스케이프가 포함되어 있다면 먼저 URL 디코딩이 필요하며, 이 도구는 URL 디코딩을 대신하지 않습니다.",
+            "API 응답이 {\"data\":\"SGVsbG8=\"}라면 data 값인 SGVsbG8=만 복사하세요. 따옴표가 붙은 값이나 data:text/plain;base64,SGVsbG8= 같은 텍스트 데이터 URL은 붙여넣은 뒤 Base64 부분만 디코딩할 수 있습니다. %3D 같은 URL 이스케이프는 먼저 URL 디코딩해야 합니다.",
             "U0dWc2JHOD0=를 한 번 디코딩하면 SGVsbG8=가 나오고, 그 결과를 다시 입력하면 Hello가 나옵니다. 이 도구는 한 번에 한 단계만 변환합니다. 결과가 Base64처럼 보인다고 무조건 다시 디코딩하지 말고 원본 시스템에서 여러 번 인코딩했는지 확인하세요."
           ]
         }
@@ -95,15 +95,15 @@
     },
     "encode": {
       "heading": "Base64 인코딩 방법과 텍스트 변환 예제",
-      "intro": "Base64 인코딩은 데이터를 전달하기 쉬운 문자로 표현하는 과정입니다. 이 온라인 인코더는 입력한 한글·영문·이모지를 UTF-8 바이트로 변환한 다음 표준 Base64 문자열을 만듭니다. 텍스트를 API나 다른 시스템에 전달할 때 출력 형식이 맞는지 확인하는 데 사용할 수 있습니다.",
+      "intro": "Base64 인코딩은 데이터를 전달하기 쉬운 문자로 표현하는 과정입니다. 이 온라인 인코더는 입력한 한글·영문·이모지를 기본적으로 UTF-8 바이트로 바꾼 뒤 Base64 문자열을 만듭니다. 텍스트를 보낼 API에 맞춰 표준 Base64 또는 Base64URL을 선택하세요.",
       "firstStep": "입력 칸에 변환할 원문 텍스트를 입력하거나 붙여넣으세요. 이미 인코딩된 문자열을 넣으면 그 문자열을 다시 인코딩하므로 원문을 복원하려면 디코딩 페이지를 사용하세요.",
       "formatHeading": "인코딩 결과의 문자·패딩·길이",
-      "formatText": "결과는 A–Z, a–z, 0–9, +, /와 끝의 = 패딩을 사용하는 표준 Base64이며, 출력에 줄바꿈을 자동으로 추가하지 않습니다. UTF-8 바이트가 n개이면 결과 길이는 4 × ceil(n / 3)자입니다. f → Zg==, fo → Zm8=, foo → Zm9v처럼 마지막 바이트 수에 따라 패딩이 달라집니다. URL-safe 형식을 요구하는 시스템에는 +와 /를 -와 _로 바꾸고 해당 프로토콜의 패딩 규칙을 따라야 합니다.",
+      "formatText": "기본 출력인 표준 Base64는 A–Z, a–z, 0–9, +, /와 끝의 = 패딩을 사용합니다. 입력 바이트가 n개이면 출력 길이는 4 × ceil(n / 3)자입니다. f → Zg==, fo → Zm8=, foo → Zm9v처럼 마지막 바이트 수에 따라 패딩이 달라집니다. 결과 칸의 Base64URL을 선택하면 +와 / 대신 -와 _를 쓰고 끝의 =를 생략합니다.",
       "faqHeading": "자주 묻는 질문",
       "faq": [
         [
           "공백과 줄바꿈도 인코딩되나요?",
-          "네. 입력한 공백과 줄바꿈은 UTF-8 바이트에 포함되므로 Hello와 Hello 뒤에 줄바꿈을 넣은 결과는 다릅니다. 다시 디코딩하면 실제 입력한 텍스트가 복원됩니다. 운영체제에 따라 LF와 CRLF가 다를 수 있으니 정확한 값이 필요하면 원문의 줄바꿈도 확인하세요."
+          "네. Hello와 끝에 줄바꿈이 있는 Hello는 서로 다른 결과를 만듭니다. 브라우저가 클립보드에 있는 CRLF를 전달하면 붙여넣은 줄바꿈을 보존합니다. 텍스트를 다시 편집하거나 파일의 바이트를 정확히 보존해야 할 때는 파일 인코딩을 사용하세요."
         ],
         [
           "이모지가 포함된 텍스트를 EUC-KR로 인코딩할 수 있나요?",
@@ -141,7 +141,7 @@
           "heading": "JSON·API에 사용할 Base64 값 만들기",
           "paragraphs": [
             "이 인코더는 입력한 텍스트 자체를 변환합니다. {\"name\":\"한글\"}을 넣으면 JSON 문서 전체가 인코딩되고, 한글만 넣으면 해당 값만 인코딩됩니다. 이미지 파일 경로나 https://로 시작하는 주소를 입력해도 파일을 읽어 변환하지 않고 그 경로·주소 문자열을 인코딩합니다.",
-            "기본 출력은 +, /, =를 포함할 수 있는 표준 Base64입니다. 받는 API가 표준 Base64인지 Base64URL인지 먼저 확인하세요. URL 쿼리에 표준 Base64를 넣을 때는 URL 인코딩을 적용해야 +가 공백으로 해석되는 일을 피할 수 있습니다. Base64URL이 필요한 경우 +를 -로, /를 _로 바꾸고 API가 지정한 패딩 규칙을 따르세요."
+            "URL 쿼리에 표준 Base64를 넣을 때는 URL 인코딩을 적용해야 +가 공백으로 해석되는 일을 피할 수 있습니다. API에 패딩 없는 Base64URL이 필요하면 결과 칸의 출력 형식을 Base64URL로 바꾸세요."
           ]
         },
         {
@@ -180,7 +180,7 @@
     "decode": {
       "heading": "How to decode Base64 text online",
       "intro": "Base64 decoding restores bytes from a text representation. The text converter above displays readable text using the selected character encoding, including Unicode and emoji. To restore images, PDFs or other binary data, choose a Base64 text file in the file decoding section below and download the result.",
-      "firstStep": "Paste the Base64 value into the input box. Remove surrounding JSON quotes or a prefix such as data:text/plain;base64, and keep only the encoded portion.",
+      "firstStep": "Paste the Base64 value into the input box. If you paste a quoted JSON string or a text data URL, use the button to decode just the Base64 portion.",
       "formatHeading": "Supported Base64 formats and padding",
       "errorsHeading": "Fixing Base64 decoding errors",
       "faqHeading": "Frequently asked questions",
@@ -264,7 +264,7 @@
         {
           "heading": "Decoding JSON values and repeatedly encoded text",
           "paragraphs": [
-            "For an API response such as {\"data\":\"SGVsbG8=\"}, paste only SGVsbG8=, not the entire JSON object. For data:text/plain;base64,SGVsbG8=, paste only the part after the comma. URL escapes such as %3D need URL decoding first; this tool does not perform that step.",
+            "For an API response such as {\"data\":\"SGVsbG8=\"}, copy the data value, SGVsbG8=. If you paste the quoted value or a text data URL such as data:text/plain;base64,SGVsbG8=, use the button to decode the Base64 portion. URL escapes such as %3D need URL decoding first.",
             "Decoding U0dWc2JHOD0= once produces SGVsbG8=; pasting that result again produces Hello. The tool converts one layer at a time. A result that looks like Base64 is not proof of another layer: confirm how the source system encoded it."
           ]
         }
@@ -272,15 +272,15 @@
     },
     "encode": {
       "heading": "How to encode text to Base64 online",
-      "intro": "Base64 encoding represents bytes with a transferable alphabet. This online encoder converts your text to UTF-8 bytes, then produces standard Base64. Use it to prepare a text value for an API or check the format expected by another system.",
+      "intro": "Base64 encoding represents bytes with a transferable alphabet. This online encoder uses UTF-8 by default and supports standard Base64 and Base64URL. Choose the output that matches the receiving API or system.",
       "firstStep": "Type or paste the original text. Entering an existing Base64 value encodes that string again; use the decoder if you want to recover the original text.",
       "formatHeading": "Base64 output: alphabet, padding and length",
-      "formatText": "The output uses standard Base64 with A–Z, a–z, 0–9, +, / and trailing = padding, without automatically inserted line breaks. For n UTF-8 bytes, the padded output length is 4 × ceil(n / 3) characters. Compare f → Zg==, fo → Zm8= and foo → Zm9v. If the receiving system requires Base64URL, replace + and / with - and _ and follow its padding rules.",
+      "formatText": "Standard Base64 is the default. It uses A–Z, a–z, 0–9, +, / and trailing = padding. For n input bytes, the padded output length is 4 × ceil(n / 3) characters. Compare f → Zg==, fo → Zm8= and foo → Zm9v. Select Base64URL in the result panel to use - and _ and omit padding.",
       "faqHeading": "Frequently asked questions",
       "faq": [
         [
           "Are spaces and line breaks included when encoding?",
-          "Yes. Spaces and line breaks are part of the UTF-8 input bytes, so Hello and Hello followed by a newline have different outputs. Decoding restores the actual input text. LF and CRLF line endings also produce different values; check the original line endings when exact bytes matter."
+          "Yes. Hello and Hello followed by a newline have different outputs. When the browser exposes CRLF in the clipboard, the encoder preserves those line endings on paste. Use file encoding to preserve exact bytes after editing the text or when working with an existing file."
         ],
         [
           "Can I encode emoji using EUC-KR?",
@@ -318,7 +318,7 @@
           "heading": "Preparing Base64 values for JSON and APIs",
           "paragraphs": [
             "The encoder converts exactly the text you enter. Entering {\"name\":\"한글\"} encodes the entire JSON document; entering only 한글 encodes just that value. A file path or https:// URL is encoded as text: the tool does not fetch or encode the referenced file.",
-            "The output is standard Base64 and can contain +, / and =. Check whether the API expects standard Base64 or Base64URL. URL-encode standard Base64 in query parameters to avoid + being interpreted as a space. For Base64URL, replace + with - and / with _, then follow the API’s padding rules."
+            "URL-encode standard Base64 in query parameters to avoid + being interpreted as a space. If the API expects unpadded Base64URL, choose Base64URL in the result panel."
           ]
         },
         {
@@ -357,7 +357,7 @@
     "decode": {
       "heading": "Cómo decodificar texto Base64 en línea",
       "intro": "La decodificación Base64 restaura los bytes originales. El conversor de texto de arriba muestra el texto con la codificación seleccionada. Para restaurar imágenes, PDF u otros datos binarios, elige un archivo de texto Base64 en la sección de archivos de abajo y descarga el resultado.",
-      "firstStep": "Pega solo la parte Base64. Elimina las comillas de JSON o prefijos como data:text/plain;base64, antes de convertir.",
+      "firstStep": "Pega el valor Base64. Si pegas una cadena JSON entre comillas o una URL de datos de texto, usa el botón para decodificar solo la parte Base64.",
       "formatHeading": "Formatos Base64 y relleno admitidos",
       "errorsHeading": "Resolver errores de decodificación Base64",
       "faqHeading": "Preguntas frecuentes",
@@ -401,7 +401,7 @@
       "intro": "Este codificador convierte el texto original en bytes UTF-8 y genera Base64 estándar. Permite preparar valores para una API o comprobar el formato requerido por otro sistema.",
       "firstStep": "Escribe o pega el texto original. Introducir una cadena ya codificada la codifica otra vez; usa el decodificador para recuperar el original.",
       "formatHeading": "Alfabeto, relleno y longitud del resultado",
-      "formatText": "La salida usa A–Z, a–z, 0–9, +, / y relleno = final, sin añadir saltos de línea. Para n bytes UTF-8, su longitud es 4 × ceil(n / 3). Compara f → Zg==, fo → Zm8= y foo → Zm9v. Si necesitas Base64URL, sustituye + y / por - y _ y respeta el relleno del protocolo.",
+      "formatText": "El formato predeterminado es Base64 estándar. Usa + y / y puede terminar con relleno =. Para n bytes de entrada, la longitud con relleno es 4 × ceil(n / 3). Selecciona Base64URL para usar - y _ sin relleno.",
       "faqHeading": "Preguntas frecuentes",
       "faq": [
         [
@@ -446,7 +446,7 @@
     "decode": {
       "heading": "Como decodificar texto Base64 online",
       "intro": "A decodificação Base64 restaura os bytes originais. O conversor de texto acima exibe o texto usando a codificação selecionada. Para restaurar imagens, PDFs ou outros dados binários, escolha um arquivo de texto Base64 na seção de arquivos abaixo e baixe o resultado.",
-      "firstStep": "Cole apenas a parte Base64. Remova aspas de JSON e prefixos como data:text/plain;base64, antes da conversão.",
+      "firstStep": "Cole o valor em Base64. Se colar uma string JSON entre aspas ou uma URL de dados de texto, use o botão para decodificar só a parte em Base64.",
       "formatHeading": "Formatos Base64 e preenchimento aceitos",
       "errorsHeading": "Resolver erros de decodificação Base64",
       "faqHeading": "Perguntas frequentes",
@@ -490,7 +490,7 @@
       "intro": "Este codificador transforma o texto original em bytes UTF-8 e gera Base64 padrão. Use para preparar valores para uma API ou conferir o formato esperado por outro sistema.",
       "firstStep": "Digite ou cole o texto original. Inserir uma string já codificada a codifica novamente; use o decodificador para recuperar o original.",
       "formatHeading": "Alfabeto, preenchimento e tamanho da saída",
-      "formatText": "A saída usa A–Z, a–z, 0–9, +, / e preenchimento = no final, sem adicionar quebras de linha. Para n bytes UTF-8, o tamanho é 4 × ceil(n / 3). Compare f → Zg==, fo → Zm8= e foo → Zm9v. Para Base64URL, substitua + e / por - e _ e siga as regras de preenchimento do protocolo.",
+      "formatText": "O formato padrão é Base64, com +, / e preenchimento = no final. Para n bytes de entrada, o comprimento com preenchimento é 4 × ceil(n / 3). Selecione Base64URL para usar - e _ sem preenchimento.",
       "faqHeading": "Perguntas frequentes",
       "faq": [
         [
@@ -535,7 +535,7 @@
     "decode": {
       "heading": "Base64-Text online dekodieren",
       "intro": "Base64-Dekodierung stellt die ursprünglichen Bytes wieder her. Der Textkonverter oben zeigt Text mit der gewählten Zeichenkodierung an. Um Bilder, PDFs oder andere Binärdaten wiederherzustellen, wähle unten eine Base64-Textdatei und lade das Ergebnis herunter.",
-      "firstStep": "Füge nur den Base64-Teil ein. Entferne JSON-Anführungszeichen und Präfixe wie data:text/plain;base64, vor der Umwandlung.",
+      "firstStep": "Füge den Base64-Wert ein. Bei einer JSON-Zeichenfolge in Anführungszeichen oder einer Text-Daten-URL kannst du über die Schaltfläche nur den Base64-Teil decodieren.",
       "formatHeading": "Unterstützte Base64-Formate und Padding",
       "errorsHeading": "Base64-Dekodierungsfehler beheben",
       "faqHeading": "Häufige Fragen",
@@ -579,7 +579,7 @@
       "intro": "Dieser Encoder wandelt den Originaltext in UTF-8-Bytes um und erzeugt Standard-Base64. Damit kannst du Textwerte für eine API vorbereiten oder das erwartete Format eines Systems prüfen.",
       "firstStep": "Gib den Originaltext ein. Eine bereits kodierte Zeichenfolge wird erneut kodiert; zum Wiederherstellen des Originals dient der Decoder.",
       "formatHeading": "Alphabet, Padding und Länge der Ausgabe",
-      "formatText": "Die Ausgabe verwendet A–Z, a–z, 0–9, +, / und abschließendes =-Padding, ohne zusätzliche Zeilenumbrüche. Für n UTF-8-Bytes beträgt die Länge 4 × ceil(n / 3). Beispiele: f → Zg==, fo → Zm8= und foo → Zm9v. Für Base64URL ersetze + und / durch - und _ und beachte die Padding-Regeln des Protokolls.",
+      "formatText": "Standard-Base64 ist voreingestellt und verwendet +, / sowie abschließendes =-Padding. Bei n Eingabebytes beträgt die Länge mit Padding 4 × ceil(n / 3). Wähle Base64URL für - und _ ohne Padding.",
       "faqHeading": "Häufige Fragen",
       "faq": [
         [
@@ -624,7 +624,7 @@
     "decode": {
       "heading": "Base64をオンラインでデコードする方法",
       "intro": "Base64デコードは元のバイトを復元する処理です。上のテキスト変換欄では選択した文字コードで文章を表示します。画像やPDFなどのバイナリデータを復元するには、下のファイルデコード欄でBase64テキストファイルを選び、結果をダウンロードしてください。",
-      "firstStep": "Base64部分だけを貼り付けてください。JSONの引用符やdata:text/plain;base64,などの接頭辞は除きます。",
+      "firstStep": "Base64 の値を貼り付けます。引用符付きの JSON 文字列やテキストのデータ URL を貼り付けた場合は、ボタンで Base64 部分だけをデコードできます。",
       "formatHeading": "対応するBase64形式とパディング",
       "errorsHeading": "Base64デコードのエラーを解決する",
       "faqHeading": "よくある質問",
@@ -668,7 +668,7 @@
       "intro": "このエンコーダーは元のテキストをUTF-8バイトに変換し、標準Base64を生成します。APIに渡す値の作成や、相手のシステムが要求する形式の確認に使えます。",
       "firstStep": "元のテキストを入力してください。すでにエンコードされた文字列を入れると再度エンコードされます。元に戻すにはデコーダーを使ってください。",
       "formatHeading": "出力の文字・パディング・長さ",
-      "formatText": "出力はA–Z、a–z、0–9、+、/と末尾の=を使う標準Base64です。改行は自動追加しません。UTF-8がnバイトなら長さは4 × ceil(n / 3)文字です。f → Zg==、fo → Zm8=、foo → Zm9vを比較してください。Base64URLが必要なら+と/を-と_に置換し、プロトコルのパディング規則に従います。",
+      "formatText": "既定の標準 Base64 では + と /、末尾の = パディングを使います。入力が n バイトなら、パディング付きの長さは 4 × ceil(n / 3) 文字です。Base64URL を選ぶと - と _ が使われ、パディングは付きません。",
       "faqHeading": "よくある質問",
       "faq": [
         [
@@ -713,7 +713,7 @@
     "decode": {
       "heading": "在线Base64解码方法",
       "intro": "Base64解码会还原原始字节。上方的文本转换区使用所选字符编码显示文本。要还原图片、PDF或其他二进制数据，请在下方文件解码区选择Base64文本文件并下载结果。",
-      "firstStep": "只粘贴Base64部分。转换前删除JSON引号和data:text/plain;base64,等前缀。",
+      "firstStep": "粘贴 Base64 值。如果粘贴的是带引号的 JSON 字符串或文本数据 URL，可以点击按钮只解码 Base64 部分。",
       "formatHeading": "支持的Base64格式与填充",
       "errorsHeading": "解决Base64解码错误",
       "faqHeading": "常见问题",
@@ -757,7 +757,7 @@
       "intro": "此编码器先把原始文本转换为UTF-8字节，再生成标准Base64。可用于准备API参数，或检查其他系统需要的输出格式。",
       "firstStep": "输入原始文本。输入已编码的字符串会再次编码它；要还原原文，请使用解码器。",
       "formatHeading": "输出字符、填充与长度",
-      "formatText": "输出使用A–Z、a–z、0–9、+、/和末尾=填充，不自动添加换行。对于n个UTF-8字节，长度为4 × ceil(n / 3)个字符。比较f → Zg==、fo → Zm8=、foo → Zm9v。若需要Base64URL，把+和/替换为-和_，并遵守协议的填充规则。",
+      "formatText": "默认使用标准 Base64，包含 +、/ 和末尾的 = 填充。输入为 n 字节时，带填充的结果长度为 4 × ceil(n / 3) 个字符。选择 Base64URL 可使用 - 和 _，并省略填充。",
       "faqHeading": "常见问题",
       "faq": [
         [
@@ -802,7 +802,7 @@
     "decode": {
       "heading": "Décoder du texte Base64 en ligne",
       "intro": "Le décodage Base64 restaure les octets d’origine. Le convertisseur de texte ci-dessus affiche le texte avec l’encodage choisi. Pour restaurer des images, PDF ou autres données binaires, choisissez un fichier texte Base64 dans la section fichiers ci-dessous et téléchargez le résultat.",
-      "firstStep": "Collez uniquement la partie Base64. Retirez les guillemets JSON et les préfixes tels que data:text/plain;base64, avant la conversion.",
+      "firstStep": "Collez la valeur Base64. Si elle figure entre guillemets JSON ou dans une URL de données textuelles, utilisez le bouton pour ne décoder que la partie Base64.",
       "formatHeading": "Formats Base64 et remplissage acceptés",
       "errorsHeading": "Résoudre les erreurs de décodage Base64",
       "faqHeading": "Questions fréquentes",
@@ -846,7 +846,7 @@
       "intro": "Cet encodeur transforme le texte original en octets UTF-8, puis produit du Base64 standard. Utilisez-le pour préparer une valeur d’API ou vérifier le format attendu par un autre système.",
       "firstStep": "Saisissez le texte original. Une chaîne déjà encodée sera encodée à nouveau ; utilisez le décodeur pour retrouver le texte initial.",
       "formatHeading": "Alphabet, remplissage et longueur du résultat",
-      "formatText": "La sortie utilise A–Z, a–z, 0–9, +, / et le remplissage = final, sans ajouter de sauts de ligne. Pour n octets UTF-8, la longueur est 4 × ceil(n / 3). Comparez f → Zg==, fo → Zm8= et foo → Zm9v. Pour Base64URL, remplacez + et / par - et _ et respectez les règles du protocole.",
+      "formatText": "Le format par défaut est le Base64 standard, avec +, / et un remplissage final =. Pour n octets en entrée, la longueur avec remplissage est de 4 × ceil(n / 3). Sélectionnez Base64URL pour utiliser - et _ sans remplissage.",
       "faqHeading": "Questions fréquentes",
       "faq": [
         [
@@ -891,7 +891,7 @@
     "decode": {
       "heading": "Decodificare testo Base64 online",
       "intro": "La decodifica Base64 ripristina i byte originali. Il convertitore di testo sopra mostra il testo con la codifica selezionata. Per ripristinare immagini, PDF o altri dati binari, scegli un file di testo Base64 nella sezione file qui sotto e scarica il risultato.",
-      "firstStep": "Incolla solo la parte Base64. Rimuovi virgolette JSON e prefissi come data:text/plain;base64, prima della conversione.",
+      "firstStep": "Incolla il valore Base64. Se incolli una stringa JSON tra virgolette o un URL di dati testuali, usa il pulsante per decodificare solo la parte Base64.",
       "formatHeading": "Formati Base64 e padding supportati",
       "errorsHeading": "Risolvere gli errori di decodifica Base64",
       "faqHeading": "Domande frequenti",
@@ -935,7 +935,7 @@
       "intro": "Questo encoder converte il testo originale in byte UTF-8 e genera Base64 standard. Usalo per preparare valori di API o verificare il formato richiesto da un altro sistema.",
       "firstStep": "Inserisci il testo originale. Una stringa già codificata viene codificata di nuovo; usa il decoder per recuperare l’originale.",
       "formatHeading": "Alfabeto, padding e lunghezza del risultato",
-      "formatText": "L’output usa A–Z, a–z, 0–9, +, / e padding = finale, senza aggiungere interruzioni di riga. Per n byte UTF-8, la lunghezza è 4 × ceil(n / 3). Confronta f → Zg==, fo → Zm8= e foo → Zm9v. Per Base64URL sostituisci + e / con - e _ e rispetta le regole del protocollo.",
+      "formatText": "Il formato predefinito è Base64 standard, con +, / ed eventuale padding = finale. Con n byte in ingresso, la lunghezza con padding è 4 × ceil(n / 3). Seleziona Base64URL per usare - e _ senza padding.",
       "faqHeading": "Domande frequenti",
       "faq": [
         [
@@ -980,7 +980,7 @@
     "decode": {
       "heading": "Base64-tekst online decoderen",
       "intro": "Base64-decodering herstelt de oorspronkelijke bytes. De tekstconverter hierboven toont tekst met de gekozen tekencodering. Kies voor afbeeldingen, pdf’s of andere binaire gegevens een Base64-tekstbestand in de bestandssectie hieronder en download het resultaat.",
-      "firstStep": "Plak alleen het Base64-gedeelte. Verwijder JSON-aanhalingstekens en voorvoegsels zoals data:text/plain;base64, vóór de conversie.",
+      "firstStep": "Plak de Base64-waarde. Bij een JSON-tekenreeks tussen aanhalingstekens of een data-URL met tekst kun je met de knop alleen het Base64-gedeelte decoderen.",
       "formatHeading": "Ondersteunde Base64-formaten en padding",
       "errorsHeading": "Base64-decodeerfouten oplossen",
       "faqHeading": "Veelgestelde vragen",
@@ -1024,7 +1024,7 @@
       "intro": "Deze encoder zet oorspronkelijke tekst om in UTF-8-bytes en maakt standaard-Base64. Gebruik hem om API-waarden voor te bereiden of het vereiste formaat van een systeem te controleren.",
       "firstStep": "Voer de oorspronkelijke tekst in. Een al gecodeerde reeks wordt opnieuw gecodeerd; gebruik de decoder om de oorspronkelijke tekst terug te krijgen.",
       "formatHeading": "Alfabet, padding en uitvoerlengte",
-      "formatText": "De uitvoer gebruikt A–Z, a–z, 0–9, +, / en afsluitende =-padding, zonder toegevoegde regeleinden. Voor n UTF-8-bytes is de lengte 4 × ceil(n / 3). Vergelijk f → Zg==, fo → Zm8= en foo → Zm9v. Vervang voor Base64URL + en / door - en _ en volg de protocolregels.",
+      "formatText": "Standaard staat gewone Base64 geselecteerd, met +, / en afsluitende =-padding. Voor n invoerbytes is de lengte met padding 4 × ceil(n / 3). Kies Base64URL voor - en _ zonder padding.",
       "faqHeading": "Veelgestelde vragen",
       "faq": [
         [
@@ -1069,7 +1069,7 @@
     "decode": {
       "heading": "ऑनलाइन Base64 टेक्स्ट डिकोड कैसे करें",
       "intro": "Base64 डिकोडिंग मूल बाइट्स को बहाल करती है। ऊपर का टेक्स्ट कन्वर्टर चुनी गई कैरेक्टर एन्कोडिंग से टेक्स्ट दिखाता है। चित्र, PDF या अन्य बाइनरी डेटा बहाल करने के लिए नीचे फ़ाइल डिकोडिंग में Base64 टेक्स्ट फ़ाइल चुनें और परिणाम डाउनलोड करें।",
-      "firstStep": "केवल Base64 भाग पेस्ट करें। पहले JSON के उद्धरण चिह्न और data:text/plain;base64, जैसे प्रीफिक्स हटाएँ।",
+      "firstStep": "Base64 मान पेस्ट करें। अगर आप उद्धरण चिह्नों वाली JSON स्ट्रिंग या टेक्स्ट डेटा URL पेस्ट करते हैं, तो बटन से सिर्फ़ Base64 वाला हिस्सा डिकोड करें।",
       "formatHeading": "समर्थित Base64 प्रारूप और पैडिंग",
       "errorsHeading": "Base64 डिकोडिंग की त्रुटियाँ सुधारें",
       "faqHeading": "अक्सर पूछे जाने वाले प्रश्न",
@@ -1113,7 +1113,7 @@
       "intro": "यह एन्कोडर मूल टेक्स्ट को UTF-8 बाइट में बदलकर सामान्य Base64 बनाता है। API के मान तैयार करने या दूसरे सिस्टम का अपेक्षित प्रारूप जाँचने में इसका इस्तेमाल करें।",
       "firstStep": "मूल टेक्स्ट लिखें या पेस्ट करें। पहले से एन्कोड की गई स्ट्रिंग दोबारा एन्कोड होगी; मूल टेक्स्ट लौटाने के लिए डिकोडर इस्तेमाल करें।",
       "formatHeading": "आउटपुट के अक्षर, पैडिंग और लंबाई",
-      "formatText": "आउटपुट में A–Z, a–z, 0–9, +, / और आखिर में = पैडिंग होती है। नई लाइन अपने आप नहीं जुड़ती। n UTF-8 बाइट के लिए लंबाई 4 × ceil(n / 3) है। f → Zg==, fo → Zm8= और foo → Zm9v देखें। Base64URL चाहिए तो + और / को - और _ से बदलें और प्रोटोकॉल की पैडिंग नियमावली अपनाएँ।",
+      "formatText": "सामान्य Base64 डिफ़ॉल्ट फ़ॉर्मेट है। इसमें +, / और आखिर में = पैडिंग होती है। n इनपुट बाइट के लिए पैडिंग के साथ लंबाई 4 × ceil(n / 3) होती है। - और _ के साथ बिना पैडिंग का आउटपुट पाने के लिए Base64URL चुनें।",
       "faqHeading": "अक्सर पूछे जाने वाले प्रश्न",
       "faq": [
         [
@@ -1158,7 +1158,7 @@
     "decode": {
       "heading": "Как декодировать текст Base64 онлайн",
       "intro": "Декодирование Base64 восстанавливает исходные байты. Текстовый конвертер выше показывает текст в выбранной кодировке. Для восстановления изображений, PDF и других двоичных данных выберите текстовый файл Base64 в разделе файлов ниже и скачайте результат.",
-      "firstStep": "Вставьте только часть Base64. Сначала удалите кавычки JSON и префиксы вроде data:text/plain;base64,.",
+      "firstStep": "Вставьте значение Base64. Если это строка JSON в кавычках или текстовый URL данных, нажмите кнопку, чтобы декодировать только часть Base64.",
       "formatHeading": "Поддерживаемые форматы Base64 и заполнение",
       "errorsHeading": "Исправление ошибок декодирования Base64",
       "faqHeading": "Частые вопросы",
@@ -1202,7 +1202,7 @@
       "intro": "Этот кодировщик превращает исходный текст в байты UTF-8 и создаёт стандартный Base64. Используйте его для подготовки значений API или проверки формата, требуемого другой системой.",
       "firstStep": "Введите исходный текст. Уже закодированная строка будет закодирована повторно; для восстановления оригинала используйте декодер.",
       "formatHeading": "Алфавит, заполнение и длина результата",
-      "formatText": "Вывод использует A–Z, a–z, 0–9, +, / и конечное заполнение =, без добавления переносов строк. Для n байтов UTF-8 длина равна 4 × ceil(n / 3). Сравните f → Zg==, fo → Zm8= и foo → Zm9v. Для Base64URL замените + и / на - и _ и соблюдайте правила протокола.",
+      "formatText": "По умолчанию используется стандартный Base64 с символами +, / и заполнением = в конце. Для n входных байтов длина с заполнением равна 4 × ceil(n / 3). Выберите Base64URL, чтобы получить - и _ без заполнения.",
       "faqHeading": "Частые вопросы",
       "faq": [
         [

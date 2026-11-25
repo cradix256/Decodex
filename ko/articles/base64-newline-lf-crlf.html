@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>터미널과 웹의 Base64 결과가 다르면 LF와 CRLF를 확인하세요 | Decodex</title>
+<meta name="description" content="화면에는 똑같이 OK가 보이는데 끝 문자가 달라진다면 마지막 바이트를 확인하세요. 줄바꿈 없음, LF, CRLF 세 경우를 비교합니다.">
+<link rel="canonical" href="https://decodex.fyi/ko/articles/base64-newline-lf-crlf.html">
+<link rel="alternate" hreflang="en" href="https://decodex.fyi/articles/base64-newline-lf-crlf.html">
+<link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/articles/base64-newline-lf-crlf.html">
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/articles/base64-newline-lf-crlf.html">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<meta name="color-scheme" content="light dark">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<script src="/language.js" defer></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"터미널과 웹의 Base64 결과가 다르면 LF와 CRLF를 확인하세요","description":"화면에는 똑같이 OK가 보이는데 끝 문자가 달라진다면 마지막 바이트를 확인하세요. 줄바꿈 없음, LF, CRLF 세 경우를 비교합니다.","inLanguage":"ko","mainEntityOfPage":"https://decodex.fyi/ko/articles/base64-newline-lf-crlf.html","author":{"@type":"Organization","name":"Decodex","url":"https://decodex.fyi/ko/about.html"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/ko/"},{"@type":"ListItem","position":2,"name":"Base64 실전 가이드","item":"https://decodex.fyi/ko/guides.html"},{"@type":"ListItem","position":3,"name":"터미널과 웹의 Base64 결과가 다르면 LF와 CRLF를 확인하세요","item":"https://decodex.fyi/ko/articles/base64-newline-lf-crlf.html"}]}]</script>
+<script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
+<meta property="og:title" content="터미널과 웹의 Base64 결과가 다르면 LF와 CRLF를 확인하세요 | Decodex">
+<meta property="og:description" content="화면에는 똑같이 OK가 보이는데 끝 문자가 달라진다면 마지막 바이트를 확인하세요. 줄바꿈 없음, LF, CRLF 세 경우를 비교합니다.">
+<meta property="og:url" content="https://decodex.fyi/ko/articles/base64-newline-lf-crlf.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head><body data-lang="ko">
+<header class="header">
+    <a class="brand" href="/ko/" aria-label="Decodex 홈"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a>
+    <div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">다크 모드</span></button><nav class="language-switch" aria-label="언어"><details class="language-menu"><summary>🌐 한국어</summary><div class="language-options"><a href="/articles/base64-newline-lf-crlf.html" lang="en" hreflang="en">English</a><a href="/ko/articles/base64-newline-lf-crlf.html" lang="ko" hreflang="ko" aria-current="page">한국어</a></div></details></nav></div>
+  </header>
+<main class="info-page" data-editorial-guide="base64-newline-lf-crlf">
+<nav class="article-breadcrumb" aria-label="현재 위치"><a href="/ko/">Decodex</a> → <a href="/ko/guides.html">Base64 실전 가이드</a></nav>
+<article><header class="intro"><h1>터미널과 웹의 Base64 결과가 다르면 LF와 CRLF를 확인하세요</h1><p class="description">화면에는 똑같이 OK가 보이는데 끝 문자가 달라진다면 마지막 바이트를 확인하세요. 줄바꿈 없음, LF, CRLF 세 경우를 비교합니다.</p><p class="article-byline"><a href="/ko/about.html">Decodex</a></p></header>
+<div class="info-content">
+<section><h2>결과를 양쪽에서 다시 풀어 보세요</h2><p>터미널에서 echo OK를 실행하면 보통 OK 뒤에 줄바꿈이 붙습니다. 웹 입력창에 직접 친 OK에는 그 바이트가 없습니다. 두 결과를 복원해 길이부터 비교하면 입력 차이와 인코더 설정 문제를 구분할 수 있습니다.</p></section>
+<section><h2>OK의 마지막 바이트 읽기</h2><p>아래 세 값을 디코딩하면 출력 첫 줄에는 모두 OK가 보입니다. 실제로는 각각 2, 3, 4바이트입니다. 0A는 LF이고, 0D 0A는 Windows 텍스트 파일에서 흔한 CRLF입니다. 끝의 등호 개수만으로 줄바꿈 종류를 알아낼 수는 없습니다.</p><div class="article-table"><table><caption>입력 바이트와 Base64 결과</caption><thead><tr><th scope="col">입력</th><th scope="col">바이트(16진수)</th><th scope="col">Base64</th></tr></thead><tbody><tr><td><code>OK</code></td><td><code>4F 4B</code></td><td><code>T0s=</code></td></tr><tr><td><code>OK + LF</code></td><td><code>4F 4B 0A</code></td><td><code>T0sK</code></td></tr><tr><td><code>OK + CRLF</code></td><td><code>4F 4B 0D 0A</code></td><td><code>T0sNCg==</code></td></tr></tbody></table></div></section>
+<section><h2>동일한 입력으로 비교 실험하기</h2><p>터미널에서 printf %s OK | base64를 실행하면 결과는 T0s=입니다. 파일 전체가 대상이라면 파일을 그대로 읽으세요. 텍스트 편집기를 거쳐 줄바꿈을 통일하면 파일 자체가 달라집니다. 여러 줄로 나뉜 Base64 출력에서 줄을 접는 문제는 원문 끝에 개행이 있는 문제와 별개입니다.</p></section>
+<p><a href="/ko/#converter">텍스트 디코더 열기</a></p>
+<section class="article-related"><h2>함께 읽을 글</h2><ul><li><a href="/ko/articles/terminal-base64-files.html">macOS와 Linux에서 base64 명령으로 파일 변환하고 비교하기</a></li><li><a href="/ko/articles/utf8-bom-base64.html">Base64가 77u/로 시작하면 CSV 첫 열에 BOM이 있을까?</a></li></ul></section>
+<section class="article-references"><h2>참고 자료</h2><ul><li><a href="https://docs.python.org/3/library/stdtypes.html#bytes-objects">Python · bytes</a></li></ul></section>
+</div></article></main>
+<footer><span>© Decodex</span><nav class="footer-links" aria-label="사이트 정보"><a href="/ko/guides.html">사용 안내</a><a href="/ko/about.html">사이트 소개</a><a href="/ko/privacy.html">개인정보처리방침</a><a href="/ko/contact.html">문의</a></nav></footer></body></html>

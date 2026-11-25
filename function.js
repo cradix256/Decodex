@@ -25,35 +25,40 @@ const copyButton = document.getElementById('copy-button');
 const mode = document.body.dataset.mode;
 const locale = document.body.dataset.lang || 'en';
 const localized = window.decodexLocale;
-const resultLink = mode === 'decode' ? document.getElementById('result-link') : null;
-const resultPreview = mode === 'decode' ? document.getElementById('result-link-preview') : null;
+const openResultButton = mode === 'decode' ? document.getElementById('open-result-url') : null;
+const resultHost = openResultButton && document.getElementById('result-host');
+const formatSelect = mode === 'encode' ? document.getElementById('base64-format') : null;
+const conversionActions = mode === 'decode' ? document.getElementById('conversion-actions') : null;
+const normalizeButton = conversionActions && document.getElementById('conversion-normalize');
+const charsetButton = conversionActions && document.getElementById('conversion-charset');
+const fileLink = conversionActions && document.getElementById('conversion-file');
+let resultText = '';
+let resultDestination = '';
+let pastedInput;
+let pendingPaste;
+let normalizationText;
+let fileInputText;
 
-function hideResultLink() {
-  if (!resultPreview) return;
-  resultPreview.hidden = true;
-  resultLink.removeAttribute('href');
-  resultLink.textContent = '';
-  output.classList.toggle('linked-result', false);
-  output.removeAttribute('aria-hidden');
-  output.removeAttribute('tabindex');
-}
-function syncResultLink() {
-  if (!resultLink) return;
-  hideResultLink();
-  const text = output.value.trim();
-  // Recognize one complete web URL, never executable schemes or prose.
-  if (!/^https?:\/\/[^\s\u0000-\u001f\u007f]+$/i.test(text)) return;
+function syncResultDestination() {
+  if (!openResultButton) return;
+  openResultButton.hidden = true;
+  resultHost.textContent = '';
+  resultDestination = '';
+  const text = resultText.trim();
+  if (!/^https?:\/\/[^\s\\\u0000-\u001f\u007f-\u009f]+$/i.test(text) || /\p{Bidi_Control}/u.test(resultText)) return;
   try {
     const url = new URL(text);
-    if (!['http:', 'https:'].includes(url.protocol) || !url.hostname) return;
-    resultLink.href = url.href;
-    resultLink.textContent = output.value;
-    resultPreview.hidden = false;
-    output.classList.toggle('linked-result', true);
-    output.setAttribute('aria-hidden', 'true');
-    output.setAttribute('tabindex', '-1');
+    const authority = text.slice(text.indexOf('//') + 2).split(/[/?#]/, 1)[0];
+    if (!['http:', 'https:'].includes(url.protocol) || !url.hostname || !authority || authority.includes('@')) return;
+    resultDestination = url.href;
+    resultHost.textContent = url.host;
+    openResultButton.hidden = false;
   } catch { /* A malformed URL remains plain text. */ }
 }
+// Keep user-derived URLs out of outbound anchors that analytics can collect.
+openResultButton?.addEventListener('click', event => {
+  if (event.isTrusted && resultDestination) window.open(resultDestination, '_blank', 'noopener,noreferrer');
+});
 const koreanMessages = {
   "Please use text smaller than 5 MB.": "5MB보다 작은 텍스트를 입력하세요.",
   "Paste a Base64 string to get started.": "Base64 문자열을 입력하거나 붙여넣으세요.",
@@ -72,8 +77,12 @@ function t(text) { return window.decodexCharsetMessages?.[locale]?.[text] || loc
 
 const charsetSelect = document.getElementById('charset-select');
 const selectedEncoding = () => charsetSelect?.value || 'utf-8';
+const selectedFormat = () => formatSelect?.value === 'base64url' ? 'base64url' : 'base64';
 
 const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BASE64_UNITS = Math.ceil(MAX_BYTES / 3) * 4;
+const MAX_DECODE_INPUT_UNITS = MAX_BASE64_UNITS + 1024 * 1024;
+const RAW_INPUT_LIMIT = mode === 'encode' ? MAX_BYTES : MAX_DECODE_INPUT_UNITS;
 let copyVersion = 0;
 const autoConvertButton = document.getElementById('auto-convert-button');
 let autoConvert = Boolean(autoConvertButton);
@@ -116,19 +125,28 @@ function conversionError(code, text) {
   error.code = code;
   return error;
 }
+function rawInputLimitError() {
+  return conversionError('raw_input_limit', input.dataset?.rawInputMessage ||
+    'Text input is too large. Use the file converter for larger data.');
+}
 function cancelAutoConvert() {
   clearTimeout(autoConvertTimer);
 }
 function scheduleAutoConvert() {
   cancelAutoConvert();
   resetResult();
-  if (autoConvert && !composing && (mode === 'encode' ? input.value.length : input.value.trim().length)) {
+  const text = sourceInput();
+  if (text.length > RAW_INPUT_LIMIT) {
+    showConversionError(rawInputLimitError(), text);
+    return;
+  }
+  if (autoConvert && !composing && (mode === 'encode' ? text.length : text.trim().length)) {
     autoConvertTimer = setTimeout(() => convert('auto'), 250);
   }
 }
 function syncCopyButton() {
-  copyButton.disabled = !output.value;
-  syncResultLink();
+  copyButton.disabled = !resultText;
+  syncResultDestination();
 }
 function message(text, error = false) {
   feedback.textContent = text;
@@ -137,12 +155,15 @@ function message(text, error = false) {
 function resetResult() {
   cancelAnalytics();
   copyVersion++;
+  resultText = '';
   output.value = '';
+  syncConversionActions();
   input.removeAttribute('aria-invalid');
   message('');
   syncCopyButton();
 }
-function encodeText(text, encoding = selectedEncoding()) {
+function encodeText(text, encoding = selectedEncoding(), format = 'base64') {
+  if (text.length > MAX_BYTES) throw rawInputLimitError();
   let bytes;
   try {
     bytes = encoding === 'utf-8' ? new TextEncoder().encode(text) : window.decodexCharsets.encode(text, encoding);
@@ -150,28 +171,43 @@ function encodeText(text, encoding = selectedEncoding()) {
     throw conversionError('unrepresentable_text', 'These characters cannot be represented in the selected encoding. Choose UTF-8 or change the text.');
   }
   if (bytes.length > MAX_BYTES) throw conversionError("size_limit", "Please use text smaller than 5 MB.");
+  if (typeof bytes.toBase64 === 'function') {
+    return bytes.toBase64({alphabet: format, omitPadding: format === 'base64url'});
+  }
   const chunks = [];
   for (let i = 0; i < bytes.length; i += 8192) {
     chunks.push(String.fromCharCode(...bytes.subarray(i, i + 8192)));
   }
-  return btoa(chunks.join(''));
+  const encoded = btoa(chunks.join(''));
+  return format === 'base64url' ? encoded.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') : encoded;
 }
-function decodeText(text, encoding = selectedEncoding()) {
-  let normalized = text.replace(/\s/g, '').replace(/-/g, '+').replace(/_/g, '/');
+function normalizeBase64(text) {
+  if (text.length > MAX_DECODE_INPUT_UNITS) throw rawInputLimitError();
+  const normalized = text.replace(/\s/g, '').replace(/-/g, '+').replace(/_/g, '/');
   if (!normalized) throw conversionError("empty_input", "Paste a Base64 string to get started.");
-  if (normalized.length > Math.ceil(MAX_BYTES / 3) * 4) throw conversionError("size_limit", "Please use Base64 representing less than 5 MB.");
+  if (normalized.length > MAX_BASE64_UNITS) throw conversionError("size_limit", "Please use Base64 representing less than 5 MB.");
   if (!/^[A-Za-z0-9+/]*={0,2}$/.test(normalized) || normalized.length % 4 === 1 || (normalized.includes('=') && normalized.length % 4 !== 0)) {
     throw conversionError("invalid_base64", "This is not valid Base64. Check the characters and padding, then try again.");
   }
-  normalized += '='.repeat((4 - normalized.length % 4) % 4);
-  let binary;
-  try { binary = atob(normalized); }
+  return normalized + '='.repeat((4 - normalized.length % 4) % 4);
+}
+function decodeText(text, encoding = selectedEncoding()) {
+  const normalized = normalizeBase64(text);
+  let bytes;
+  try {
+    if (typeof Uint8Array.fromBase64 === 'function') {
+      bytes = Uint8Array.fromBase64(normalized);
+    } else {
+      const binary = atob(normalized);
+      bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    }
+  }
   catch { throw conversionError("invalid_base64", "This is not valid Base64. Check the characters and padding, then try again."); }
-  if (binary.length > MAX_BYTES) throw conversionError("size_limit", "Please use Base64 representing less than 5 MB.");
-  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+  if (bytes.length > MAX_BYTES) throw conversionError("size_limit", "Please use Base64 representing less than 5 MB.");
   try {
     return encoding === 'utf-8'
-      ? new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+      ? new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
       : window.decodexCharsets.decode(bytes, encoding);
   } catch {
     throw conversionError(encoding === 'utf-8' ? 'invalid_utf8' : 'invalid_encoding',
@@ -179,14 +215,105 @@ function decodeText(text, encoding = selectedEncoding()) {
       : 'The bytes are invalid for this encoding. Check the original encoding or whether the data is a binary file.');
   }
 }
+function sourceInput() {
+  return pastedInput?.display === input.value ? pastedInput.raw : input.value;
+}
+function setSourceInput(text) {
+  pendingPaste = pastedInput = undefined;
+  input.value = text;
+}
+function clipboardOffset(text, displayOffset) {
+  const crlf = /\r\n/g;
+  let match;
+  while ((match = crlf.exec(text)) && match.index < displayOffset) displayOffset++;
+  return displayOffset;
+}
+function rejectOversizedPaste(event) {
+  event.preventDefault();
+  cancelAutoConvert();
+  syncConversionActions(mode === 'decode' ? { file: true } : undefined);
+  message(rawInputLimitError().message, true);
+}
+function rememberPaste(event) {
+  pendingPaste = undefined;
+  const paste = event.clipboardData?.getData('text/plain');
+  if (!paste) return;
+  const displayed = input.value;
+  const start = input.selectionStart;
+  const end = input.selectionEnd;
+  if (displayed.length - (end - start) + paste.length > RAW_INPUT_LIMIT) {
+    rejectOversizedPaste(event);
+    return;
+  }
+  if (mode !== 'encode') return;
+  const source = sourceInput();
+  if (!paste.includes('\r') && source === displayed) return;
+  const rawStart = source === displayed ? start : clipboardOffset(source, start);
+  const rawEnd = source === displayed ? end : clipboardOffset(source, end);
+  if (source.length - (rawEnd - rawStart) + paste.length > RAW_INPUT_LIMIT) {
+    rejectOversizedPaste(event);
+    return;
+  }
+  const raw = source.slice(0, rawStart) + paste + source.slice(rawEnd);
+  const display = displayed.slice(0, start) + paste.replace(/\r\n?/g, '\n') + displayed.slice(end);
+  if (raw.replace(/\r\n?/g, '\n') === display) pendingPaste = { raw, display };
+}
+function syncConversionActions({ normalize, charset, file } = {}) {
+  if (!conversionActions) return;
+  normalizationText = normalize;
+  fileInputText = typeof file === 'string' ? file : undefined;
+  normalizeButton.hidden = !normalize;
+  charsetButton.hidden = !charset;
+  fileLink.hidden = !file;
+  conversionActions.hidden = !normalize && !charset && !file;
+}
+function wrappedInput(text) {
+  const source = text.trim();
+  let value = source;
+  if (source.startsWith('"')) {
+    try { value = JSON.parse(source); }
+    catch { return; }
+    if (typeof value !== 'string') return;
+  } else if (!/^data:/i.test(source)) {
+    return;
+  }
+  const data = /^data:([^,]*);base64,([\s\S]*)$/i.exec(value.trim());
+  const payload = data ? data[2] : value;
+  try { normalizeBase64(payload); }
+  catch (error) {
+    if (error.code === 'size_limit') return { file: value, message: 'fileMessage' };
+    return;
+  }
+  if (data) {
+    const mime = data[1].split(';', 1)[0].trim().toLowerCase();
+    if (mime && !mime.startsWith('text/') && !/^application\/(?:json|xml|javascript|[^;]+\+(?:json|xml))$/.test(mime)) {
+      return { file: value, message: 'fileMessage' };
+    }
+  }
+  return { normalize: payload.trim(), message: 'wrappedMessage' };
+}
+function showConversionError(error, text) {
+  let actions;
+  if (mode === 'decode') {
+    if (error.code === 'invalid_base64') actions = wrappedInput(text);
+    if (error.code === 'invalid_utf8' || error.code === 'invalid_encoding') actions = { charset: true, file: text };
+    if (error.code === 'size_limit') actions = { file: text };
+    if (error.code === 'raw_input_limit') actions = { file: true };
+  }
+  syncConversionActions(actions);
+  message(conversionActions?.dataset?.[actions?.message] || error.message, true);
+  input.setAttribute('aria-invalid', 'true');
+}
 async function convert(trigger = 'manual') {
   cancelAutoConvert();
   resetResult();
-  if (!input.value) { message(mode === 'encode' ? t("Enter some text to get started.") : t("Paste a Base64 string to get started."), true); input.setAttribute('aria-invalid', 'true'); input.focus(); trackConversion('error', trigger, 'empty_input'); return; }
+  const text = sourceInput();
+  if (!text) { message(mode === 'encode' ? t("Enter some text to get started.") : t("Paste a Base64 string to get started."), true); input.setAttribute('aria-invalid', 'true'); input.focus(); trackConversion('error', trigger, 'empty_input'); return; }
   try {
+    if (text.length > RAW_INPUT_LIMIT) throw rawInputLimitError();
     const version = copyVersion;
     const encoding = selectedEncoding();
-    const text = input.value;
+    const format = selectedFormat();
     if (mode === 'encode' && !['utf-8','ascii','iso-8859-1'].includes(encoding)) {
       // Bound input before loading a codec or allocating legacy output.
       if (new TextEncoder().encode(text).length > MAX_BYTES) throw conversionError('size_limit','Please use text smaller than 5 MB.');
@@ -196,20 +323,41 @@ async function convert(trigger = 'manual') {
         if (version !== copyVersion) return;
         throw conversionError('encoder_unavailable','Could not load the encoder. Check your connection and try again.');
       }
-      if (version !== copyVersion || text !== input.value || encoding !== selectedEncoding() || (trigger === 'auto' && (!autoConvert || composing))) return;
+      if (version !== copyVersion || text !== sourceInput() || encoding !== selectedEncoding() || format !== selectedFormat() || (trigger === 'auto' && (!autoConvert || composing))) return;
     }
-    output.value = mode === 'encode' ? encodeText(text, encoding) : decodeText(text, encoding);
+    resultText = mode === 'encode' ? encodeText(text, encoding, format) : decodeText(text, encoding);
+    output.value = resultText;
     syncCopyButton();
     message(mode === 'encode' ? t("Encoded successfully. Your result is ready to copy.") : t("Decoded successfully. Your result is ready to copy."));
     trackConversion('success', trigger);
   } catch (error) {
-    trackConversion('error', trigger, ['empty_input', 'size_limit', 'invalid_base64', 'invalid_utf8', 'invalid_encoding', 'unrepresentable_text', 'encoder_unavailable'].includes(error.code) ? error.code : 'conversion_failed');
-    message(error.message, true);
-    input.setAttribute('aria-invalid', 'true');
+    trackConversion('error', trigger, ['empty_input', 'size_limit', 'raw_input_limit', 'invalid_base64', 'invalid_utf8', 'invalid_encoding', 'unrepresentable_text', 'encoder_unavailable'].includes(error.code) ? error.code : 'conversion_failed');
+    showConversionError(error, text);
   }
 }
 document.getElementById('converter').addEventListener('submit', event => { event.preventDefault(); convert(); });
-input.addEventListener('input', scheduleAutoConvert);
+input.addEventListener('paste', rememberPaste);
+input.addEventListener('input', event => {
+  if (pendingPaste?.display === input.value && (!event?.inputType || event.inputType === 'insertFromPaste')) {
+    pastedInput = pendingPaste;
+  } else if (pastedInput?.display !== input.value) {
+    pastedInput = undefined;
+  }
+  pendingPaste = undefined;
+  scheduleAutoConvert();
+});
+formatSelect?.addEventListener('change', scheduleAutoConvert);
+normalizeButton?.addEventListener('click', () => {
+  if (normalizationText) {
+    setSourceInput(normalizationText);
+    input.focus();
+    convert();
+  }
+});
+charsetButton?.addEventListener('click', () => charsetSelect.focus());
+fileLink?.addEventListener('click', () => {
+  if (fileInputText) document.getElementById('file-form')?.dispatchEvent(new CustomEvent('decodex:stage-base64', { detail: fileInputText }));
+});
 function updateCharsetCaption() {
   const caption = document.getElementById('charset-value');
   if (caption) caption.textContent = charsetSelect.selectedOptions?.[0]?.textContent || 'UTF-8';
@@ -238,7 +386,7 @@ if (autoConvertButton) {
   });
 }
 input.addEventListener('keydown', event => { if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); convert(); } });
-document.getElementById('clear-button').addEventListener('click', () => { input.value = ''; cancelAutoConvert(); resetResult(); input.focus(); });
+document.getElementById('clear-button').addEventListener('click', () => { setSourceInput(''); cancelAutoConvert(); resetResult(); input.focus(); });
 document.getElementById('example-button').addEventListener('click', async () => {
   const encoding = selectedEncoding();
   const samples = {'euc-kr':'안녕하세요','shift_jis':'こんにちは','euc-jp':'こんにちは',gbk:'你好',gb18030:'你好',big5:'你好','windows-1251':'Привет','koi8-r':'Привет','koi8-u':'Привет',ibm866:'Привет','windows-1252':'Café','iso-8859-1':'Café'};
@@ -251,7 +399,7 @@ document.getElementById('example-button').addEventListener('click', async () => 
       await window.decodexCharsets.loadEncoder();
     }
     if (version !== copyVersion || encoding !== selectedEncoding()) return;
-    input.value = mode === 'encode' ? example : encodeText(example, encoding);
+    setSourceInput(mode === 'encode' ? example : encodeText(example, encoding));
     scheduleAutoConvert(); input.focus();
   } catch {
     if (version === copyVersion) message(t('Could not load the encoder. Check your connection and try again.'), true);
@@ -259,7 +407,7 @@ document.getElementById('example-button').addEventListener('click', async () => 
 });
 copyButton.addEventListener('click', async () => {
   const version = copyVersion;
-  const text = output.value;
+  const text = resultText;
   if (!text) return;
   try {
     await navigator.clipboard.writeText(text);
@@ -267,32 +415,53 @@ copyButton.addEventListener('click', async () => {
     if (version === copyVersion) message(t("Copied to clipboard."));
   } catch {
     if (version !== copyVersion) return;
-    hideResultLink();
     output.focus(); output.select();
     message(t("Automatic copying is unavailable. The result is selected; press Ctrl+C or \u2318C to copy."));
   }
+});
+output.addEventListener('copy', event => {
+  if (resultText === output.value || output.selectionStart !== 0 || output.selectionEnd !== output.value.length || !event.clipboardData) return;
+  event.clipboardData.setData('text/plain', resultText);
+  event.preventDefault();
 });
 syncCopyButton();
 
 // Only named public demonstrations are read from the URL, never user text.
 if (window.location && typeof URLSearchParams !== 'undefined') {
-  const preset = new URLSearchParams(window.location.search).get('example');
   const examples = mode === 'encode'
-    ? { unicode: { value: '안녕하세요 😀' } }
+    ? {
+      unicode: { value: '안녕하세요 😀' },
+      'hangul-utf8': { value: '한글', encoding: 'utf-8' },
+      'hangul-cp949': { value: '한글', encoding: 'euc-kr' }
+    }
     : {
       base64url: { value: '8J-YgA' },
       padding: { value: 'Zg' },
+      'padding-error': { value: 'Zg=' },
       unicode: { value: '7JWI64WV7ZWY7IS47JqUIPCfmIA=' },
       'hangul-utf8': { value: '7ZWc6riA', encoding: 'utf-8' },
       'hangul-cp949': { value: 'x9Gx2w==', encoding: 'euc-kr' }
     };
-  if (Object.prototype.hasOwnProperty.call(examples, preset)) {
+  function showExample(fromFragment) {
+    const preset = fromFragment
+      ? new URLSearchParams(window.location.hash.slice(1)).get('example')
+      : new URLSearchParams(window.location.search).get('example');
+    if (!Object.prototype.hasOwnProperty.call(examples, preset)) return;
     const example = examples[preset];
     if (example.encoding && charsetSelect) {
       charsetSelect.value = example.encoding;
       updateCharsetCaption();
     }
-    input.value = example.value;
+    setSourceInput(example.value);
     scheduleAutoConvert();
+    if (fromFragment) document.getElementById('converter').scrollIntoView?.();
   }
+  const hasExampleFragment = () => window.location.hash?.startsWith('#example=');
+  showExample(hasExampleFragment());
+  window.addEventListener?.('hashchange', () => { if (hasExampleFragment()) showExample(true); });
+  document.addEventListener?.('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const link = event.target.closest?.('a[href^="#example="]');
+    if (link && link.hash === window.location.hash) showExample(true);
+  });
 }

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a Base64 file round trip with SHA-256 | Decodex</title>
+<meta name="description" content="Compare the original and restored PNG by byte count and digest. An identical filename or thumbnail can hide a difference in the underlying files.">
+<link rel="canonical" href="https://decodex.fyi/articles/file-round-trip-checksum.html">
+<link rel="alternate" hreflang="en" href="https://decodex.fyi/articles/file-round-trip-checksum.html">
+<link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/articles/file-round-trip-checksum.html">
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/articles/file-round-trip-checksum.html">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<meta name="color-scheme" content="light dark">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<script src="/language.js" defer></script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Verify a Base64 file round trip with SHA-256","description":"Compare the original and restored PNG by byte count and digest. An identical filename or thumbnail can hide a difference in the underlying files.","inLanguage":"en","mainEntityOfPage":"https://decodex.fyi/articles/file-round-trip-checksum.html","author":{"@type":"Organization","name":"Decodex","url":"https://decodex.fyi/about.html"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/"},{"@type":"ListItem","position":2,"name":"Base64 practical guides","item":"https://decodex.fyi/guides.html"},{"@type":"ListItem","position":3,"name":"Verify a Base64 file round trip with SHA-256","item":"https://decodex.fyi/articles/file-round-trip-checksum.html"}]}]</script>
+<script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
+<meta property="og:title" content="Verify a Base64 file round trip with SHA-256 | Decodex">
+<meta property="og:description" content="Compare the original and restored PNG by byte count and digest. An identical filename or thumbnail can hide a difference in the underlying files.">
+<meta property="og:url" content="https://decodex.fyi/articles/file-round-trip-checksum.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head><body data-lang="en">
+<header class="header">
+    <a class="brand" href="/" aria-label="Decodex home"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a>
+    <div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Dark mode</span></button><nav class="language-switch" aria-label="Language"><details class="language-menu"><summary>🌐 English</summary><div class="language-options"><a href="/articles/file-round-trip-checksum.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/ko/articles/file-round-trip-checksum.html" lang="ko" hreflang="ko">한국어</a></div></details></nav></div>
+  </header>
+<main class="info-page" data-editorial-guide="file-round-trip-checksum">
+<nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Decodex</a> → <a href="/guides.html">Base64 practical guides</a></nav>
+<article><header class="intro"><h1>Verify a Base64 file round trip with SHA-256</h1><p class="description">Compare the original and restored PNG by byte count and digest. An identical filename or thumbnail can hide a difference in the underlying files.</p><p class="article-byline"><a href="/about.html">Decodex</a></p></header>
+<div class="info-content">
+<section><h2>Set aside two separate files</h2><p>Download the original PNG and its Base64 text below. Run the text file through Decodex file decoding and save the download as restored.png next to the original. Separate names make it easy to tell which copy you tested even if your browser adds a download suffix.</p></section>
+<section><h2>Read both PNGs as bytes</h2><p>Run this Python snippet in the directory containing the pair. Each row shows the name, length and SHA-256. For this fixture both lengths are 81 and both digests are 770b5f0399029e2b88b5421d1ac2a7ef375d8dcce3c97bc956200367d750d0dc.</p><pre class="article-code"><code>from pathlib import Path
+from hashlib import sha256
+for name in (&quot;sample-grid.png&quot;, &quot;restored.png&quot;):
+    data = Path(name).read_bytes()
+    print(name, len(data), sha256(data).hexdigest())</code></pre><p><a href="/examples/sample-grid.png" download>Download the original PNG</a> · <a href="/examples/sample-grid.png.base64.txt" download>Download its Base64 text</a></p></section>
+<section><h2>Interpret a difference</h2><p>A length near 108 suggests that you may have hashed the Base64 text itself. Matching lengths with different digests indicate that some bytes differ. Restart from the original file bytes and keep them out of text editors that can change line endings or character encoding.</p></section>
+<p><a href="/#file-converter">Open the file decoder</a></p>
+<section class="article-related"><h2>Related guides</h2><ul><li><a href="/articles/base64-png-signature.html">Does a Base64 string starting with iVBOR contain a PNG?</a></li><li><a href="/articles/terminal-base64-files.html">Encode and restore a file with base64 on macOS and GNU/Linux</a></li></ul></section>
+<section class="article-references"><h2>References</h2><ul><li><a href="https://docs.python.org/3/library/hashlib.html">Python · hashlib</a></li></ul></section>
+</div></article></main>
+<footer><span>© Decodex</span><nav class="footer-links" aria-label="Site information"><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav></footer></body></html>
