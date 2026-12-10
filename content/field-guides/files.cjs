@@ -5,7 +5,7 @@ module.exports = [
     related: ['browser-file-preview', 'json-binary-field'],
     example: 'data:text/plain;charset=utf-8;base64,64iI\ndata:text/plain;charset=utf-8,%EB%88%88',
     ko: {
-      title: 'data URL에서 Base64 본문만 꺼내는 방법',
+      title: 'Data URL(data:image;base64)에서 순수 Base64 문자열 추출하기',
       summary: 'data:로 시작하는 값에는 두 가지 표기법이 있습니다. 한 글자 ‘눈’을 두 방식으로 표현해 보고 디코더에 넣을 부분을 골라보세요.',
       sections: [
         ['첫 번째 쉼표를 찾으세요', '쉼표 앞에는 자료 형식과 매개변수가, 뒤에는 실제 내용이 옵니다. 앞부분 끝에 ;base64가 있으면 쉼표 뒤의 문자열을 Base64로 읽으세요. charset=utf-8은 복원한 바이트를 글자로 읽을 때 쓸 문자 인코딩입니다.'],
@@ -14,7 +14,7 @@ module.exports = [
       ],
     },
     en: {
-      title: 'How to extract Base64 from a data URL',
+      title: 'Extract Base64 from a Data URL (data:image/png;base64)',
       summary: 'Two data URLs can carry the same text using entirely different syntax. Use the comma and the base64 marker to identify what to decode.',
       sections: [
         ['Read the header up to the first comma', 'The header carries the media type and any parameters. A final ;base64 marker tells you to Base64-decode the part after the comma. A charset parameter tells you how to read the resulting bytes as text. It makes no change to the Base64 alphabet.'],
@@ -28,7 +28,7 @@ module.exports = [
     related: ['file-round-trip-checksum', 'data-url-to-base64'],
     example: '89 50 4E 47 0D 0A 1A 0A\niVBORw0KGgo=',
     ko: {
-      title: 'iVBOR로 시작하는 Base64가 PNG인지 확인하기',
+      title: 'iVBORw0KGgo로 시작하는 Base64 PNG 확인 및 이미지 복원 방법',
       summary: 'PNG의 첫 8바이트를 읽고 8×8 샘플을 복원해 보세요. 서명은 맞지만 이미지가 열리지 않는 경우도 같은 샘플로 구분할 수 있습니다.',
       sections: [
         ['접두어보다 복원한 바이트를 보세요', 'PNG 파일은 정해진 8바이트 서명으로 시작합니다. 예시의 둘째 줄은 서명만 따로 인코딩한 값입니다. 완전한 PNG에서는 그다음 바이트까지 묶어서 인코딩하므로 이 줄 전체가 그대로 접두어가 되지는 않습니다.'],
@@ -37,7 +37,7 @@ module.exports = [
       ],
     },
     en: {
-      title: 'Does a Base64 string starting with iVBOR contain a PNG?',
+      title: 'Base64 Starting with iVBORw0KGgo: Verify and Decode PNG Signatures',
       summary: 'Compare the eight-byte PNG signature with a complete 8 × 8 image. Both have a recognizable start, but only one can display pixels.',
       sections: [
         ['Check the first eight decoded bytes', 'Every PNG begins with the signature below. The second line encodes just those eight bytes. In a complete file, the next byte shares the last Base64 group with the signature, so searching for the entire padded string in an image can miss a real PNG.'],
@@ -50,7 +50,7 @@ module.exports = [
     slug: 'base64-file-size', tool: 'fileEncode', refs: ['base64'], related: ['json-binary-field', 'base64-stream-chunks'],
     example: '4 × ceil(81 / 3) = 108\n4 × ceil(750,000 / 3) = 1,000,000\n4 × ceil(750,001 / 3) = 1,000,004',
     ko: {
-      title: '1 MB 필드에 넣을 수 있는 Base64 파일 용량 계산하기',
+      title: 'Base64 인코딩 용량 증가(+33%)와 1MB API 파일 크기 한도 계산',
       summary: '줄바꿈 없는 표준 Base64의 정확한 길이를 계산하고, API의 1,000,000바이트 제한에서 원본 파일 한도를 구해 보세요.',
       sections: [
         ['먼저 제한이 적용되는 위치를 확인하세요', '같은 1 MB라도 원본 파일 제한인지, Base64 필드 제한인지, HTTP 요청 전체 제한인지에 따라 보낼 수 있는 양이 달라집니다. 여기서는 한도를 1,000,000바이트로 두고, 패딩을 포함한 Base64를 UTF-8로 보낸다고 가정합니다. 이때 Base64 문자 하나가 1바이트입니다.'],
@@ -59,7 +59,7 @@ module.exports = [
       ],
     },
     en: {
-      title: 'How much file data fits in a 1 MB Base64 field?',
+      title: 'Base64 Size Overhead (+33%): Calculate Max File Size for 1 MB Limits',
       summary: 'Calculate the exact padded length, then subtract any JSON or data URL overhead. A single extra input byte can take a request over the limit.',
       sections: [
         ['Identify what the limit actually measures', 'An original-file limit, a Base64-field limit and an HTTP body limit measure different quantities. Here the limit is 1,000,000 bytes and the payload uses padded standard Base64 without line breaks. Each Base64 character takes one byte when sent as UTF-8.'],
@@ -95,7 +95,7 @@ module.exports = [
     slug: 'gzip-inside-base64', tool: 'fileDecode', refs: ['gzip', 'pythonGzip'], related: ['base64-png-signature', 'python-base64-bytes'],
     example: ['import base64, gzip', 'value = "H4sIAAAAAAAC//P35gIAP2zfdwMAAAA="', 'packed = base64.b64decode(value, validate=True)', 'print(packed[:3].hex(), len(packed))', 'print(repr(gzip.decompress(packed)))'].join('\n'),
     ko: {
-      title: 'H4sI로 시작하는 Base64에서 gzip을 풀어 원문 읽기',
+      title: 'H4sI로 시작하는 Base64 디코딩: gzip 압축 해제하고 원문 읽기',
       summary: 'Base64를 한 번 풀었는데 텍스트가 깨진다면 압축 데이터일 수 있습니다. 23바이트짜리 gzip 예제로 원문 OK와 마지막 줄바꿈을 복원합니다.',
       sections: [
         ['생성 순서의 역순으로 읽으세요', '이 예제는 원문을 UTF-8로 저장하고 gzip으로 압축한 뒤 Base64로 바꾼 값입니다. 복원할 때는 Base64 디코딩, gzip 해제, 문자 해석 순서입니다. 첫 단계에서 문자 인코딩을 여러 번 바꿔도 압축된 내용은 읽을 수 없습니다.'],
@@ -104,7 +104,7 @@ module.exports = [
       ],
     },
     en: {
-      title: 'Decode a Base64 string starting with H4sI and decompress gzip',
+      title: 'Base64 Starting with H4sI: Decode and Decompress Gzip Data',
       summary: 'A successful Base64 decode can produce compressed data. Follow a 23-byte gzip member all the way back to the text OK and its final newline.',
       sections: [
         ['Reverse the operations in order', 'This sample started as UTF-8 text, was compressed with gzip, then encoded in Base64. Restore the bytes, decompress them and only then read the text. Switching character encodings while the payload is still compressed will not reveal the message.'],

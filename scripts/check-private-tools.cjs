@@ -60,6 +60,11 @@ function checkPrivateTools(directory = output) {
     }
     const policy = new URL('privacy.html', origin + route).pathname;
     assert(html.includes('href="' + policy + '"'), privateRoute + ' privacy policy');
+    const siteNavigation = html.match(/<nav class="site-navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    const home = new URL('./', origin + route).pathname;
+    assert(siteNavigation, privateRoute + ' site navigation');
+    assert.deepEqual([...siteNavigation.matchAll(/href="([^"]+)"/g)].map(([, href]) => href),
+      ['/private' + home, '/private' + home + 'encode.html', home + 'guides.html'], privateRoute + ' navigation destinations');
     for (const [, tag, attributes] of html.matchAll(/<(script|img|link|a)\b([^>]*)>/g)) {
       const reference = attributes.match(/\s(?:src|href)="([^"]+)"/)?.[1];
       if (!reference) continue;

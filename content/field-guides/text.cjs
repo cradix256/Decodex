@@ -4,7 +4,7 @@ module.exports = [
     // Each row names an input and gives its bytes; the renderer also displays its Base64.
     bytes: [['OK', '4f4b'], ['OK + LF', '4f4b0a'], ['OK + CRLF', '4f4b0d0a']],
     ko: {
-      title: '터미널과 웹의 Base64 결과가 다르면 LF와 CRLF를 확인하세요',
+      title: 'echo base64 결과가 웹 인코더와 다른 이유: LF·CRLF 줄바꿈 차이',
       summary: '화면에는 똑같이 OK가 보이는데 끝 문자가 달라진다면 마지막 바이트를 확인하세요. 줄바꿈 없음, LF, CRLF 세 경우를 비교합니다.',
       sections: [
         ['결과를 양쪽에서 다시 풀어 보세요', '터미널에서 echo OK를 실행하면 보통 OK 뒤에 줄바꿈이 붙습니다. 웹 입력창에 직접 친 OK에는 그 바이트가 없습니다. 두 결과를 복원해 길이부터 비교하면 입력 차이와 인코더 설정 문제를 구분할 수 있습니다.'],
@@ -13,7 +13,7 @@ module.exports = [
       ],
     },
     en: {
-      title: 'Why Base64 output differs between echo and a web encoder',
+      title: 'Why echo | base64 Differs from Web Encoders: Trailing LF and CRLF',
       summary: 'Trace the difference to the final byte. Compare OK with no newline, a Unix LF and a Windows CRLF, then reproduce the exact input in a shell.',
       sections: [
         ['Decode both results before changing settings', 'A typical echo OK command writes a newline after OK. Typing OK into a web text box usually supplies only the two letters. Decode both outputs and compare the byte counts to distinguish a different input from a different encoding setting.'],
@@ -26,7 +26,7 @@ module.exports = [
     slug: 'utf8-bom-base64', tool: 'fileDecode', refs: ['unicodeBOM', 'pythonBOM'], related: ['utf16-byte-order', 'file-round-trip-checksum'],
     bytes: [['id', '6964'], ['BOM + id', 'efbbbf6964']],
     ko: {
-      title: 'Base64가 77u/로 시작하면 CSV 첫 열에 BOM이 있을까?',
+      title: '77u/로 시작하는 Base64: UTF-8 BOM(EF BB BF)과 CSV 첫 열 오류 해결',
       summary: 'CSV의 첫 열 이름이 id처럼 보이는데 조회가 실패할 때가 있습니다. EF BB BF 세 바이트가 어디에 붙었는지 확인해 보세요.',
       sections: [
         ['첫 번째 열만 조회에 실패하는 경우', '어떤 프로그램은 파일 맨 앞의 UTF-8 BOM을 읽고 건너뜁니다. 다른 프로그램은 이를 U+FEFF 문자로 남깁니다. 후자의 경우 열 이름이 눈으로 보기에 id여도 문자열 길이가 한 글자 더 길어서 id로 조회할 수 없습니다.'],
@@ -35,7 +35,7 @@ module.exports = [
       ],
     },
     en: {
-      title: 'Why a Base64 CSV starts with 77u/ and its first column looks wrong',
+      title: 'Base64 Starting with 77u/: Fix UTF-8 BOM (EF BB BF) in CSV Headers',
       summary: 'A UTF-8 byte order mark can become an invisible character in the first column name. Compare a two-byte header with its five-byte counterpart.',
       sections: [
         ['Look at the first column name', 'Some readers consume a UTF-8 BOM at the start of a file. Others leave a leading U+FEFF in the decoded string. In the latter case, a column can display as id while a lookup for the two-character string id fails.'],

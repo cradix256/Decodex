@@ -1,8 +1,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const { output, origin, settingsPage, sitemapRoutes, pageFile, publisherId, fingerprint, checksum } = require('./site-release.cjs');
+const { output, origin, settingsPage, noindexRoutes, sitemapRoutes, pageFile, publisherId, fingerprint, checksum } = require('./site-release.cjs');
 const fieldGuides = require('../content/field-guides/catalog.cjs');
+const { toolRoutes, languages: toolLanguages } = require('./build-specialized-tools.cjs');
 
 const routes = sitemapRoutes(output);
 const publisher = publisherId(output);
@@ -63,6 +64,16 @@ function checkBuild() {
     equivalents.set('x-default', equivalents.get('en'));
     for (const lang of fieldGuides.languages) guideAlternates.set(fieldGuides.articlePath(lang, slug), equivalents);
   }
+  for (const file of ['base64-korean.html', ...toolRoutes]) {
+    const equivalents = new Map(toolLanguages.map(lang => [lang, origin + (lang === 'en' ? '/' : '/ko/') + file]));
+    equivalents.set('x-default', equivalents.get('en'));
+    for (const lang of toolLanguages) guideAlternates.set((lang === 'en' ? '/' : '/ko/') + file, equivalents);
+  }
+  for (const route of noindexRoutes) {
+    const html = read(pageFile(route));
+    assert.match(html, /<meta name="robots" content="noindex, follow">/, route + ' noindex directive');
+    assert.doesNotMatch(html, /adsbygoogle\.js/, route + ' no advertising on noindex page');
+  }
   const redirects = new Set(read('_redirects').trim().split('\n'));
   const headers = read('_headers');
   assert.match(headers, /X-Content-Type-Options:\s*nosniff/);
@@ -81,7 +92,9 @@ function checkBuild() {
     assert.match(html, /<meta name="description" content="[^"]+"/, route);
     assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, route);
     if (route.endsWith('.html')) {
-      assert(redirects.has(`${route} ${route.slice(0, -5)} 200`), 'Missing Pages route ' + route);
+      const alias = route.slice(0, -5);
+      assert(redirects.has(`${route} ${alias} 200`), 'Missing Pages route ' + route);
+      assert(redirects.has(`${alias} ${route} 301`), 'Missing canonical redirect for ' + alias);
     }
     const alternates = Array.from(html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g));
     const languages = new Map(alternates.map(([, lang, href]) => [lang, href]));
@@ -141,6 +154,14 @@ async function fetchPublic(route, ...statuses) {
   return response;
 }
 
+function checkPublicPage(route, response, body) {
+  assert.match(response.headers.get('content-type') || '', /^text\/html\b/i, route + ' live HTML content type');
+  assert.equal(canonical(body), origin + route, route + ' live canonical');
+  assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /\bnoindex\b/i, route + ' live robots header');
+  assert.doesNotMatch(body, /<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i,
+    route + ' live robots directive');
+}
+
 async function checkProduction() {
   checkIntegrity();
   const paths = ['/', '/encode.html', '/ko/', '/ko/encode.html', '/privacy.html', '/ko/privacy.html',
@@ -156,28 +177,37 @@ async function checkProduction() {
       assert.equal(response.headers.get('cross-origin-opener-policy'), 'same-origin', route + ' live opener policy');
       assert.equal(response.headers.get('referrer-policy'), 'no-referrer', route + ' live referrer policy');
     } else if (route.endsWith('/') || route.endsWith('.html')) {
-      assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /\bnoindex\b/i, route + ' live robots header');
       assert.match(response.headers.get('content-security-policy') || '', /frame-ancestors 'self'/, route + ' live frame policy');
       assert.match(response.headers.get('permissions-policy') || '', /camera=\(\)/, route + ' live permissions');
       assert.match(response.headers.get('x-content-type-options') || '', /\bnosniff\b/i, route + ' live MIME policy');
     }
-    return [route, await response.text()];
+    const body = await response.text();
+    if (routes.includes(route)) checkPublicPage(route, response, body);
+    return [route, body];
   })));
   const manifest = JSON.parse(live.get('/release.json'));
   assert.equal(manifest.fingerprint, release.fingerprint, 'The operational release differs from local dist.');
   assert.deepEqual(manifest.files, release.files, 'The operational file manifest differs from local dist.');
   for (const route of paths.filter(route => !route.startsWith('/private/') && (route.endsWith('/') || route.endsWith('.html')))) {
     const body = live.get(route);
-    assert.equal(canonical(body), origin + route, route + ' live canonical');
     assert.equal(advertises(body), !route.endsWith('/privacy.html'), route + ' live AdSense');
   }
   assert.equal(live.get('/ads.txt').trim(), read('ads.txt').trim(), 'Live ads.txt');
   assert.equal(live.get('/sitemap.xml').trim(), read('sitemap.xml').trim(), 'Live sitemap');
   assert.match(live.get('/robots.txt'), /^Sitemap: https:\/\/decodex\.fyi\/sitemap\.xml$/m);
+  const remainingPages = routes.filter(route => !live.has(route));
+  for (let offset = 0; offset < remainingPages.length; offset += 6) {
+    await Promise.all(remainingPages.slice(offset, offset + 6).map(async route => {
+      const response = await fetchPublic(route);
+      checkPublicPage(route, response, await response.text());
+    }));
+  }
+  console.log(`PASS ${routes.length} live sitemap pages return HTML with the expected canonical and no indexing blocks.`);
   for (const route of ['/encode.html', '/ko/encode.html']) {
-    const alias = await fetchPublic(route.slice(0, -5), 200, 301, 308);
-    if (alias.status === 200) assert.equal(canonical(await alias.text()), origin + route);
-    else assert.equal(new URL(alias.headers.get('location'), origin).href, origin + route);
+    const query = '?example=unicode';
+    const alias = route.slice(0, -5) + query;
+    const response = await fetchPublic(alias, 301);
+    assert.equal(new URL(response.headers.get('location'), origin).href, origin + route + query, alias + ' canonical redirect');
   }
   const preset = await fetchPublic('/encode.html?example=unicode');
   assert.equal(canonical(await preset.text()), origin + '/encode.html');

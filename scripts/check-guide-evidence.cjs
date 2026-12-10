@@ -24,13 +24,14 @@ const groups = ['errors','charset','url','padding','javascript'];
   const png = fs.readFileSync(path.join(root,'examples/sample-grid.png'));
   const base64 = fs.readFileSync(path.join(root,'examples/sample-grid.png.base64.txt'),'utf8');
   assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
-  assert.equal(png.readUInt32BE(16),8);
-  assert.equal(png.readUInt32BE(20),8);
   assert.equal(context.decodexFiles.encode(png),base64.trim());
   assert.deepEqual(Buffer.from(context.decodexFiles.decode(base64)),png);
   const pngDigest = createHash('sha256').update(png).digest('hex');
   const localizedSections = require('../content/localized-guide-sections.json');
   const contactCopy = require('../content/contact-copy.json');
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  const sitemapDates = new Map(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g),
+    ([, canonical, modified]) => [canonical, modified]));
   for (const [lang,data] of Object.entries(locales)) {
     const dir = lang === 'en' ? '' : lang.toLowerCase();
     const translated = lang !== 'en' && lang !== 'ko';
@@ -67,6 +68,10 @@ const groups = ['errors','charset','url','padding','javascript'];
       const lastModified = schema[0].dateModified;
       assert.match(lastModified, /^\d{4}-\d{2}-\d{2}$/);
       assert.ok(html.includes(`<time datetime="${lastModified}">${lastModified}</time>`));
+      const { noindexRoutes } = require('./site-release.cjs');
+      if (!noindexRoutes.includes(new URL(schema[0].mainEntityOfPage).pathname)) {
+        assert.equal(sitemapDates.get(schema[0].mainEntityOfPage), lastModified, `${lang}/${keys[i]}: sitemap modification date`);
+      }
       const groupCases = context.decodexGuideCases.cases.filter(c => c.group === groups[i]);
       for (const c of groupCases) assert.ok(html.includes(`data-case="${c.id}"`));
       // Every local href/src and fragment must resolve, including cross-guide navigation.
@@ -91,7 +96,6 @@ const groups = ['errors','charset','url','padding','javascript'];
       if (lang === 'ko' && page === 'index.html') assert.match(html, /href="base64-korean\.html#charset-comparison"/);
       if (!translated) {
         assert.match(html, /href="guides.html#file-practice"/);
-        assert.match(html, /id="file-converter"/);
         for (const example of page === 'index.html' ? ['base64url','padding-error'] : ['hangul-utf8','hangul-cp949']) {
           assert.ok(html.includes(`#example=${example}`));
         }

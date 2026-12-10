@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert Base64 or a data:image URL back into a PNG, JPEG, WebP, GIF, or SVG image in your browser. Inspect dimensions, format, and download instantly.">
+  <title>Base64 to Image Decoder &amp; Preview Online | Decodex</title>
+  <link rel="canonical" href="https://decodex.fyi/base64-to-image.html">
+  <link rel="alternate" hreflang="en" href="https://decodex.fyi/base64-to-image.html">
+  <link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/base64-to-image.html">
+  <link rel="alternate" hreflang="x-default" href="https://decodex.fyi/base64-to-image.html">
+  <link rel="icon" href="https://decodex.fyi/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+  <link rel="icon" type="image/png" href="https://decodex.fyi/decodexFavicon.png" sizes="96x96">
+  <meta name="color-scheme" content="light dark">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/tools.css">
+  <script src="/language.js" defer></script>
+  <script src="/image-tool.js" defer></script>
+  <script src="/analytics-preferences.js" data-google-analytics></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 to Image Decoder","url":"https://decodex.fyi/base64-to-image.html","description":"Convert Base64 or a data:image URL back into a PNG, JPEG, WebP, GIF, or SVG image in your browser. Inspect dimensions, format, and download instantly.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/"},{"@type":"ListItem","position":2,"name":"Base64 to Image","item":"https://decodex.fyi/base64-to-image.html"}]}]</script>
+<script id="seo-structured-data" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my Base64 images uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All Base64 decoding and image rendering happen locally inside your browser using Blob URLs. Your image data never leaves your device."}},{"@type":"Question","name":"Does it work with or without the data:image/png;base64, prefix?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can paste either a full Data URL or a raw Base64 payload; the tool automatically strips the prefix and detects the real image format from the decoded bytes."}},{"@type":"Question","name":"Why does my Base64 string decode without showing an image?","acceptedAnswer":{"@type":"Answer","text":"If the decoded bytes do not start with a valid image signature, the payload may be truncated, double-encoded, gzip-compressed (starting with H4sI), or a non-image file such as a PDF. Use the general file decoder for non-image files."}}]}</script>
+<meta property="og:title" content="Base64 to Image Decoder &amp; Preview Online | Decodex">
+<meta property="og:description" content="Convert Base64 or a data:image URL back into a PNG, JPEG, WebP, GIF, or SVG image in your browser. Inspect dimensions, format, and download instantly.">
+<meta property="og:url" content="https://decodex.fyi/base64-to-image.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head>
+<body data-lang="en" data-tool="base64-to-image">
+  <header class="header">
+    <a class="brand" href="/"><img src="/decodexLogo.webp" alt="Decodex home" width="480" height="160"></a>
+    <nav class="site-navigation" aria-label="Main navigation"><a href="/">Decode</a><a href="/encode.html">Encode</a><a href="/guides.html">Guides</a></nav>
+    <div class="header-tools">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Dark mode</span></button>
+      <nav class="language-switch" aria-label="Language"><details class="language-menu"><summary>🌐 English</summary><div class="language-options"><a href="/base64-to-image.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/ko/base64-to-image.html" lang="ko" hreflang="ko">한국어</a></div></details></nav>
+    </div>
+  </header>
+  <main class="tool-page">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/">Decodex</a> → <span>Base64 to Image</span></nav>
+    <section class="intro">
+      <p class="eyebrow">FREE ONLINE BASE64 IMAGE TOOL</p>
+      <h1>Base64 to Image Decoder</h1>
+      <p class="description">Convert Base64 or a data:image URL back into a PNG, JPEG, WebP, GIF, or SVG image in your browser. Inspect dimensions, format, and download instantly.</p>
+    </section>
+    <nav class="tool-tabs" aria-label="Specialized tools"><a href="/">Base64 Decode</a><a href="/encode.html">Base64 Encode</a><a href="/base64-to-image.html" aria-current="page">Base64 to Image</a><a href="/image-to-base64.html">Image to Base64</a><a href="/jwt-decoder.html">JWT Decoder</a></nav>
+    <div class="tool-grid">
+  <section class="tool-panel" aria-labelledby="b64-img-in-label">
+    <div class="tool-panel-header">
+      <label id="b64-img-in-label" for="b64-image-input">Base64 or Data URL input</label>
+      <div class="tool-button-row">
+        <button type="button" id="sample-image-btn" class="tool-secondary-btn">Try sample PNG</button>
+        <button type="button" id="clear-image-btn" class="tool-secondary-btn">Clear</button>
+      </div>
+    </div>
+    <textarea id="b64-image-input" class="tool-textarea" placeholder="Paste Base64 (e.g. iVBORw0KGgo...) or data:image/png;base64,..." spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <p id="tool-status" class="tool-status" role="status" aria-live="polite"></p>
+  </section>
+  <section class="tool-panel" aria-labelledby="b64-img-out-label">
+    <div class="tool-panel-header">
+      <h2 id="b64-img-out-label">Decoded image preview</h2>
+      <a id="download-image-btn" class="primary-button" hidden>Download image ↓</a>
+    </div>
+    <div class="image-preview-box">
+      <img id="image-preview" alt="Decoded image preview" hidden>
+      <p id="image-preview-empty" class="image-preview-empty">Your decoded image preview will appear here.</p>
+    </div>
+    <div id="image-meta" class="tool-meta" aria-live="polite"></div>
+  </section>
+</div>
+<section class="tool-guide">
+  <h2>How Base64 to Image decoding works</h2>
+  <p>Paste either a raw Base64 string (such as <code>iVBORw0KGgo...</code> for PNG or <code>/9j/4AAQ...</code> for JPEG) or a complete <code>data:image/...;base64,...</code> Data URL. Decodex strips whitespace and surrounding quotes, decodes the bytes locally in your browser, and inspects the file magic bytes to detect PNG, JPEG, GIF, WebP, BMP, ICO, AVIF, or SVG automatically.</p>
+  <h2>Common Base64 image prefixes</h2>
+  <ul>
+    <li><code>iVBORw0KGgo</code> — PNG image (<code>89 50 4E 47</code>)</li>
+    <li><code>/9j/</code> — JPEG image (<code>FF D8 FF</code>)</li>
+    <li><code>R0lGOD</code> — GIF image (<code>GIF87a</code> / <code>GIF89a</code>)</li>
+    <li><code>UklGR</code> — WebP image (<code>RIFF...WEBP</code>)</li>
+    <li><code>PHN2Zy</code> — SVG vector image (<code>&lt;svg</code>)</li>
+  </ul>
+  <h2>Frequently asked questions</h2>
+  <details><summary>Are my Base64 images uploaded to a server?</summary><p>No. All Base64 decoding and image rendering happen locally inside your browser using Blob URLs. Your image data never leaves your device.</p></details>
+  <details><summary>Does it work with or without the data:image/png;base64, prefix?</summary><p>Yes. You can paste either a full Data URL or a raw Base64 payload; the tool automatically strips the prefix and detects the real image format from the decoded bytes.</p></details>
+  <details><summary>Why does my Base64 string decode without showing an image?</summary><p>If the decoded bytes do not start with a valid image signature, the payload may be truncated, double-encoded, gzip-compressed (starting with H4sI), or a non-image file such as a PDF. Use the <a href="/#file-converter">general file decoder</a> for non-image files.</p></details>
+  <p>Related guides: <a href="/articles/data-url-to-base64.html">Extract Base64 from a data URL</a> · <a href="/articles/base64-png-signature.html">Check PNG signature (iVBORw0KGgo)</a> · <a href="/image-to-base64.html">Convert Image to Base64 →</a></p>
+</section>
+<section class="other-tools" aria-labelledby="other-tools-title">
+  <div>
+    <h2 id="other-tools-title">More online tools</h2>
+    <p>Convert images, test your keyboard, and use other handy tools in your browser.</p>
+  </div>
+  <a class="other-tools-link" href="https://altomono.com/">Explore Altomono tools <span aria-hidden="true">↗</span></a>
+</section>
+</main>
+  <footer><span>© Decodex</span><nav class="footer-links" aria-label="Site information"><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav></footer>
+</body>
+</html>

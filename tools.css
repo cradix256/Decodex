@@ -1,0 +1,297 @@
+/* Shared layout and components for specialized Decodex tools (Image & JWT). */
+.tool-page {
+  max-width: 1180px;
+  margin: auto;
+  padding: 28px 32px 64px;
+}
+.tool-breadcrumb {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tool-breadcrumb a {
+  text-decoration: none;
+}
+.tool-breadcrumb a:hover {
+  text-decoration: underline;
+}
+.tool-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 20px;
+}
+.tool-tabs a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  background: var(--surface);
+  color: var(--secondary);
+}
+.tool-tabs a:hover {
+  background: var(--mode-hover);
+  color: var(--mode-hover-text);
+  border-color: var(--card-hover-border);
+}
+.tool-tabs a[aria-current="page"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.tool-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.tool-panel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 18px;
+}
+.tool-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.tool-panel-header h2,
+.tool-panel-header label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.tool-textarea {
+  width: 100%;
+  min-height: 220px;
+  padding: 12px 14px;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--output);
+  color: var(--input-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.tool-textarea.compact {
+  min-height: 110px;
+}
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.tool-button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tool-secondary-btn {
+  padding: 7px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--secondary-button);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.tool-secondary-btn:hover:not(:disabled) {
+  background: var(--soft-hover);
+}
+.tool-secondary-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.tool-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.tool-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+}
+.tool-badge.ok {
+  background: #e3f5eb;
+  color: #0e5a3b;
+}
+.tool-badge.warn {
+  background: #fdecec;
+  color: #9e2a2a;
+}
+.image-preview-box {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--output);
+  background-image:
+    linear-gradient(45deg, rgba(128, 128, 128, 0.1) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(128, 128, 128, 0.1) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(128, 128, 128, 0.1) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(128, 128, 128, 0.1) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  overflow: hidden;
+}
+.image-preview-box img {
+  max-width: 100%;
+  max-height: 360px;
+  height: auto;
+  image-rendering: auto;
+  border-radius: 4px;
+}
+.image-preview-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+.tool-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 150px;
+  padding: 20px;
+  border: 2px dashed var(--control-border);
+  border-radius: 10px;
+  background: var(--output);
+  text-align: center;
+  cursor: pointer;
+}
+.tool-dropzone.dragging,
+.tool-dropzone:hover {
+  border-color: var(--green);
+  background: var(--soft);
+}
+.tool-dropzone strong {
+  font-size: 15px;
+  color: var(--text);
+}
+.tool-dropzone span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.tool-output-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tool-output-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  background: var(--surface);
+}
+.tool-code-block {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--output);
+  color: var(--input-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.jwt-claims-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 10px;
+}
+.jwt-claims-table th,
+.jwt-claims-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.jwt-claims-table th {
+  width: 120px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.tool-notice {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--callout);
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.tool-status {
+  min-height: 20px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.tool-status.error {
+  color: var(--error);
+}
+.tool-guide {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  max-width: 860px;
+}
+.tool-guide h2 {
+  margin: 24px 0 10px;
+  font-size: 20px;
+}
+.tool-guide p,
+.tool-guide li {
+  color: var(--prose);
+  line-height: 1.7;
+}
+.tool-guide details {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.tool-guide details:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+.tool-guide summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+}
+@media (max-width: 840px) {
+  .tool-page {
+    padding: 20px 18px 48px;
+  }
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+}

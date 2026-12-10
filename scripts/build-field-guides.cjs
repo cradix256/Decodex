@@ -9,6 +9,7 @@ const labels = {
     topics: 'Browse by topic', basics: 'Base64 fundamentals and common errors', related: 'Related guides', sources: 'References',
     input: 'Input', hex: 'Bytes in hexadecimal', compare: 'Input bytes and Base64 output',
     png: 'Download the original PNG', encodedPng: 'Download its Base64 text',
+    sampleAlt: '8 × 8 pixel sample with alternating light and dark green squares',
     encode: 'Open the text encoder', decode: 'Open the text decoder', fileDecode: 'Open the file decoder', fileEncode: 'Open the file encoder',
   },
   ko: {
@@ -16,6 +17,7 @@ const labels = {
     topics: '주제별로 찾기', basics: 'Base64 기초와 자주 발생하는 오류', related: '함께 읽을 글', sources: '참고 자료',
     input: '입력', hex: '바이트(16진수)', compare: '입력 바이트와 Base64 결과',
     png: '원본 PNG 다운로드', encodedPng: '같은 PNG의 Base64 텍스트 다운로드',
+    sampleAlt: '밝은 초록색과 짙은 초록색이 번갈아 나오는 8 × 8픽셀 격자 샘플',
     encode: '텍스트 인코더 열기', decode: '텍스트 디코더 열기', fileDecode: '파일 디코더 열기', fileEncode: '파일 인코더 열기',
   },
 };
@@ -23,6 +25,10 @@ const toolPaths = {encode: 'encode.html#converter', decode: '#converter', fileDe
 const articlesBySlug = new Map(articles.map(article => [article.slug, article]));
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const link = (href, label) => `<a href="${esc(href)}">${esc(label)}</a>`;
+
+function renderSamplePreview(lang) {
+  return `<img class="sample-preview" src="/examples/sample-grid.png" alt="${esc(labels[lang].sampleAlt)}" width="8" height="8" loading="lazy" decoding="async">`;
+}
 
 function renderExample(article, ui) {
   if (!article.bytes) return `<pre class="article-code"><code>${esc(article.example)}</code></pre>`;
@@ -58,7 +64,7 @@ function renderArticle(article, lang, hubHtml) {
     .replace(/(<div class="language-options">)[\s\S]*?(<\/div>)/, (_, open, close) => open + langLinks + close);
   const footer = hubHtml.match(/<footer\b[\s\S]*?<\/footer>/)[0].replace(' aria-current="page"', '')
     .replace(/href="([\w-]+\.html)"/g, (_, file) => `href="${prefix + file}"`);
-  const samples = article.sampleFiles ? `<p><a href="/examples/sample-grid.png" download>${ui.png}</a> · <a href="/examples/sample-grid.png.base64.txt" download>${ui.encodedPng}</a></p>` : '';
+  const samples = article.sampleFiles ? `${renderSamplePreview(lang)}<p><a href="/examples/sample-grid.png" download>${ui.png}</a> · <a href="/examples/sample-grid.png.base64.txt" download>${ui.encodedPng}</a></p>` : '';
   const sections = copy.sections.map(([heading, paragraph], index) =>
     `<section><h2>${esc(heading)}</h2><p>${esc(paragraph)}</p>${index === 1 ? renderExample(article, ui) + samples : ''}</section>`);
   const related = article.related.map(slug => link(articlePath(lang, slug), articlesBySlug.get(slug)[lang].title));
@@ -127,4 +133,4 @@ function buildArticles() {
   console.log(`Generated ${articles.length} practical topics in ${languages.length} languages.`);
 }
 
-module.exports = {labels, renderDirectory, buildArticles};
+module.exports = {labels, renderDirectory, renderSamplePreview, buildArticles};

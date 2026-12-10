@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '..', 'function.js'), 'utf8');
 
-function setup(mode = 'decode', lang = 'ko') {
+function setup(mode = 'decode', lang = 'ko', timers = { setTimeout, clearTimeout }) {
   const nodes = {};
   const opened = [];
   const node = id => nodes[id] ??= {
@@ -22,7 +22,7 @@ function setup(mode = 'decode', lang = 'ko') {
   };
   const context = {
     window: { open: (...args) => opened.push(args) }, URL, TextEncoder, TextDecoder, Uint8Array, atob, btoa,
-    setTimeout, clearTimeout, CustomEvent, navigator: {},
+    ...timers, CustomEvent, navigator: {},
     MutationObserver: class { observe() {} disconnect() {} },
     document: {
       body: { dataset: { mode, lang } }, getElementById: node,
@@ -175,6 +175,44 @@ function setup(mode = 'decode', lang = 'ko') {
   const before = app.node('file-form').events.length;
   app.node('conversion-file').listeners.click();
   assert.equal(app.node('file-form').events.length, before, 'raw oversize goes to file mode without staging a huge string');
+
+  const analyticsTimers = new Map();
+  let timerId = 0;
+  const tracked = setup('encode', 'ko', {
+    setTimeout(callback) { analyticsTimers.set(++timerId, callback); return timerId; },
+    clearTimeout(id) { analyticsTimers.delete(id); }
+  });
+  const events = [];
+  tracked.context.gtag = (type, name, parameters) => events.push({ type, name, ...parameters });
+  tracked.context.navigator.clipboard = { writeText: async () => {} };
+  tracked.node('base64-format').value = 'base64url';
+  tracked.node('userInput').value = 'private input';
+  await vm.runInContext("convert('auto')", tracked.context);
+  tracked.node('userInput').value += ' with changes';
+  await vm.runInContext("convert('auto')", tracked.context);
+  assert.deepEqual(events.map(event => event.name), ['text_convert_start']);
+  await tracked.node('copy-button').listeners.click();
+  assert.deepEqual(events.map(event => event.name), ['text_convert_start', 'encode_success', 'result_copy']);
+  assert.equal(events[1].conversion_method, 'auto');
+  assert.equal(events[1].character_encoding, 'utf-8');
+  assert.equal(events[1].output_format, 'base64url');
+  assert.equal(events[1].ui_language, 'ko');
+  const result = tracked.node('result');
+  result.selectionEnd = result.value.length;
+  result.listeners.copy({});
+  assert.equal(events.at(-1).name, 'result_copy');
+  assert.equal(analyticsTimers.size, 0, 'Copy clears the pending conversion event');
+
+  tracked.node('charset-select').value = 'unapproved-value';
+  await tracked.convert();
+  assert.equal(events.at(-1).name, 'encode_error');
+  assert.equal(events.at(-1).error_type, 'encoder_unavailable');
+  assert.equal(events.at(-1).character_encoding, undefined);
+  assert.doesNotMatch(JSON.stringify(events), /private input|unapproved-value/);
+  tracked.context.window['ga-disable-G-XVJFGV14XL'] = true;
+  const measured = events.length;
+  await tracked.convert();
+  assert.equal(events.length, measured);
 
   for (const lang of Object.keys(require('../content/text-converter.json'))) {
     const directory = lang === 'en' ? '' : lang.toLowerCase();

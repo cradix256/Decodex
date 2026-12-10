@@ -89,6 +89,11 @@ let autoConvert = Boolean(autoConvertButton);
 let autoConvertTimer;
 let composing = false;
 let analyticsTimer;
+let pendingAnalytics;
+let autoAttemptStarted = false;
+const analyticsEncodings = new Set(['utf-8', 'ascii', 'iso-8859-1',
+  ...(window.decodexCharsets?.common ?? []).map(([id]) => id),
+  ...(window.decodexCharsets?.other ?? []).map(([id]) => id)]);
 
 // Only fixed categories are sent: never text, results, lengths, or error messages.
 function trackUsage(eventName, parameters = {}) {
@@ -105,20 +110,38 @@ function trackUsage(eventName, parameters = {}) {
 }
 function cancelAnalytics() {
   clearTimeout(analyticsTimer);
+  pendingAnalytics = undefined;
 }
-function trackConversion(outcome, trigger, errorType) {
+function flushAnalytics() {
+  const report = pendingAnalytics;
+  cancelAnalytics();
+  report?.();
+}
+function textAnalyticsParameters(trigger, encoding, format) {
+  const parameters = { conversion_method: trigger };
+  if (analyticsEncodings.has(encoding)) parameters.character_encoding = encoding;
+  if (mode === 'encode') parameters.output_format = format;
+  return parameters;
+}
+function trackConversionStart(parameters) {
+  const isAuto = parameters.conversion_method === 'auto';
+  if (isAuto && autoAttemptStarted) return;
+  autoAttemptStarted = isAuto;
+  trackUsage('text_convert_start', parameters);
+}
+function trackConversion(outcome, parameters, errorType) {
   cancelAnalytics();
   if (typeof gtag !== 'function') return;
-  const version = copyVersion;
+  const isAuto = parameters.conversion_method === 'auto';
   const report = () => {
-    if (version !== copyVersion) return;
-    const parameters = { conversion_method: trigger };
-    if (errorType) parameters.error_type = errorType;
-    trackUsage(`${mode}_${outcome}`, parameters);
+    if (isAuto) autoAttemptStarted = false;
+    trackUsage(`${mode}_${outcome}`, errorType ? { ...parameters, error_type: errorType } : parameters);
   };
-  // Automatic conversions settle before being counted; manual attempts count immediately.
-  if (trigger === 'auto') analyticsTimer = setTimeout(report, 1500);
-  else report();
+  // Keep intermediate auto results out of the reports, unless the result is copied.
+  if (isAuto) {
+    pendingAnalytics = report;
+    analyticsTimer = setTimeout(flushAnalytics, 1500);
+  } else report();
 }
 function conversionError(code, text) {
   const error = new Error(t(text));
@@ -137,10 +160,18 @@ function scheduleAutoConvert() {
   resetResult();
   const text = sourceInput();
   if (text.length > RAW_INPUT_LIMIT) {
-    showConversionError(rawInputLimitError(), text);
+    const error = rawInputLimitError();
+    showConversionError(error, text);
+    if (autoConvert && !composing) {
+      const parameters = textAnalyticsParameters('auto', selectedEncoding(), selectedFormat());
+      trackConversionStart(parameters);
+      trackConversion('error', parameters, error.code);
+    }
     return;
   }
-  if (autoConvert && !composing && (mode === 'encode' ? text.length : text.trim().length)) {
+  const hasInput = mode === 'encode' ? text.length : text.trim().length;
+  if (!autoConvert || !hasInput) autoAttemptStarted = false;
+  if (autoConvert && !composing && hasInput) {
     autoConvertTimer = setTimeout(() => convert('auto'), 250);
   }
 }
@@ -308,12 +339,14 @@ async function convert(trigger = 'manual') {
   cancelAutoConvert();
   resetResult();
   const text = sourceInput();
-  if (!text) { message(mode === 'encode' ? t("Enter some text to get started.") : t("Paste a Base64 string to get started."), true); input.setAttribute('aria-invalid', 'true'); input.focus(); trackConversion('error', trigger, 'empty_input'); return; }
+  const encoding = selectedEncoding();
+  const format = selectedFormat();
+  const parameters = textAnalyticsParameters(trigger, encoding, format);
+  trackConversionStart(parameters);
+  if (!text) { message(mode === 'encode' ? t("Enter some text to get started.") : t("Paste a Base64 string to get started."), true); input.setAttribute('aria-invalid', 'true'); input.focus(); trackConversion('error', parameters, 'empty_input'); return; }
   try {
     if (text.length > RAW_INPUT_LIMIT) throw rawInputLimitError();
     const version = copyVersion;
-    const encoding = selectedEncoding();
-    const format = selectedFormat();
     if (mode === 'encode' && !['utf-8','ascii','iso-8859-1'].includes(encoding)) {
       // Bound input before loading a codec or allocating legacy output.
       if (new TextEncoder().encode(text).length > MAX_BYTES) throw conversionError('size_limit','Please use text smaller than 5 MB.');
@@ -329,9 +362,9 @@ async function convert(trigger = 'manual') {
     output.value = resultText;
     syncCopyButton();
     message(mode === 'encode' ? t("Encoded successfully. Your result is ready to copy.") : t("Decoded successfully. Your result is ready to copy."));
-    trackConversion('success', trigger);
+    trackConversion('success', parameters);
   } catch (error) {
-    trackConversion('error', trigger, ['empty_input', 'size_limit', 'raw_input_limit', 'invalid_base64', 'invalid_utf8', 'invalid_encoding', 'unrepresentable_text', 'encoder_unavailable'].includes(error.code) ? error.code : 'conversion_failed');
+    trackConversion('error', parameters, ['empty_input', 'size_limit', 'raw_input_limit', 'invalid_base64', 'invalid_utf8', 'invalid_encoding', 'unrepresentable_text', 'encoder_unavailable'].includes(error.code) ? error.code : 'conversion_failed');
     showConversionError(error, text);
   }
 }
@@ -382,11 +415,12 @@ if (autoConvertButton) {
       : t("Auto convert is off. Click the conversion button below to convert your input.");
     cancelAutoConvert();
     cancelAnalytics();
+    autoAttemptStarted = false;
     if (autoConvert) scheduleAutoConvert();
   });
 }
 input.addEventListener('keydown', event => { if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); convert(); } });
-document.getElementById('clear-button').addEventListener('click', () => { setSourceInput(''); cancelAutoConvert(); resetResult(); input.focus(); });
+document.getElementById('clear-button').addEventListener('click', () => { setSourceInput(''); cancelAutoConvert(); resetResult(); autoAttemptStarted = false; input.focus(); });
 document.getElementById('example-button').addEventListener('click', async () => {
   const encoding = selectedEncoding();
   const samples = {'euc-kr':'안녕하세요','shift_jis':'こんにちは','euc-jp':'こんにちは',gbk:'你好',gb18030:'你好',big5:'你好','windows-1251':'Привет','koi8-r':'Привет','koi8-u':'Привет',ibm866:'Привет','windows-1252':'Café','iso-8859-1':'Café'};
@@ -409,6 +443,7 @@ copyButton.addEventListener('click', async () => {
   const version = copyVersion;
   const text = resultText;
   if (!text) return;
+  flushAnalytics();
   try {
     await navigator.clipboard.writeText(text);
     trackUsage('result_copy');
@@ -420,9 +455,13 @@ copyButton.addEventListener('click', async () => {
   }
 });
 output.addEventListener('copy', event => {
-  if (resultText === output.value || output.selectionStart !== 0 || output.selectionEnd !== output.value.length || !event.clipboardData) return;
-  event.clipboardData.setData('text/plain', resultText);
-  event.preventDefault();
+  if (!resultText || output.selectionStart !== 0 || output.selectionEnd !== output.value.length) return;
+  if (resultText !== output.value && event.clipboardData) {
+    event.clipboardData.setData('text/plain', resultText);
+    event.preventDefault();
+  }
+  flushAnalytics();
+  trackUsage('result_copy');
 });
 syncCopyButton();
 
@@ -432,7 +471,8 @@ if (window.location && typeof URLSearchParams !== 'undefined') {
     ? {
       unicode: { value: '안녕하세요 😀' },
       'hangul-utf8': { value: '한글', encoding: 'utf-8' },
-      'hangul-cp949': { value: '한글', encoding: 'euc-kr' }
+      'hangul-cp949': { value: '한글', encoding: 'euc-kr' },
+      'emoji-base64url': { value: '😀', encoding: 'utf-8', format: 'base64url' }
     }
     : {
       base64url: { value: '8J-YgA' },
@@ -440,7 +480,11 @@ if (window.location && typeof URLSearchParams !== 'undefined') {
       'padding-error': { value: 'Zg=' },
       unicode: { value: '7JWI64WV7ZWY7IS47JqUIPCfmIA=' },
       'hangul-utf8': { value: '7ZWc6riA', encoding: 'utf-8' },
-      'hangul-cp949': { value: 'x9Gx2w==', encoding: 'euc-kr' }
+      'hangul-cp949': { value: 'x9Gx2w==', encoding: 'euc-kr' },
+      'chinese-utf8': { value: '5L2g5aW9', encoding: 'utf-8' },
+      'chinese-gb18030': { value: 'xOO6ww==', encoding: 'gb18030' },
+      'ola-utf8': { value: 'T2zDoQ==', encoding: 'utf-8' },
+      'ola-windows1252': { value: 'T2zh', encoding: 'windows-1252' }
     };
   function showExample(fromFragment) {
     const preset = fromFragment
@@ -452,6 +496,7 @@ if (window.location && typeof URLSearchParams !== 'undefined') {
       charsetSelect.value = example.encoding;
       updateCharsetCaption();
     }
+    if (example.format && formatSelect) formatSelect.value = example.format;
     setSourceInput(example.value);
     scheduleAutoConvert();
     if (fromFragment) document.getElementById('converter').scrollIntoView?.();

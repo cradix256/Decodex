@@ -4,12 +4,14 @@ const root = path.resolve(__dirname, '..');
 const evidence = require('../content/guide-evidence.json');
 const localizedSections = require('../content/localized-guide-sections.json');
 const fieldGuides = require('./build-field-guides.cjs');
+const { writeSitemapDates } = require('./site-release.cjs');
 const { createHash } = require('node:crypto');
 const sandbox = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'guide-cases.js'), 'utf8'), sandbox);
 const fixtures = sandbox.decodexGuideCases.cases;
 const keys = ['base64-errors', 'base64-korean', 'base64url', 'base64-padding', 'javascript-base64'];
 const groups = ['errors', 'charset', 'url', 'padding', 'javascript'];
 const date = '2026-10-21';
+const guideDates = new Map();
 const helpLabels = {
  en: 'Usage & troubleshooting', ko: '사용 방법·오류 해결',
  es: 'Uso y solución de problemas', 'pt-br': 'Como usar e resolver problemas',
@@ -17,6 +19,18 @@ const helpLabels = {
  'zh-cn': '使用方法与问题排查', fr: 'Utilisation et dépannage',
  it: 'Uso e risoluzione dei problemi', nl: 'Gebruik en probleemoplossing',
  hi: 'उपयोग और समस्या निवारण', ru: 'Инструкции и устранение ошибок'
+};
+const troubleshootingLinks = {
+ es: ['Texto ilegible y UTF-8', 'Errores de relleno Base64', 'Base64 en JavaScript'],
+ 'pt-BR': ['Texto ilegível e UTF-8', 'Erros de preenchimento Base64', 'Base64 em JavaScript'],
+ de: ['Zeichenfehler und UTF-8', 'Base64-Padding-Fehler', 'Base64 in JavaScript'],
+ ja: ['文字化けとUTF-8', 'Base64のパディングエラー', 'JavaScriptのBase64変換'],
+ 'zh-CN': ['乱码与 UTF-8', 'Base64 填充错误', 'JavaScript Base64 转换'],
+ fr: ['Texte illisible et UTF-8', 'Erreurs de remplissage Base64', 'Base64 en JavaScript'],
+ it: ['Testo illeggibile e UTF-8', 'Errori di padding Base64', 'Base64 in JavaScript'],
+ nl: ['Onleesbare tekst en UTF-8', 'Base64-paddingfouten', 'Base64 in JavaScript'],
+ hi: ['बिगड़ा टेक्स्ट और UTF-8', 'Base64 पैडिंग की त्रुटियाँ', 'JavaScript में Base64'],
+ ru: ['Нечитаемый текст и UTF-8', 'Ошибки заполнения Base64', 'Base64 в JavaScript']
 };
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const directory = lang => lang === 'en' ? '' : lang.toLowerCase() + '/';
@@ -126,7 +140,9 @@ for (const [lang, data] of Object.entries(evidence)) {
   // Only the English and Korean articles use the five-section source layout.
   const keep = i === 2 ? [2,3,4] : i === 3 ? [0,2,4] : [0,1,4];
   const sections = i < 2 ? (extra[lang] || localizedSections[lang])[i] : extra[lang] ? existingSections.filter((_, n) => keep.includes(n)) : existingSections;
-  const modified = i < 2 && !extra[lang] ? '2026-11-23' : koreanCharsetGuide ? '2026-11-25' : i >= 2 && !extra[lang] ? '2026-11-17' : date;
+  const defaultModified = i < 2 && !extra[lang] ? '2026-11-23' : koreanCharsetGuide ? '2026-11-25' : i >= 2 && !extra[lang] ? '2026-11-17' : date;
+  const modified = articles[key]?.lastModified ?? defaultModified;
+  guideDates.set(url(lang,page), modified);
   const encoderLink = i === 1 && charsetLinks
    ? `<p><a href="encode.html">${esc(charsetLinks.encoder)}</a></p>`
    : '';
@@ -162,7 +178,7 @@ for (const [lang, data] of Object.entries(evidence)) {
  }
  // Turn the index into a problem-based directory, rather than repeated introductions.
  const exercise = practice[lang];
- const filePractice = exercise ? `<section id="file-practice"><h2>${esc(exercise.title)}</h2><ol><li>${esc(exercise.steps[0])} <a href="/examples/sample-grid.png" download>${esc(exercise.original)}</a> · <a href="encode.html#file-converter">${esc(exercise.encode)}</a></li><li>${esc(exercise.steps[1])} <a href="/examples/sample-grid.png.base64.txt" download>${esc(exercise.encoded)}</a> · <a href="./#file-converter">${esc(exercise.decode)}</a></li><li>${esc(exercise.steps[2])}<pre><code>${pngDigest}</code></pre></li></ol></section>` : '';
+ const filePractice = exercise ? `<section id="file-practice"><h2>${esc(exercise.title)}</h2>${fieldGuides.renderSamplePreview(lang)}<ol><li>${esc(exercise.steps[0])} <a href="/examples/sample-grid.png" download>${esc(exercise.original)}</a> · <a href="encode.html#file-converter">${esc(exercise.encode)}</a></li><li>${esc(exercise.steps[1])} <a href="/examples/sample-grid.png.base64.txt" download>${esc(exercise.encoded)}</a> · <a href="./#file-converter">${esc(exercise.decode)}</a></li><li>${esc(exercise.steps[2])}<pre><code>${pngDigest}</code></pre></li></ol></section>` : '';
  const hubMain = `<main class="info-page" data-guide-directory><section class="intro"><p class="eyebrow">DECODEX · BASE64</p><h1>${hubTitle}</h1><p class="description">${esc(directoryLabels?.intro || L[13])}</p></section><article class="info-content">${fieldGuides.renderDirectory(lang)}${resources('', directoryLabels ? 'guide-basics' : '', directoryLabels?.basics)}<h2>${esc(L[14])}</h2><p>${esc(data.method)}</p><p>${esc(data.limits)}</p><p><a href="./">Base64 → Text</a> · <a href="encode.html">Text → Base64</a></p></article></main>`;
  fs.writeFileSync(hubPath, hub.replace(/<main\b[\s\S]*?<\/main>/, hubMain.replace('</article>', filePractice + '</article>')).replace(/\s*<link rel="stylesheet" href="\/guide-lab\.css[^"]*">/g,''));
  for (const page of ['about.html','privacy.html','contact.html']) {
@@ -184,9 +200,15 @@ for (const [lang, data] of Object.entries(evidence)) {
   const demoLinks = page === 'encode.html'
    ? [['?example=hangul-utf8#converter', `${sample} · UTF-8`], ['?example=hangul-cp949#converter', `${sample} · CP949`]]
    : [[charsetGuide, exercise?.garbled], ['?example=base64url#converter', exercise?.url], ['?example=padding-error#converter', exercise?.padding]];
+  const localizedLinks = troubleshootingLinks[lang];
   const links = exercise
    ? [...demoLinks, ['guides.html#file-practice', exercise.title], ['guides.html', directoryLabels.hub]]
-   : [['guides.html', helpLabel]];
+   : [
+      ['base64-korean.html', localizedLinks[0]],
+      page === 'index.html' ? ['base64-padding.html', localizedLinks[1]] : ['javascript-base64.html', localizedLinks[2]],
+      ['base64url.html', 'Base64URL'],
+      ['guides.html', helpLabel]
+     ];
   const nav = `<nav class="guide-discovery" aria-label="${esc(exercise?.problems || helpLabel)}">${links.map(([href,label]) => `<a href="${href}">${esc(label)}</a>`).join('')}</nav>`;
   html = html.replace(/(<form id="converter"[\s\S]*?<\/form>)/, '$1' + nav);
   html = html.replace(/\s*<link rel="stylesheet" href="\/guide-lab\.css[^"]*">/g,'');
@@ -194,4 +216,5 @@ for (const [lang, data] of Object.entries(evidence)) {
   fs.writeFileSync(file,html);
  }
 }
-console.log('Editorial pass: 60 focused guides, 27 reproducible fixtures, 12 guide directories and 24 discovery links.');
+writeSitemapDates(guideDates);
+console.log('Editorial pass: 60 focused guides, 27 reproducible fixtures, 12 guide directories and 24 converter discovery menus.');

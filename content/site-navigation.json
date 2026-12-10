@@ -1,0 +1,14 @@
+{
+  "en": ["Main navigation", "Decodex home", "Decode", "Encode", "Guides"],
+  "ko": ["주 메뉴", "디코덱스 홈", "디코딩", "인코딩", "가이드"],
+  "es": ["Navegación principal", "Inicio de Decodex", "Decodificar", "Codificar", "Guías"],
+  "pt-BR": ["Navegação principal", "Página inicial do Decodex", "Decodificar", "Codificar", "Guias"],
+  "de": ["Hauptnavigation", "Decodex-Startseite", "Dekodieren", "Kodieren", "Anleitungen"],
+  "ja": ["メインナビゲーション", "Decodexのホーム", "デコード", "エンコード", "ガイド"],
+  "zh-CN": ["主导航", "Decodex 首页", "解码", "编码", "指南"],
+  "fr": ["Navigation principale", "Accueil de Decodex", "Décoder", "Encoder", "Guides"],
+  "it": ["Navigazione principale", "Pagina iniziale di Decodex", "Decodifica", "Codifica", "Guide"],
+  "nl": ["Hoofdnavigatie", "Startpagina van Decodex", "Decoderen", "Coderen", "Handleidingen"],
+  "hi": ["मुख्य नेविगेशन", "Decodex का होम पेज", "डिकोड", "एन्कोड", "गाइड"],
+  "ru": ["Основная навигация", "Главная страница Decodex", "Декодировать", "Кодировать", "Руководства"]
+}

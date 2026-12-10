@@ -1,6 +1,7 @@
 // Keep mode-specific, crawlable help on the converter pages themselves.
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
+const {origin,writeSitemapDates}=require('./site-release.cjs');
 const content=JSON.parse(fs.readFileSync(path.join(root,'content/converter-help.json'),'utf8'));
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const shared={
@@ -9,6 +10,7 @@ const shared={
 };
 const extra={es:['¿Base64 protege mi texto?','Más información','Probar el ejemplo Unicode'], 'pt-BR':['Base64 protege meu texto?','Saiba mais','Testar o exemplo Unicode'],de:['Schützt Base64 meinen Text?','Weitere Erklärungen','Unicode-Beispiel ausprobieren'],ja:['Base64で内容を保護できますか？','詳しい説明','Unicodeの例を試す'],'zh-CN':['Base64能保护文本吗？','更多说明','转换Unicode示例'],fr:['Base64 protège-t-il mon texte ?','Pour en savoir plus','Essayer l’exemple Unicode'],it:['Base64 protegge il mio testo?','Altre spiegazioni','Prova l’esempio Unicode'],nl:['Beschermt Base64 mijn tekst?','Meer uitleg','Probeer het Unicode-voorbeeld'],hi:['क्या Base64 मेरा टेक्स्ट सुरक्षित रखता है?','अन्य जानकारी','Unicode उदाहरण बदलें'],ru:['Защищает ли Base64 мой текст?','Подробнее','Проверить пример Unicode']};
 const native={en:'Hello 😀',ko:'한글',es:'¡Hola!','pt-BR':'Olá',de:'Grüße',ja:'こんにちは','zh-CN':'你好',fr:'Bonjour ☕',it:'Caffè',nl:'hé',hi:'नमस्ते',ru:'Привет'};
+const converterDates=new Map();
 for(const [lang,data] of Object.entries(content)){
  const folder=lang==='en'?'':lang.toLowerCase()+'/';
  const articles=JSON.parse(fs.readFileSync(path.join(root,'content',`guides-${lang}.json`),'utf8'));
@@ -17,10 +19,16 @@ for(const [lang,data] of Object.entries(content)){
   const page=mode==='decode'?'index.html':'encode.html';
   const file=path.join(root,folder,page);let html=fs.readFileSync(file,'utf8');
   const help=data[mode],faq=[...help.faq];
+  if(help.lastModified) converterDates.set(`${origin}/${folder}${mode==='encode'?page:''}`,help.lastModified);
   if(mode==='decode')faq.push(articles['base64-padding'].faq[0]);
   faq.push([locale.securityQ,locale.security]);
-  const examples=['Hello',native[lang],'안녕하세요 😀'];
-  const practical=(help.sections||[]).map(({heading,paragraphs,table},index)=>`<section class="converter-topic" id="${mode}-topic-${index+1}"><h2>${escape(heading)}</h2>${paragraphs.map(p=>`<p>${escape(p)}</p>`).join('')}${table?`<div class="article-table"><table><thead><tr>${table.headings.map(h=>`<th scope="col">${escape(h)}</th>`).join('')}</tr></thead><tbody>${table.rows.map(row=>`<tr>${row.map(cell=>`<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}</section>`).join('');
+  const examples=['Hello',native[lang],lang==='zh-CN'&&mode==='decode'?'你好 😀':'안녕하세요 😀'];
+  const practical=(help.sections||[]).map(({heading,paragraphs,table,presets=[]},index)=>{
+   const copy=paragraphs.map(p=>`<p>${escape(p)}</p>`).join('');
+   const comparison=table?`<div class="article-table"><table><thead><tr>${table.headings.map(h=>`<th scope="col">${escape(h)}</th>`).join('')}</tr></thead><tbody>${table.rows.map(row=>`<tr>${row.map(cell=>`<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
+   const links=presets.map(([preset,label])=>`<a href="#example=${escape(preset)}">${escape(label)}</a>`).join(' · ');
+   return `<section class="converter-topic" id="${mode}-topic-${index+1}"><h2>${escape(heading)}</h2>${copy}${comparison}${links?`<p>${links}</p>`:''}</section>`;
+  }).join('');
   const table=`<div class="article-table"><table><thead><tr><th scope="col">${escape(locale.input)}</th><th scope="col">${escape(locale.output)}</th></tr></thead><tbody>${examples.map(text=>{const encoded=Buffer.from(text,'utf8').toString('base64');return `<tr data-example-text="${escape(text)}"><td><code>${escape(mode==='encode'?text:encoded)}</code></td><td><code>${escape(mode==='encode'?encoded:text)}</code></td></tr>`;}).join('')}</tbody></table></div>`;
   const formats=mode==='encode'?`<p>${escape(help.formatText)}</p>`:`<p>${escape(articles.base64url.sections[0][1])}</p><p>${escape(articles['base64-padding'].sections[0][1])}</p><p><code>Zg</code> → <code>f</code>; <code>Zg==</code> → <code>f</code>; <code>8J-YgA</code> → <code>😀</code>.</p>`;
   const errors=shared[lang]?mode==='decode'?(lang==='ko'?'공백·줄바꿈은 무시하고 누락된 패딩은 복원하지만, 잘못된 위치의 =나 일부만 붙은 패딩은 거부합니다. Zg는 f로 변환되지만 Zg=, A=AA, Zg===는 오류입니다. 공백을 제외한 길이를 4로 나눈 나머지가 1이면 올바른 Base64 길이가 아닙니다. URL에서 +가 공백으로 바뀌었거나 원문 일부가 잘렸다면 원본을 다시 확인하세요.':'Whitespace and line breaks are ignored, and omitted padding is restored. Misplaced or partially supplied padding is rejected: Zg decodes to f, but Zg=, A=AA and Zg=== fail. A whitespace-free length with remainder 1 when divided by 4 is invalid. If a URL changed + to a space, or part of the value was truncated, check the original source.'):'':JSON.parse(fs.readFileSync(path.join(root,'locales',lang+'.json'),'utf8')).errorsText;
@@ -41,4 +49,5 @@ for(const [lang,data] of Object.entries(content)){
   fs.writeFileSync(file,html);
  }
 }
+if(converterDates.size) writeSitemapDates(converterDates);
 console.log('Updated mode-specific help and examples on 24 converter pages; linked detailed articles back to the tools.');

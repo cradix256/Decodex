@@ -1,23 +1,38 @@
-// Keep search and share metadata in sync after the localized pages are generated.
+// Keep search and share metadata, structured data, and noindex rules in sync.
 const fs = require('node:fs');
 const path = require('node:path');
+const languageCopy = require('../content/search-metadata.json');
+const { root, origin, noindexRoutes, pageFile } = require('./site-release.cjs');
+const { toolRoutes, languages: toolLanguages } = require('./build-specialized-tools.cjs');
 
-const root = path.resolve(__dirname, '..');
-const origin = 'https://decodex.fyi';
+// Keep sitemap.xml dieted: exclude noindex boilerplate/low-demand pages and include specialized tools.
+const sitemapPath = path.join(root, 'sitemap.xml');
+const noindexSet = new Set(noindexRoutes);
+const rawSitemapLines = fs.readFileSync(sitemapPath, 'utf8').split('\n');
+const dietedLines = rawSitemapLines.filter(line => {
+  const m = line.match(/<loc>([^<]+)<\/loc>/);
+  if (!m) return true;
+  return !noindexSet.has(new URL(m[1]).pathname);
+});
+const existingLocs = new Set(dietedLines.map(l => l.match(/<loc>([^<]+)<\/loc>/)?.[1]).filter(Boolean));
+const toolEntries = [];
+for (const lang of toolLanguages) {
+  const prefix = lang === 'en' ? '/' : '/ko/';
+  for (const file of toolRoutes) {
+    const loc = origin + prefix + file;
+    if (!existingLocs.has(loc)) toolEntries.push(`<url><loc>${loc}</loc><lastmod>2026-12-10</lastmod></url>`);
+  }
+}
+if (toolEntries.length) {
+  const endIdx = dietedLines.findIndex(l => l.includes('</urlset>'));
+  dietedLines.splice(endIdx, 0, ...toolEntries);
+}
+fs.writeFileSync(sitemapPath, dietedLines.join('\n'));
+
 const shareImage = `${origin}/decodexLogo.png`;
-const languageCopy = {
-  en: {
-    decode: ['Decodex | Online Base64 Decoder for Text and Files', 'Decode Base64 and Base64URL in your browser. Read UTF-8, CP949, and other text encodings, or restore the original file from Base64.'],
-    encode: ['Base64 Encoder for Text and Files | Decodex', 'Encode text and emoji as standard Base64 or Base64URL. Choose UTF-8 or another character encoding, or turn a file into Base64 in your browser.'],
-    guides: ['Base64 Guides for Files, Text, APIs and Code | Decodex', 'Restore files, diagnose encoding differences and handle API payloads with worked Base64 examples for Python, Java, Node.js, PowerShell and the terminal.'],
-    privacy: 'How Decodex handles content you convert, visit statistics, browser preferences, cookies, and advertising.',
-  },
-  ko: {
-    decode: ['디코덱스(Decodex) | Base64 디코딩·파일 복원', 'Base64·Base64URL을 한글이나 원본 파일로 복원하세요. 브라우저에서 변환하고, 한글이 깨지면 UTF-8과 CP949 결과를 비교할 수 있어요.'],
-    encode: ['Base64 인코딩 · 한글과 파일 변환 | 디코덱스', '한글·이모지를 Base64 또는 Base64URL로 인코딩하세요. UTF-8과 CP949를 선택하고 이미지나 문서도 브라우저에서 Base64로 변환할 수 있어요.'],
-    guides: ['Base64 실전 가이드 · 파일 복원, 한글 깨짐, API와 코드 예제 | 디코덱스', 'PNG 파일 복원부터 한글 깨짐, 메일 첨부와 JSON 처리까지 실제 입력값으로 확인하세요. Python, Java, Node.js, PowerShell, 터미널 예제를 제공합니다.'],
-    privacy: '디코덱스에서 변환 데이터, 방문 통계, 브라우저 설정, 쿠키와 광고 정보를 어떻게 처리하는지 확인하세요.',
-  },
+const privacyDescriptions = {
+  en: 'How Decodex handles content you convert, visit statistics, browser preferences, cookies, and advertising.',
+  ko: '디코덱스에서 변환 데이터, 방문 통계, 브라우저 설정, 쿠키와 광고 정보를 어떻게 처리하는지 확인하세요.',
 };
 
 const specificTitles = {
@@ -29,6 +44,34 @@ const specificTitles = {
 
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const stripTags = text => text.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const unescape = text => text.replaceAll('&amp;', '&').replaceAll('&lt;', '<')
+  .replaceAll('&gt;', '>').replaceAll('&quot;', '"');
+
+function extractFaqs(html) {
+  const items = [];
+  for (const [, question, answer] of html.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)) {
+    const q = unescape(stripTags(question));
+    const a = unescape(stripTags(answer));
+    if (q && a) {
+      items.push({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      });
+    }
+  }
+  return items;
+}
+
+function injectDiscoveryToolLinks(html, lang) {
+  if (lang !== 'en' && lang !== 'ko') return html;
+  if (html.includes('href="base64-to-image.html"')) return html;
+  const links = lang === 'ko'
+    ? '<a href="base64-to-image.html">Base64 → 이미지 변환</a><a href="image-to-base64.html">이미지 → Base64 변환</a><a href="jwt-decoder.html">JWT 디코더</a>'
+    : '<a href="base64-to-image.html">Base64 to Image</a><a href="image-to-base64.html">Image to Base64</a><a href="jwt-decoder.html">JWT Decoder</a>';
+  return html.replace(/(<nav class="guide-discovery"[^>]*>)/, `$1${links}`);
+}
 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 for (const [, canonical] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
@@ -39,33 +82,81 @@ for (const [, canonical] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const lang = html.match(/<html lang="([^"]+)"/)[1];
   const page = path.basename(relative);
   const key = { 'index.html': 'decode', 'encode.html': 'encode', 'guides.html': 'guides' }[page];
-  const copy = languageCopy[lang];
-  const [preferredTitle, preferredDescription] = copy?.[key] ?? [];
+  const [preferredTitle, preferredDescription] = key ? languageCopy[lang][key] : [];
   let description = preferredDescription;
   if (page === 'privacy.html') {
-    // Use the opening policy sentence for locales without dedicated snippet copy.
-    const privacyText = copy ? '' : require(`../locales/${lang}.json`).privacyText;
-    description = copy?.privacy ?? privacyText.split(/(?<=[。।])|(?<=[.!?])\s+/u)[0];
+    description = privacyDescriptions[lang] ??
+      require(`../locales/${lang}.json`).privacyText.split(/(?<=[。।])|(?<=[.!?])\s+/u)[0];
   }
-  const title = preferredTitle ?? specificTitles[relative];
+  const title = preferredTitle ? `${preferredTitle} | ${lang === 'ko' ? '디코덱스' : 'Decodex'}` : specificTitles[relative];
   if (title) html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`);
   if (description) {
     html = html.replace(/<meta name="description" content="[^"]*">/,
       () => `<meta name="description" content="${escape(description)}">`);
   }
-  if (lang === 'ko' && page === 'index.html') {
-    html = html.replace(/(<section class="intro"[^>]*>[\s\S]*?<p class="description">)[^<]*(<\/p>)/,
-      '$1디코덱스(Decodex)에서 Base64·Base64URL을 텍스트로 디코딩하거나 원본 파일로 복원하세요. 한글이 깨지면 UTF-8과 CP949 결과를 비교할 수 있어요.$2');
+  if (key) {
+    html = html.replace(/<section class="intro"[^>]*>[\s\S]*?<\/section>/, intro => {
+      const updated = intro.replace(/(<p class="description">)[\s\S]*?(<\/p>)/,
+        (_, start, end) => start + escape(preferredDescription) + end);
+      if (key !== 'guides' || lang === 'en' || lang === 'ko') return updated;
+      return updated.replace(/<h1>[^<]+<\/h1>/, () => `<h1>${escape(preferredTitle)}</h1>`);
+    });
   }
 
+  if (page === 'index.html' || page === 'encode.html') {
+    html = injectDiscoveryToolLinks(html, lang);
+  }
+
+  // Inject WebSite (for locale homepages), WebApplication (for converters), and FAQPage JSON-LD.
+  html = html.replace(/\s*<script id="seo-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   const escapedTitle = html.match(/<title>([^<]*)<\/title>/)[1].replaceAll('"', '&quot;');
   const escapedDescription = html.match(/<meta name="description" content="([^"]*)">/)[1];
+  const plainTitle = unescape(escapedTitle);
+  const plainDescription = unescape(escapedDescription);
+  const seoSchemas = [];
+
+  if (page === 'index.html' && !html.includes('id="website-structured-data"')) {
+    seoSchemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: lang === 'ko' ? '디코덱스' : 'Decodex',
+      alternateName: ['Decodex', '디코덱스', 'decodex.fyi'],
+      url: canonical,
+      inLanguage: lang,
+    });
+  }
+  if (page === 'index.html' || page === 'encode.html') {
+    seoSchemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: plainTitle.replace(/\s*\|\s*(?:Decodex|디코덱스)$/, ''),
+      url: canonical,
+      description: plainDescription,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any',
+      inLanguage: lang,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    });
+  }
+  const faqs = extractFaqs(html);
+  if (faqs.length) {
+    seoSchemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs,
+    });
+  }
+  if (seoSchemas.length) {
+    const ldJson = `<script id="seo-structured-data" type="application/ld+json">${JSON.stringify(seoSchemas.length === 1 ? seoSchemas[0] : seoSchemas).replaceAll('<', '\\u003c')}</script>`;
+    html = html.replace('</head>', () => `${ldJson}\n</head>`);
+  }
+
   const type = html.includes('data-editorial-guide=') ? 'article' : 'website';
   const shareTags = [
     ['title', escapedTitle], ['description', escapedDescription], ['url', escape(canonical)],
     ['type', type], ['site_name', 'Decodex'], ['image', shareImage],
     ['image:width', '2172'], ['image:height', '724'], ['image:alt', 'Decodex'],
-  ].map(([key, value]) => `<meta property="og:${key}" content="${value}">`).join('\n');
+  ].map(([k, value]) => `<meta property="og:${k}" content="${value}">`).join('\n');
   html = html.replace(/\s*<meta property="og:[^"]+" content="[^"]*">/g, '')
     .replace('</head>', () => `${shareTags}\n</head>`);
 
@@ -75,4 +166,26 @@ for (const [, canonical] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   fs.writeFileSync(filename, html);
 }
 
-console.log('Updated canonical-page search snippets, share metadata, and converter example links.');
+// Keep non-sitemap boilerplate and low-demand localized pages noindex, follow.
+for (const route of noindexRoutes) {
+  const filename = path.join(root, pageFile(route));
+  let html = fs.readFileSync(filename, 'utf8');
+  html = html.replace(/\s*<meta name="robots" content="[^"]*">/g, '');
+  html = html.replace(/<meta name="viewport"[^>]*>/, m => `${m}\n  <meta name="robots" content="noindex, follow">`);
+  fs.writeFileSync(filename, html);
+}
+
+// Keep base64-korean.html hreflang restricted to its indexed EN/KO editions only.
+const koreanHreflang = [
+  `<link rel="alternate" hreflang="en" href="${origin}/base64-korean.html">`,
+  `<link rel="alternate" hreflang="ko" href="${origin}/ko/base64-korean.html">`,
+  `<link rel="alternate" hreflang="x-default" href="${origin}/base64-korean.html">`,
+].join('\n');
+for (const route of ['/base64-korean.html', '/ko/base64-korean.html']) {
+  const filename = path.join(root, pageFile(route));
+  let html = fs.readFileSync(filename, 'utf8');
+  html = html.replace(/(?:<link rel="alternate" hreflang="[^"]+" href="[^"]+">\s*)+/, `${koreanHreflang}\n`);
+  fs.writeFileSync(filename, html);
+}
+
+console.log(`Updated canonical-page search snippets, structured data, share metadata, and ${noindexRoutes.length} noindex pages.`);

@@ -1,14 +1,15 @@
 // Package generated pages and explicitly listed browser assets.
 const fs = require('node:fs');
 const path = require('node:path');
-const { root, output, origin, settingsPage, sitemapRoutes, pageFile, publisherId, fingerprint, checksum } = require('./site-release.cjs');
+const { root, output, origin, settingsPage, noindexRoutes, sitemapRoutes, pageFile, publisherId, fingerprint, checksum } = require('./site-release.cjs');
 const { addPrivateTools } = require('./build-private-tools.cjs');
 
 const routes = sitemapRoutes(root);
+const allPublicRoutes = [...new Set([...routes, ...noindexRoutes])];
 const assets = [
-  'style.css', 'home-toolbar.css', 'home-header.css', 'home-ads.css', 'text-converter.css',
+  'style.css', 'tools.css', 'home-toolbar.css', 'home-header.css', 'home-ads.css', 'text-converter.css',
   'guide-lab.css', 'charset-comparison.css', 'theme.js', 'language.js',
-  'analytics-preferences.js', 'function.js', 'charsets.js', 'charset-messages.js',
+  'analytics-preferences.js', 'function.js', 'image-tool.js', 'jwt-tool.js', 'charsets.js', 'charset-messages.js',
   'file-labels.js', 'file-codec.js', 'file-worker.js', 'file-converter.js',
   'guide-lab.js', 'guide-cases.js', 'charset-comparison.js',
   'decodexLogo.png', 'decodexLogo.webp', 'decodexFavicon.png', 'favicon.ico',
@@ -16,7 +17,7 @@ const assets = [
   'examples/sample-grid.png', 'examples/sample-grid.png.base64.txt',
   ...fs.readdirSync(path.join(root, 'locales')).filter(file => file.endsWith('.js')).sort().map(file => 'locales/' + file)
 ];
-const files = [...new Set([...assets, ...routes.map(pageFile), settingsPage, 'robots.txt', 'sitemap.xml', 'ads.txt'])];
+const files = [...new Set([...assets, ...allPublicRoutes.map(pageFile), settingsPage, 'robots.txt', 'sitemap.xml', 'ads.txt'])];
 const sourceRoot = fs.realpathSync(root);
 const sources = new Map(files.map(file => {
   const source = path.join(sourceRoot, file);
@@ -51,10 +52,11 @@ for (const [file, content] of sources) {
 }
 
 const privateRoutes = addPrivateTools(published, routes);
-// Preserve the existing .html canonicals and legacy query strings on Pages.
-const htmlRoutes = [...routes, ...privateRoutes, '/' + settingsPage].filter(route => route.endsWith('.html'));
-const rules = htmlRoutes.map(route => `${route} ${route.slice(0, -5)} 200`);
-published.set('_redirects', Buffer.from(rules.join('\n') + '\n'));
+// Serve .html canonicals and redirect public extensionless aliases back to them.
+const htmlRoutes = [...allPublicRoutes, ...privateRoutes, '/' + settingsPage].filter(route => route.endsWith('.html'));
+const rewrites = htmlRoutes.map(route => `${route} ${route.slice(0, -5)} 200`);
+const redirects = allPublicRoutes.filter(route => route.endsWith('.html')).map(route => `${route.slice(0, -5)} ${route} 301`);
+published.set('_redirects', Buffer.from([...rewrites, ...redirects].join('\n') + '\n'));
 published.set('_headers', Buffer.from([
   '/*',
   '  X-Content-Type-Options: nosniff',
@@ -91,4 +93,4 @@ for (const [file, content] of published) {
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, content);
 }
-console.log(`Cloudflare Pages: packaged ${routes.length} sitemap routes, ${rules.length} preserved .html URLs, release ${release.fingerprint.slice(0, 16)}.`);
+console.log(`Cloudflare Pages: packaged ${routes.length} sitemap routes, redirected ${redirects.length} public aliases, release ${release.fingerprint.slice(0, 16)}.`);

@@ -47,6 +47,17 @@
     status.classList.toggle('error', failed);
   }
 
+  function trackFileAction(action, errorType) {
+    if (typeof trackUsage === 'function') {
+      trackUsage(`file_${mode}_${action}`, errorType ? { error_type: errorType } : {});
+    }
+  }
+
+  function failConversion(label, errorType) {
+    setStatus(labels[label], true);
+    trackFileAction('error', errorType);
+  }
+
   function clearResult() {
     if (resultUrl) URL.revokeObjectURL(resultUrl);
     resultUrl = null;
@@ -58,6 +69,7 @@
   }
 
   function choose(files) {
+    if (worker) trackFileAction('cancel');
     stopWorker();
     clearResult();
     const chosen = files.length === 1 ? files[0] : null;
@@ -65,7 +77,12 @@
     file = oversized ? null : chosen;
     selection.textContent = file ? file.name + ' · ' + (file.size / 1000 / 1000).toFixed(2) + ' MB' : '';
     syncButtons();
-    if (!file) setStatus(labels[oversized ? 13 : 12], true);
+    if (file) {
+      trackFileAction('selected');
+    } else {
+      setStatus(labels[oversized ? 13 : 12], true);
+      trackFileAction('selection_error', oversized ? 'size_limit' : files.length > 1 ? 'multiple_files' : 'missing_file');
+    }
   }
 
   picker.addEventListener('change', () => {
@@ -78,6 +95,7 @@
       if (worker || typeof detail !== 'string' || !detail) return;
       if (detail.length > limit) {
         setStatus(labels[13], true);
+        trackFileAction('selection_error', 'size_limit');
         return;
       }
       choose([new File([detail], 'decoded.base64', { type: 'text/plain' })]);
@@ -118,6 +136,11 @@
     clearResult();
     syncButtons();
     setStatus(labels[20]);
+    trackFileAction('cancel');
+  });
+
+  download.addEventListener('click', () => {
+    if (resultUrl && !download.hidden) trackFileAction('download');
   });
 
   form.addEventListener('submit', event => {
@@ -125,10 +148,12 @@
     if (worker) return;
     if (!file) {
       setStatus(labels[12], true);
+      trackFileAction('selection_error', 'missing_file');
       return;
     }
     const source = file;
     clearResult();
+    trackFileAction('start');
     try {
       const job = new Worker('/file-worker.js?v=20261118a');
       worker = job;
@@ -139,7 +164,7 @@
         if (worker !== job) return;
         stopWorker();
         syncButtons();
-        setStatus(labels[18], true);
+        failConversion(18, 'worker_failure');
       };
       job.onerror = fail;
       job.onmessageerror = fail;
@@ -152,13 +177,15 @@
         stopWorker();
         syncButtons();
         if (data.error) {
-          setStatus(labels[data.error === 'size' ? 13 : data.error === 'invalid' ? 14 : 18], true);
+          if (data.error === 'size') failConversion(13, 'size_limit');
+          else if (data.error === 'invalid') failConversion(14, 'invalid_base64');
+          else failConversion(18, 'worker_failure');
           return;
         }
         try {
           resultUrl = URL.createObjectURL(data.blob);
         } catch {
-          setStatus(labels[18], true);
+          failConversion(18, 'download_unavailable');
           return;
         }
         download.href = resultUrl;
@@ -173,13 +200,13 @@
         }
         download.hidden = false;
         setStatus(labels[17]);
-        if (typeof trackUsage === 'function') trackUsage('file_' + mode + '_success');
+        trackFileAction('success');
       };
       job.postMessage({ file: source, mode });
     } catch {
       stopWorker();
       syncButtons();
-      setStatus(labels[18], true);
+      failConversion(18, 'worker_failure');
     }
   });
   window.addEventListener('pagehide', () => {

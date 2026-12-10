@@ -25,13 +25,14 @@
     ]
   },
   "base64-padding": {
+    "lastModified": "2026-11-26",
     "title": "Relleno Base64: qué significan = y ==",
     "description": "Entiende el relleno Base64 con f, fo y foo. Comprueba cadenas sin =, longitudes inválidas y errores de relleno parcial.",
     "intro": "El = final es relleno, no un carácter del texto original. Base64 representa tres bytes mediante cuatro caracteres. Un grupo final de un byte necesita ==; uno de dos bytes necesita = en el formato con relleno.",
     "sections": [
       [
         "Cuenta bytes, no letras",
-        "Cada carácter de datos representa seis bits. Tres bytes completan 24 bits y cuatro caracteres. Los acentos y emojis pueden ocupar varios bytes UTF-8: 😀 ocupa cuatro bytes y produce 8J+YgA==. La tabla compara entradas de uno, dos y tres bytes."
+        "En UTF-8, n ocupa un byte y produce bg==; ñ ocupa dos bytes, C3 B1, y produce w7E=. En año hay cuatro bytes: tres completan un bloque y el último necesita ==. El resultado es YcOxbw==. Cuenta los bytes antes de dividir entre tres."
       ],
       [
         "Restaurar relleno omitido",

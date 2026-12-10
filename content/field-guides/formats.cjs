@@ -47,7 +47,7 @@ module.exports = [
     slug: 'hex-versus-base64', tool: 'encode', refs: ['base64', 'nodeBuffer'], related: ['json-binary-field', 'node-buffer-view'],
     bytes: [['0x00 0xFF 0x41', '00ff41'], ['"00ff41" · ASCII', '303066663431']],
     ko: {
-      title: '16진수를 Base64로 바꿀 때 문자열과 바이트 구분하기',
+      title: 'Hex(16진수)를 Base64로 변환하기: 바이트와 문자열 차이',
       summary: '00ff41을 변환할 때 AP9B와 MDBmZjQx가 모두 나올 수 있습니다. 수신 시스템이 원하는 쪽을 입력 길이로 판단해 보세요.',
       sections: [
         ['16진수가 적힌 종이와 실제 데이터를 구분하세요', '16진수로 표시한 바이트는 두 자리당 1바이트입니다. 00ff41은 00, FF, 41 세 바이트를 나타낼 수 있습니다. 반면 텍스트 입력창에 그대로 입력하면 숫자와 알파벳 여섯 글자가 UTF-8로 변환됩니다.'],
@@ -56,7 +56,7 @@ module.exports = [
       ],
     },
     en: {
-      title: 'Convert hex to Base64 without encoding the hex digits as text',
+      title: 'Hex to Base64 Conversion: Raw Bytes vs ASCII Hex Strings',
       summary: 'The input 00ff41 can lead to AP9B or MDBmZjQx. Compare the two byte sequences and pick the one required by the receiving format.',
       sections: [
         ['Establish what the six digits represent', 'In hexadecimal notation, two digits describe one byte. The string 00ff41 can describe the three bytes 00, FF and 41. Typing the six digits into a text encoder instead supplies six ASCII characters, each with its own byte value.'],

@@ -50,6 +50,7 @@
     ]
   },
   "javascript-base64": {
+    "lastModified": "2026-11-26",
     "title": "Base64 em JavaScript com Unicode: corrigir erros de btoa()",
     "description": "Codifique acentos, coreano e emojis com TextEncoder e decodifique com atob e TextDecoder. Código UTF-8 e exemplos verificados.",
     "intro": "btoa() recebe uma sequência binária com unidades de código de um byte. Não converte texto para UTF-8 automaticamente. Coreano, hindi e muitos emojis podem causar InvalidCharacterError. Use bytes UTF-8 explícitos para obter uma conversão confiável.",
@@ -60,7 +61,7 @@
       ],
       [
         "Confira a conversão de ida e volta",
-        "안녕하세요 😀 produz 7JWI64WV7ZWY7IS47JqUIPCfmIA=. A decodificação precisa recuperar o mesmo texto, espaço e emoji. O link abre o conversor com dados públicos predefinidos, sem colocar texto do usuário na URL. O Decodex converte localmente até 5 MB de texto UTF-8."
+        "btoa(\"Olá\") retorna T2zh sem erro. O último byte é E1, que representa á em codificações de um byte, mas não forma um caractere UTF-8 válido sozinho. A mesma entrada passa a ter os bytes 4F 6C C3 A1 com TextEncoder e produz T2zDoQ==. Cole Olá no codificador e confira o segundo resultado com UTF-8 selecionado."
       ],
       [
         "Descubra em qual etapa ocorreu o erro",

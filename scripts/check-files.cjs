@@ -53,9 +53,11 @@ class MockWorker {
   send(data) { this.onmessage({ data }); }
 }
 const revoked = [];
+const events = [];
 const { File } = require('node:buffer');
 vm.runInNewContext(fs.readFileSync(path.join(root, 'file-converter.js'), 'utf8'), {
   window, document, File, decodexFiles: c, Worker: MockWorker,
+  trackUsage: (name, parameters) => events.push([name, { ...parameters }]),
   URL: { createObjectURL: () => 'blob:download', revokeObjectURL: url => revoked.push(url) },
   ResizeObserver: class { observe() {} }
 });
@@ -78,6 +80,7 @@ assert.equal(first.data.file, selected);
 assert.equal(first.data.mode, 'decode');
 assert.equal(document.activeElement, cancel);
 first.send({ progress: 30 });
+download.dispatchEvent(new Event('click'));
 assert.equal(status.textContent, labelsByLocale.ko[15] + ' 30%');
 form.dispatchEvent(new Event('submit'));
 assert.equal(workers.length, 1, 'ignore a second submit during conversion');
@@ -100,6 +103,11 @@ assert.equal(download.download, 'sample.txt');
 assert.equal(download.href, 'blob:download');
 assert.equal(download.hidden, false);
 assert.equal(warning.hidden, true);
+download.dispatchEvent(new Event('click'));
+assert.deepEqual(events, [
+  ['file_decode_selected', {}], ['file_decode_start', {}], ['file_decode_cancel', {}],
+  ['file_decode_start', {}], ['file_decode_success', {}], ['file_decode_download', {}]
+]);
 stage();
 assert.equal(workers.length, 2, 'staging text should require an explicit submit');
 assert.deepEqual(revoked, ['blob:download']);
@@ -134,4 +142,13 @@ form.dispatchEvent(new Event('submit'));
 workers.at(-1).send({ blob: new Blob(['Hi']) });
 assert.equal(download.download, 'decoded.bin');
 assert.equal(warning.hidden, true);
+stage();
+form.dispatchEvent(new Event('submit'));
+workers.at(-1).send({ error: 'invalid' });
+assert.deepEqual(events.at(-1), ['file_decode_error', { error_type: 'invalid_base64' }]);
+assert.equal(events.filter(([name, parameters]) => name === 'file_decode_error' && parameters.error_type === 'worker_failure').length, 2);
+picker.files = [{ name: 'private-filename.txt', size: c.MAX_UPLOAD + 1 }];
+picker.dispatchEvent(new Event('change'));
+assert.deepEqual(events.at(-1), ['file_decode_selection_error', { error_type: 'size_limit' }]);
+assert(events.every(([, parameters]) => Object.keys(parameters).every(key => key === 'error_type')));
 console.log('PASS file controls, progress, cancel/retry, staged text, worker failure, cleanup and restored-file safety notice');

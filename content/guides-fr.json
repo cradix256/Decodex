@@ -25,13 +25,14 @@
     ]
   },
   "base64-padding": {
+    "lastModified": "2026-11-26",
     "title": "Remplissage Base64 : pourquoi = ou == ?",
     "description": "Comprendre le remplissage Base64, les longueurs invalides et les différences entre Zg, Zg= et Zg==.",
     "intro": "Base64 transforme des groupes de trois octets en quatre caractères. Le signe = complète le dernier groupe lorsque sa taille est insuffisante. Il indique un remplissage et ne représente pas une lettre du texte initial.",
     "sections": [
       [
         "Compter les octets",
-        "Un octet restant exige == ; deux exigent = ; trois n’en exigent aucun. f donne Zg==, fo donne Zm8= et foo donne Zm9v. Comptez les octets UTF-8, car une lettre accentuée ou un emoji peut occuper plusieurs octets."
+        "En UTF-8, e occupe un octet et donne ZQ==. Le caractère é (U+00E9) occupe deux octets, C3 A9, et donne w6k=. Le texte café occupe cinq octets et donne Y2Fmw6k=. Pour prévoir le remplissage, comptez les octets avant de diviser par trois."
       ],
       [
         "Restaurer un remplissage absent",

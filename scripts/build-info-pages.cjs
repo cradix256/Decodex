@@ -5,6 +5,7 @@ const root = path.resolve(__dirname, '..');
 const copy = require('../content/info-pages.json');
 const contactCopy = require('../content/contact-copy.json');
 const supportEmail = 'cradix256@gmail.com';
+const privacyDate = '<p class="info-date">2026-11-26</p>';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const section = (heading, paragraphs) => `<h2>${escape(heading)}</h2>${paragraphs.map(text => `<p>${escape(text)}</p>`).join('')}`;
 for (const [lang, text] of Object.entries(copy)) {
@@ -35,10 +36,10 @@ for (const [lang, text] of Object.entries(copy)) {
     privacy = privacy.replace(/<h2>(?:Files you convert|변환하는 파일)<\/h2>[\s\S]*?(?=<h2>)/, '');
     privacy = privacy.replace(/(<h2>(?:Visit statistics|사이트 방문 통계)<\/h2>)/, filePrivacy + '$1');
     privacy = privacy.replace(/<h2>(?:Advertising and changes|Advertising and advertising cookies|광고와 방침 변경|광고와 광고 쿠키)<\/h2>[\s\S]*?(?=<\/article>)/, advertising);
-    privacy = privacy.replace(/<p class="info-date">[\s\S]*?<\/p>/, '<p class="info-date">2026-11-23</p>');
+    privacy = privacy.replace(/<p class="info-date">[\s\S]*?<\/p>/, privacyDate);
   } else {
     // Other language pages are freshly generated from privacyText on every build.
-    privacy = privacy.replace('<p>2026-10-03</p>', '<p class="info-date">2026-11-23</p>');
+    privacy = privacy.replace('<p>2026-10-03</p>', privacyDate);
     privacy = privacy.replace('</article>', filePrivacy + hosting + advertising + '</article>');
   }
   fs.writeFileSync(privacyFile, privacy);

@@ -26,7 +26,8 @@
 <meta property="og:image:alt" content="Decodex">
 </head><body data-lang="ko">
 <header class="header">
-    <a class="brand" href="/ko/" aria-label="Decodex 홈"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a>
+    <a class="brand" href="/ko/"><img src="/decodexLogo.webp" alt="디코덱스 홈" width="480" height="160"></a>
+<nav class="site-navigation" aria-label="주 메뉴"><a href="/ko/">디코딩</a><a href="/ko/encode.html">인코딩</a><a href="/ko/guides.html">가이드</a></nav>
     <div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">다크 모드</span></button><nav class="language-switch" aria-label="언어"><details class="language-menu"><summary>🌐 한국어</summary><div class="language-options"><a href="/articles/unicode-normalization-base64.html" lang="en" hreflang="en">English</a><a href="/ko/articles/unicode-normalization-base64.html" lang="ko" hreflang="ko" aria-current="page">한국어</a></div></details></nav></div>
   </header>
 <main class="info-page" data-editorial-guide="unicode-normalization-base64">
@@ -37,7 +38,15 @@
 <section><h2>네 가지 입력을 바이트로 비교하기</h2><p>아래에서 NFC의 가는 3바이트이고 NFD의 가는 6바이트입니다. é도 한 코드 포인트 또는 e와 결합 악센트로 표현됩니다. 표의 Base64를 각각 UTF-8로 풀면 바이트 수가 달라도 표시된 글자만으로는 구분하기 어렵습니다.</p><div class="article-table"><table><caption>입력 바이트와 Base64 결과</caption><thead><tr><th scope="col">입력</th><th scope="col">바이트(16진수)</th><th scope="col">Base64</th></tr></thead><tbody><tr><td><code>é · NFC</code></td><td><code>C3 A9</code></td><td><code>w6k=</code></td></tr><tr><td><code>é · NFD</code></td><td><code>65 CC 81</code></td><td><code>ZcyB</code></td></tr><tr><td><code>가 · NFC</code></td><td><code>EA B0 80</code></td><td><code>6rCA</code></td></tr><tr><td><code>가 · NFD</code></td><td><code>E1 84 80 E1 85 A1</code></td><td><code>4YSA4YWh</code></td></tr></tbody></table></div></section>
 <section><h2>검색용 이름과 원본 보존의 기준 정하기</h2><p>사용자가 입력한 이름끼리 비교하려면 양쪽에 JavaScript의 name.normalize(&quot;NFC&quot;)를 적용한 뒤 비교할 수 있습니다. 업로드한 파일명을 원래 바이트 그대로 다시 보내거나 해시를 재현해야 한다면 정규화하기 전 값도 보존하세요.</p></section>
 <p><a href="/ko/encode.html#converter">텍스트 인코더 열기</a></p>
-<section class="article-related"><h2>함께 읽을 글</h2><ul><li><a href="/ko/articles/utf16-byte-order.html">Base64를 풀면 00이 반복될 때 UTF-16LE와 BE 구분하기</a></li><li><a href="/ko/articles/base64-newline-lf-crlf.html">터미널과 웹의 Base64 결과가 다르면 LF와 CRLF를 확인하세요</a></li></ul></section>
+<section class="article-related"><h2>함께 읽을 글</h2><ul><li><a href="/ko/articles/utf16-byte-order.html">Base64를 풀면 00이 반복될 때 UTF-16LE와 BE 구분하기</a></li><li><a href="/ko/articles/base64-newline-lf-crlf.html">echo base64 결과가 웹 인코더와 다른 이유: LF·CRLF 줄바꿈 차이</a></li></ul></section>
 <section class="article-references"><h2>참고 자료</h2><ul><li><a href="https://www.unicode.org/reports/tr15/">Unicode · Normalization Forms</a></li></ul></section>
-</div></article></main>
+</div></article>
+<section class="other-tools" aria-labelledby="other-tools-title">
+  <div>
+    <h2 id="other-tools-title">다른 온라인 도구</h2>
+    <p>이미지 변환부터 키보드 테스트까지, 브라우저에서 바로 사용할 수 있어요.</p>
+  </div>
+  <a class="other-tools-link" href="https://altomono.com/">Altomono 도구 보기 <span aria-hidden="true">↗</span></a>
+</section>
+</main>
 <footer><span>© Decodex</span><nav class="footer-links" aria-label="사이트 정보"><a href="/ko/guides.html">사용 안내</a><a href="/ko/about.html">사이트 소개</a><a href="/ko/privacy.html">개인정보처리방침</a><a href="/ko/contact.html">문의</a></nav></footer></body></html>

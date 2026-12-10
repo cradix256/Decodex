@@ -2,7 +2,8 @@
 // Locale JSON is the editable source; translated HTML and runtime bundles are generated.
 const fs = require('node:fs');
 const path = require('node:path');
-const root = path.resolve(__dirname, '..');
+const { root, pageFile, sitemapRoutes } = require('./site-release.cjs');
+const otherTools = require('../content/other-tools.json');
 const version = '20261010b';
 const names = {en:'English',ko:'한국어',es:'Español','pt-BR':'Português (Brasil)',de:'Deutsch',ja:'日本語','zh-CN':'简体中文',fr:'Français',it:'Italiano',nl:'Nederlands',hi:'हिन्दी',ru:'Русский'};
 // English and Korean are pinned; others follow OBDILCI V6 (July 2025)
@@ -93,4 +94,24 @@ require('./build-home-toolbar.cjs');
 require('./build-text-converter.cjs');
 require('./build-presentation.cjs');
 require('./build-analytics-preferences.cjs');
+require('./build-specialized-tools.cjs').buildSpecializedTools();
 require('./build-seo.cjs');
+
+for (const route of sitemapRoutes(root)) {
+ const file = path.join(root, pageFile(route));
+ const html = fs.readFileSync(file, 'utf8');
+ const lang = html.match(/<html lang="([^"]+)"/)[1];
+ const [title, description, action] = otherTools[lang].map(escape);
+ const card = `<section class="other-tools" aria-labelledby="other-tools-title">
+  <div>
+    <h2 id="other-tools-title">${title}</h2>
+    <p>${description}</p>
+  </div>
+  <a class="other-tools-link" href="https://altomono.com/">${action} <span aria-hidden="true">↗</span></a>
+</section>`;
+ const updated = html.replace(/\n?<section class="other-tools"[^>]*>[\s\S]*?<\/section>/g, '')
+  .replace(/<footer\b[\s\S]*?<\/footer>/, footer =>
+   footer.replace(/<a href="https:\/\/altomono\.com\/">[^<]*<\/a>/, ''))
+  .replace(/\s*<\/main>/, () => `\n${card}\n</main>`);
+ fs.writeFileSync(file, updated);
+}

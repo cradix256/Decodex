@@ -26,7 +26,8 @@
 <meta property="og:image:alt" content="Decodex">
 </head><body data-lang="ko">
 <header class="header">
-    <a class="brand" href="/ko/" aria-label="Decodex 홈"><img src="/decodexLogo.webp" alt="Decodex" width="480" height="160"></a>
+    <a class="brand" href="/ko/"><img src="/decodexLogo.webp" alt="디코덱스 홈" width="480" height="160"></a>
+<nav class="site-navigation" aria-label="주 메뉴"><a href="/ko/">디코딩</a><a href="/ko/encode.html">인코딩</a><a href="/ko/guides.html">가이드</a></nav>
     <div class="header-tools"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">다크 모드</span></button><nav class="language-switch" aria-label="언어"><details class="language-menu"><summary>🌐 한국어</summary><div class="language-options"><a href="/articles/utf16-byte-order.html" lang="en" hreflang="en">English</a><a href="/ko/articles/utf16-byte-order.html" lang="ko" hreflang="ko" aria-current="page">한국어</a></div></details></nav></div>
   </header>
 <main class="info-page" data-editorial-guide="utf16-byte-order">
@@ -37,7 +38,15 @@
 <section><h2>같은 원문을 두 설정으로 복원하기</h2><p>첫 행의 Base64를 디코덱스에 넣고 원본 문자 인코딩에서 UTF-16LE를 선택하세요. 둘째 행은 UTF-16BE를 선택해야 원문 ‘A가’가 나옵니다. 두 예제 모두 시작 BOM을 생략해, 바이트 순서 자체가 어떻게 다른지 볼 수 있습니다.</p><div class="article-table"><table><caption>입력 바이트와 Base64 결과</caption><thead><tr><th scope="col">입력</th><th scope="col">바이트(16진수)</th><th scope="col">Base64</th></tr></thead><tbody><tr><td><code>A가 · UTF-16LE</code></td><td><code>41 00 00 AC</code></td><td><code>QQAArA==</code></td></tr><tr><td><code>A가 · UTF-16BE</code></td><td><code>00 41 AC 00</code></td><td><code>AEGsAA==</code></td></tr></tbody></table></div></section>
 <section><h2>순서를 결정할 단서가 부족하다면</h2><p>UTF-16이라는 사실을 아는 파일의 시작이 FF FE이면 LE, FE FF이면 BE를 가리킵니다. BOM이 없으면 발신 프로그램의 설정이나 알고 있는 문자열로 확인하세요. 바이너리 파일에도 00이 자주 나타날 수 있으므로 널 바이트 하나만으로 UTF-16이라고 판단하기는 어렵습니다.</p></section>
 <p><a href="/ko/#converter">텍스트 디코더 열기</a></p>
-<section class="article-related"><h2>함께 읽을 글</h2><ul><li><a href="/ko/articles/utf8-bom-base64.html">Base64가 77u/로 시작하면 CSV 첫 열에 BOM이 있을까?</a></li><li><a href="/ko/articles/unicode-normalization-base64.html">같은 한글 파일명의 Base64가 다른 이유를 NFC와 NFD로 확인하기</a></li></ul></section>
+<section class="article-related"><h2>함께 읽을 글</h2><ul><li><a href="/ko/articles/utf8-bom-base64.html">77u/로 시작하는 Base64: UTF-8 BOM(EF BB BF)과 CSV 첫 열 오류 해결</a></li><li><a href="/ko/articles/unicode-normalization-base64.html">같은 한글 파일명의 Base64가 다른 이유를 NFC와 NFD로 확인하기</a></li></ul></section>
 <section class="article-references"><h2>참고 자료</h2><ul><li><a href="https://www.unicode.org/faq/utf_bom.html">Unicode · UTF and byte order marks</a></li></ul></section>
-</div></article></main>
+</div></article>
+<section class="other-tools" aria-labelledby="other-tools-title">
+  <div>
+    <h2 id="other-tools-title">다른 온라인 도구</h2>
+    <p>이미지 변환부터 키보드 테스트까지, 브라우저에서 바로 사용할 수 있어요.</p>
+  </div>
+  <a class="other-tools-link" href="https://altomono.com/">Altomono 도구 보기 <span aria-hidden="true">↗</span></a>
+</section>
+</main>
 <footer><span>© Decodex</span><nav class="footer-links" aria-label="사이트 정보"><a href="/ko/guides.html">사용 안내</a><a href="/ko/about.html">사이트 소개</a><a href="/ko/privacy.html">개인정보처리방침</a><a href="/ko/contact.html">문의</a></nav></footer></body></html>

@@ -1,0 +1,62 @@
+{
+  "en": {
+    "decode": ["Online Base64 Decoder for Text and Files", "Decode Base64 and Base64URL in your browser. Read the result as UTF-8 or another character encoding, or restore and download the original file."],
+    "encode": ["Online Base64 Encoder for Text and Files", "Encode text as Base64 or Base64URL with your choice of character encoding. Convert files to Base64 in your browser and download the result."],
+    "guides": ["Base64 Guides for Files, Text and Code", "Follow worked examples to restore files, troubleshoot text encodings and Base64 padding, and handle Base64 in APIs or at the command line."]
+  },
+  "ko": {
+    "decode": ["Base64 디코딩 · 텍스트와 파일 복원", "Base64와 Base64URL을 브라우저에서 텍스트나 원본 파일로 복원하세요. 한글이 깨지면 UTF-8과 CP949 결과를 비교할 수 있어요."],
+    "encode": ["Base64 인코딩 · 텍스트와 파일 변환", "텍스트는 문자 인코딩을 선택해 Base64 또는 Base64URL로 바꿀 수 있어요. 파일은 브라우저에서 Base64로 변환해 내려받을 수 있어요."],
+    "guides": ["Base64 실전 가이드", "한글 깨짐, 패딩 오류, Base64URL의 차이와 파일 복원 방법을 실제 예제로 확인하세요. API, 터미널, 여러 언어의 코드 예제도 볼 수 있어요."]
+  },
+  "es": {
+    "decode": ["Decodificador Base64 para texto y archivos", "Decodifica Base64 y Base64URL en tu navegador. Lee el texto en UTF-8 u otra codificación, o descarga el archivo original."],
+    "encode": ["Codificador Base64 para texto y archivos", "Codifica texto en Base64 o Base64URL con la codificación de caracteres que elijas. Convierte archivos a Base64 en tu navegador y descarga el resultado."],
+    "guides": ["Guías de Base64 con ejemplos", "Resuelve errores de Base64, entiende el relleno y Base64URL, y aprende a trabajar con texto Unicode mediante ejemplos en JavaScript."]
+  },
+  "pt-BR": {
+    "decode": ["Decodificador Base64 para textos e arquivos", "Decodifique Base64 e Base64URL no navegador. Leia o texto em UTF-8 ou outra codificação ou baixe o arquivo original."],
+    "encode": ["Codificador Base64 para textos e arquivos", "Codifique textos em Base64 ou Base64URL com a codificação de caracteres que preferir. Converta arquivos em Base64 no navegador e baixe o resultado."],
+    "guides": ["Guias de Base64 com exemplos", "Resolva erros de Base64, entenda o preenchimento e o Base64URL e aprenda a trabalhar com texto Unicode com exemplos em JavaScript."]
+  },
+  "de": {
+    "decode": ["Base64-Decoder für Text und Dateien", "Dekodiere Base64 und Base64URL im Browser. Lies den Text als UTF-8 oder mit einer anderen Zeichenkodierung oder lade die Originaldatei herunter."],
+    "encode": ["Base64-Encoder für Text und Dateien", "Kodiere Text mit der gewünschten Zeichenkodierung als Base64 oder Base64URL. Wandle Dateien im Browser in Base64 um und lade das Ergebnis herunter."],
+    "guides": ["Base64-Anleitungen mit Beispielen", "Behebe Base64-Fehler, lerne Base64URL und Padding kennen und verarbeite Unicode-Text anhand von JavaScript-Beispielen."]
+  },
+  "ja": {
+    "decode": ["Base64デコード · テキスト変換とファイル復元", "Base64とBase64URLをブラウザーでデコードできます。UTF-8などの文字コードを選んでテキストを表示したり、元のファイルを復元したりできます。"],
+    "encode": ["Base64エンコード · テキストとファイルの変換", "文字コードを選んでテキストをBase64またはBase64URLに変換できます。ファイルはブラウザーでBase64に変換し、結果を保存できます。"],
+    "guides": ["Base64実践ガイド", "文字化けやデコードエラーの原因、Base64URLとの違い、パディングの仕組みを、JavaScriptなどの具体例で確認できます。"]
+  },
+  "zh-CN": {
+    "decode": ["Base64 在线解码与文件还原", "在浏览器中解码 Base64 和 Base64URL。选择 UTF-8 或其他字符编码读取文本，或还原并下载原始文件。"],
+    "encode": ["Base64 在线编码 · 文本和文件转换", "选择字符编码，将文本转换为 Base64 或 Base64URL。也可以在浏览器中将文件转换为 Base64 并下载结果。"],
+    "guides": ["Base64 实用指南与示例", "用具体示例排查 Base64 解码错误和乱码，了解 Base64URL 与填充规则，并在 JavaScript 中处理 Unicode 文本。"]
+  },
+  "fr": {
+    "decode": ["Décodeur Base64 pour textes et fichiers", "Décodez le Base64 et le Base64URL dans votre navigateur. Lisez le texte avec le bon encodage ou restaurez le fichier d’origine."],
+    "encode": ["Encodeur Base64 pour textes et fichiers", "Encodez le texte en Base64 ou Base64URL avec l’encodage de caractères de votre choix. Convertissez un fichier en Base64 dans votre navigateur."],
+    "guides": ["Guides Base64 avec exemples", "Résolvez les erreurs de décodage, comprenez le remplissage et le Base64URL, et traitez le texte Unicode à l’aide d’exemples en JavaScript."]
+  },
+  "it": {
+    "decode": ["Decodificatore Base64 per testo e file", "Decodifica Base64 e Base64URL nel browser. Leggi il testo in UTF-8 o in un’altra codifica, oppure scarica il file originale."],
+    "encode": ["Codificatore Base64 per testo e file", "Codifica il testo in Base64 o Base64URL scegliendo la codifica dei caratteri. Converti i file in Base64 nel browser e scarica il risultato."],
+    "guides": ["Guide pratiche a Base64 con esempi", "Risolvi gli errori di decodifica, scopri come funzionano Base64URL e padding e gestisci il testo Unicode con esempi in JavaScript."]
+  },
+  "nl": {
+    "decode": ["Base64-decoder voor tekst en bestanden", "Decodeer Base64 en Base64URL in je browser. Lees de tekst in UTF-8 of een andere tekencodering, of download het oorspronkelijke bestand."],
+    "encode": ["Base64-encoder voor tekst en bestanden", "Zet tekst met de gewenste tekencodering om naar Base64 of Base64URL. Converteer bestanden in je browser naar Base64 en download het resultaat."],
+    "guides": ["Base64-handleidingen met voorbeelden", "Los decodeerfouten op, ontdek hoe Base64URL en opvulling werken en verwerk Unicode-tekst aan de hand van JavaScript-voorbeelden."]
+  },
+  "hi": {
+    "decode": ["टेक्स्ट और फ़ाइलों के लिए Base64 डिकोडर", "ब्राउज़र में Base64 और Base64URL डिकोड करें। UTF-8 या किसी दूसरी एन्कोडिंग में टेक्स्ट पढ़ें या मूल फ़ाइल डाउनलोड करें।"],
+    "encode": ["टेक्स्ट और फ़ाइलों के लिए Base64 एन्कोडर", "अपनी पसंद की कैरेक्टर एन्कोडिंग में टेक्स्ट को Base64 या Base64URL में बदलें। ब्राउज़र में फ़ाइलों को Base64 में बदलें और नतीजा डाउनलोड करें।"],
+    "guides": ["उदाहरणों के साथ Base64 गाइड", "Base64 की त्रुटियाँ ठीक करें, पैडिंग और Base64URL को समझें और JavaScript के उदाहरणों से Unicode टेक्स्ट बदलना सीखें।"]
+  },
+  "ru": {
+    "decode": ["Декодер Base64 для текста и файлов", "Декодируйте Base64 и Base64URL в браузере. Читайте текст в UTF-8 или другой кодировке либо скачайте исходный файл."],
+    "encode": ["Кодировщик Base64 для текста и файлов", "Выберите кодировку текста и преобразуйте его в Base64 или Base64URL. Преобразуйте файлы в Base64 в браузере и скачайте результат."],
+    "guides": ["Руководства по Base64 с примерами", "Исправляйте ошибки декодирования, разберитесь с Base64URL и символами заполнения и работайте с Unicode на примерах JavaScript."]
+  }
+}

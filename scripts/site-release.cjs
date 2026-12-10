@@ -6,6 +6,11 @@ const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
 const origin = 'https://decodex.fyi';
 const settingsPage = 'analytics-settings.html';
+const localeFolders = ['', 'ko/', 'es/', 'pt-br/', 'de/', 'ja/', 'zh-cn/', 'fr/', 'it/', 'nl/', 'hi/', 'ru/'];
+const noindexRoutes = [
+  ...localeFolders.flatMap(folder => ['about.html', 'privacy.html', 'contact.html'].map(page => '/' + folder + page)),
+  ...localeFolders.filter(folder => folder !== '' && folder !== 'ko/').map(folder => '/' + folder + 'base64-korean.html'),
+];
 
 function sitemapRoutes(directory) {
   const sitemap = fs.readFileSync(path.join(directory, 'sitemap.xml'), 'utf8');
@@ -14,6 +19,16 @@ function sitemapRoutes(directory) {
     if (address.origin !== origin || address.search || address.hash) throw new Error(`Invalid sitemap URL ${url}`);
     return address.pathname;
   });
+}
+
+function writeSitemapDates(dates) {
+  const sitemapFile = path.join(root, 'sitemap.xml');
+  const sitemap = fs.readFileSync(sitemapFile, 'utf8');
+  const updated = sitemap.replace(/(<loc>([^<]+)<\/loc>)(?:<lastmod>[^<]+<\/lastmod>)?/g, (entry, location, canonical) => {
+    const modified = dates.get(canonical);
+    return modified ? `${location}<lastmod>${modified}</lastmod>` : entry;
+  });
+  fs.writeFileSync(sitemapFile, updated);
 }
 
 function pageFile(route) {
@@ -41,4 +56,4 @@ function checksum(content) {
   return createHash('sha256').update(content).digest('hex');
 }
 
-module.exports = { root, output, origin, settingsPage, sitemapRoutes, pageFile, publisherId, fingerprint, checksum };
+module.exports = { root, output, origin, settingsPage, noindexRoutes, sitemapRoutes, writeSitemapDates, pageFile, publisherId, fingerprint, checksum };

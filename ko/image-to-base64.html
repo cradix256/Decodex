@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PNG, JPEG, WebP, GIF, SVG 이미지를 브라우저에서 바로 Base64 문자열, Data URL, HTML img 태그, CSS background-image 코드로 변환하세요.">
+  <title>이미지 Base64 변환 · Data URL, HTML, CSS 코드 생성 | 디코덱스</title>
+  <link rel="canonical" href="https://decodex.fyi/ko/image-to-base64.html">
+  <link rel="alternate" hreflang="en" href="https://decodex.fyi/image-to-base64.html">
+  <link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/image-to-base64.html">
+  <link rel="alternate" hreflang="x-default" href="https://decodex.fyi/image-to-base64.html">
+  <link rel="icon" href="https://decodex.fyi/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+  <link rel="icon" type="image/png" href="https://decodex.fyi/decodexFavicon.png" sizes="96x96">
+  <meta name="color-scheme" content="light dark">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/tools.css">
+  <script src="/language.js" defer></script>
+  <script src="/image-tool.js" defer></script>
+  <script src="/analytics-preferences.js" data-google-analytics></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"이미지 Base64 변환 (인코딩)","url":"https://decodex.fyi/ko/image-to-base64.html","description":"PNG, JPEG, WebP, GIF, SVG 이미지를 브라우저에서 바로 Base64 문자열, Data URL, HTML img 태그, CSS background-image 코드로 변환하세요.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"디코덱스","item":"https://decodex.fyi/ko/"},{"@type":"ListItem","position":2,"name":"이미지 → Base64","item":"https://decodex.fyi/ko/image-to-base64.html"}]}]</script>
+<script id="seo-structured-data" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"원본 이미지보다 Base64 문자열 크기가 커지는 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"Base64는 바이너리 3바이트를 ASCII 문자 4개로 표현하기 때문에 원본 대비 약 33% 크기가 증가합니다."}},{"@type":"Question","name":"선택한 이미지가 외부 서버에 업로드되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 브라우저의 FileReader API를 사용해 내 기기 안에서만 변환됩니다."}}]}</script>
+<meta property="og:title" content="이미지 Base64 변환 · Data URL, HTML, CSS 코드 생성 | 디코덱스">
+<meta property="og:description" content="PNG, JPEG, WebP, GIF, SVG 이미지를 브라우저에서 바로 Base64 문자열, Data URL, HTML img 태그, CSS background-image 코드로 변환하세요.">
+<meta property="og:url" content="https://decodex.fyi/ko/image-to-base64.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head>
+<body data-lang="ko" data-tool="image-to-base64">
+  <header class="header">
+    <a class="brand" href="/ko/"><img src="/decodexLogo.webp" alt="디코덱스 홈" width="480" height="160"></a>
+    <nav class="site-navigation" aria-label="주 메뉴"><a href="/ko/">디코딩</a><a href="/ko/encode.html">인코딩</a><a href="/ko/guides.html">가이드</a></nav>
+    <div class="header-tools">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">다크 모드</span></button>
+      <nav class="language-switch" aria-label="언어"><details class="language-menu"><summary>🌐 한국어</summary><div class="language-options"><a href="/image-to-base64.html" lang="en" hreflang="en">English</a><a href="/ko/image-to-base64.html" lang="ko" hreflang="ko" aria-current="page">한국어</a></div></details></nav>
+    </div>
+  </header>
+  <main class="tool-page">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/ko/">Decodex</a> → <span>이미지 → Base64</span></nav>
+    <section class="intro">
+      <p class="eyebrow">무료 온라인 이미지 BASE64 인코더</p>
+      <h1>이미지 Base64 변환 (인코딩)</h1>
+      <p class="description">PNG, JPEG, WebP, GIF, SVG 이미지를 브라우저에서 바로 Base64 문자열, Data URL, HTML img 태그, CSS background-image 코드로 변환하세요.</p>
+    </section>
+    <nav class="tool-tabs" aria-label="전용 변환 도구"><a href="/ko/">Base64 디코딩</a><a href="/ko/encode.html">Base64 인코딩</a><a href="/ko/base64-to-image.html">Base64 → 이미지</a><a href="/ko/image-to-base64.html" aria-current="page">이미지 → Base64</a><a href="/ko/jwt-decoder.html">JWT 디코더</a></nav>
+    <div class="tool-grid">
+  <section class="tool-panel" aria-labelledby="img-up-label">
+    <div class="tool-panel-header">
+      <h2 id="img-up-label">이미지 파일 선택</h2>
+    </div>
+    <input class="sr-only" type="file" id="img-file-input" accept="image/*">
+    <label class="tool-dropzone" id="img-dropzone" for="img-file-input">
+      <strong>이미지를 끌어다 놓거나 클릭해 선택하세요</strong>
+      <span>PNG, JPEG, WebP, GIF, SVG, ICO, BMP · 최대 25 MB · 서버 전송 없음</span>
+    </label>
+    <p id="tool-status" class="tool-status" role="status" aria-live="polite"></p>
+    <div id="img-upload-meta" class="tool-meta" aria-live="polite"></div>
+    <div class="image-preview-box">
+      <img id="img-upload-preview" alt="선택한 이미지 미리보기" hidden>
+      <p id="img-upload-empty" class="image-preview-empty">이미지를 선택하면 미리보기와 Base64 코드가 생성됩니다.</p>
+    </div>
+  </section>
+  <section class="tool-panel" aria-labelledby="img-out-label">
+    <div class="tool-panel-header">
+      <h2 id="img-out-label">생성된 Base64 출력</h2>
+    </div>
+    <div class="tool-output-stack">
+      <div class="tool-output-card">
+        <div class="tool-panel-header"><label for="out-raw-base64">순수 Base64</label><button type="button" class="tool-secondary-btn" data-copy-target="out-raw-base64" disabled>복사</button></div>
+        <textarea id="out-raw-base64" class="tool-textarea compact" readonly placeholder="iVBORw0KGgo..."></textarea>
+      </div>
+      <div class="tool-output-card">
+        <div class="tool-panel-header"><label for="out-data-url">Data URL</label><button type="button" class="tool-secondary-btn" data-copy-target="out-data-url" disabled>복사</button></div>
+        <textarea id="out-data-url" class="tool-textarea compact" readonly placeholder="data:image/png;base64,..."></textarea>
+      </div>
+      <div class="tool-output-card">
+        <div class="tool-panel-header"><label for="out-html-tag">HTML &lt;img&gt; 태그</label><button type="button" class="tool-secondary-btn" data-copy-target="out-html-tag" disabled>복사</button></div>
+        <textarea id="out-html-tag" class="tool-textarea compact" readonly placeholder="&lt;img src=&quot;data:image/png;base64,...&quot;&gt;"></textarea>
+      </div>
+      <div class="tool-output-card">
+        <div class="tool-panel-header"><label for="out-css-bg">CSS background-image</label><button type="button" class="tool-secondary-btn" data-copy-target="out-css-bg" disabled>복사</button></div>
+        <textarea id="out-css-bg" class="tool-textarea compact" readonly placeholder="background-image: url(&quot;data:image/png;base64,...&quot;);"></textarea>
+      </div>
+    </div>
+  </section>
+</div>
+<section class="tool-guide">
+  <h2>이미지를 Base64로 변환해 쓰는 경우</h2>
+  <p>작은 아이콘, 파비콘, 이메일 인라인 이미지, JSON API 페이로드에 이미지를 직접 포함할 때 Base64 Data URL을 사용하면 추가 HTTP 요청을 줄일 수 있습니다. 다만 Base64 인코딩 시 용량이 약 33% 늘어나므로 대용량 사진보다는 수 KB~수십 KB 이하의 작은 리소스에 적합합니다.</p>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>원본 이미지보다 Base64 문자열 크기가 커지는 이유는 무엇인가요?</summary><p>Base64는 바이너리 3바이트를 ASCII 문자 4개로 표현하기 때문에 원본 대비 약 33% 크기가 증가합니다.</p></details>
+  <details><summary>선택한 이미지가 외부 서버에 업로드되나요?</summary><p>아니요. 브라우저의 FileReader API를 사용해 내 기기 안에서만 변환됩니다.</p></details>
+  <p>관련 도구: <a href="/ko/base64-to-image.html">Base64 → 이미지 복원 →</a> · <a href="/ko/articles/base64-file-size.html">Base64 파일 용량 증가 계산하기</a></p>
+</section>
+<section class="other-tools" aria-labelledby="other-tools-title">
+  <div>
+    <h2 id="other-tools-title">다른 온라인 도구</h2>
+    <p>이미지 변환부터 키보드 테스트까지, 브라우저에서 바로 사용할 수 있어요.</p>
+  </div>
+  <a class="other-tools-link" href="https://altomono.com/">Altomono 도구 보기 <span aria-hidden="true">↗</span></a>
+</section>
+</main>
+  <footer><span>© Decodex</span><nav class="footer-links" aria-label="사이트 정보"><a href="/ko/guides.html">가이드</a><a href="/ko/about.html">사이트 소개</a><a href="/ko/privacy.html">개인정보처리방침</a><a href="/ko/contact.html">문의</a></nav></footer>
+</body>
+</html>

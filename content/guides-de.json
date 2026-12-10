@@ -1,5 +1,6 @@
 {
   "base64url": {
+    "lastModified": "2026-11-26",
     "title": "Base64 und Base64URL: Unterschiede, Padding und Beispiele",
     "description": "Vergleiche Base64 und Base64URL, + / und - _, Padding und UTF-8-Dekodierung anhand geprüfter Beispiele.",
     "intro": "Base64URL stellt dieselben Bytes wie Base64 dar, ändert aber zwei Zeichen für die Verwendung in URLs. Decodex akzeptiert beide Formate und zeigt UTF-8-Text an. Das Beispiel aus der Tabelle lässt sich direkt im Konverter prüfen.",
@@ -14,7 +15,7 @@
       ],
       [
         "Umwandeln und kontrollieren",
-        "Kodiere zuerst die Bytes als Base64, ersetze + durch - und / durch _, und entferne nur abschließende =, wenn das Protokoll dies erlaubt. Decodex erzeugt standardmäßiges Base64 mit Padding und akzeptiert Base64URL beim Dekodieren. Das Lesen eines JWT-Segments prüft weder Signatur noch Ablaufzeit oder Berechtigungen; das Werkzeug validiert keine Tokens."
+        "Wähle im Decodex-Encoder das Ausgabeformat Base64URL, wenn die API die URL-sichere Variante ohne Padding erwartet. Für 😀 erhältst du 8J-YgA. Im Standardformat mit Padding erhältst du 8J+YgA==. Wenn das Protokoll Base64URL mit Padding verlangt, muss die Ausgabe für dieses Beispiel 8J-YgA== lauten. Der Decoder akzeptiert beide Varianten. Das Lesen eines JWT-Segments prüft weder Signatur noch Ablaufzeit oder Berechtigungen."
       ]
     ],
     "faq": [
@@ -25,13 +26,14 @@
     ]
   },
   "base64-padding": {
+    "lastModified": "2026-11-26",
     "title": "Base64-Padding: Was = und == bedeuten",
     "description": "Base64-Padding mit f, fo und foo verstehen. Fehlende Füllzeichen, ungültige Längen und teilweise gefüllte Zeichenfolgen prüfen.",
     "intro": "Ein abschließendes = ist Padding und kein Zeichen des ursprünglichen Texts. Base64 stellt drei Bytes mit vier Zeichen dar. Eine letzte Gruppe aus einem Byte benötigt ==, eine aus zwei Bytes benötigt = im gepolsterten Format.",
     "sections": [
       [
         "Bytes statt Buchstaben zählen",
-        "Jedes Datenzeichen steht für sechs Bits. Drei Bytes ergeben 24 Bits und vier Zeichen. Umlaute und Emojis können mehrere UTF-8-Bytes belegen: 😀 belegt vier Bytes und ergibt 8J+YgA==. Die Tabelle vergleicht Eingaben aus einem, zwei und drei Bytes."
+        "Zähle die UTF-8-Bytes vor der Kodierung. u besteht aus einem Byte und ergibt dQ==. ü besteht aus den zwei Bytes C3 BC und ergibt w7w=. In für sind es durch das ü vier Bytes: Die ersten drei Bytes ergeben eine vollständige Gruppe, für das verbleibende Byte braucht es ==. Das Ergebnis lautet ZsO8cg==."
       ],
       [
         "Fehlendes Padding wiederherstellen",
@@ -50,6 +52,7 @@
     ]
   },
   "javascript-base64": {
+    "lastModified": "2026-11-26",
     "title": "JavaScript und Unicode-Base64: btoa()-Fehler mit UTF-8 beheben",
     "description": "Umlaute, Koreanisch und Emojis mit TextEncoder kodieren und mit atob und TextDecoder dekodieren. Geprüfter UTF-8-Code mit Beispielen.",
     "intro": "btoa() erwartet eine Binärzeichenfolge mit Codeeinheiten im Ein-Byte-Bereich. Es wandelt Text nicht automatisch in UTF-8 um. Koreanisch, Hindi und viele Emojis können InvalidCharacterError auslösen. Verwende explizite UTF-8-Bytes für verlässliche Ergebnisse.",
@@ -60,7 +63,7 @@
       ],
       [
         "Den vollständigen Hin- und Rückweg prüfen",
-        "안녕하세요 😀 ergibt 7JWI64WV7ZWY7IS47JqUIPCfmIA=. Die Dekodierung muss Text, Leerzeichen und Emoji unverändert wiederherstellen. Der Beispiellink öffnet den Konverter mit festgelegten öffentlichen Daten, ohne Benutzereingaben in die URL aufzunehmen. Decodex verarbeitet lokal bis zu 5 MB UTF-8-Text."
+        "btoa(\"Grüße\") liefert R3L832U= ohne Fehlermeldung, weil die fünf Codeeinheiten jeweils in ein Byte passen. Das Ergebnis verwendet FC für ü und DF für ß. Für eine UTF-8-Schnittstelle liefert die Kodierung mit TextEncoder dagegen R3LDvMOfZQ==. Der strenge UTF-8-Decoder lehnt die erste Variante ab. Kopiere Grüße in den Encoder und vergleiche das Ergebnis im Standardformat."
       ],
       [
         "Den fehlerhaften Schritt erkennen",
