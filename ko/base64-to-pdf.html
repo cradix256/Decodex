@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="JVBERi0로 시작하는 Base64 문자열을 브라우저에서 바로 PDF로 복원해 미리보기·다운로드하거나, PDF 파일을 Base64 및 Data URL로 변환하세요. 서버 전송 없이 로컬에서 처리됩니다.">
+  <title>Base64 PDF 변환 · 미리보기, 다운로드 및 PDF 인코딩 | 디코덱스</title>
+  <link rel="canonical" href="https://decodex.fyi/ko/base64-to-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://decodex.fyi/base64-to-pdf.html">
+<link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/base64-to-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/base64-to-pdf.html">
+<link rel="icon" href="https://decodex.fyi/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+  <link rel="icon" type="image/png" href="https://decodex.fyi/decodexFavicon.png" sizes="96x96">
+  <meta name="color-scheme" content="light dark">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/tools.css">
+  <script src="/language.js" defer></script>
+  <script src="/pdf-tool.js" defer></script>
+  <script src="/analytics-preferences.js" data-google-analytics></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 ↔ PDF 변환기 (미리보기 · 다운로드)","url":"https://decodex.fyi/ko/base64-to-pdf.html","description":"JVBERi0로 시작하는 Base64 문자열을 브라우저에서 바로 PDF로 복원해 미리보기·다운로드하거나, PDF 파일을 Base64 및 Data URL로 변환하세요. 서버 전송 없이 로컬에서 처리됩니다.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"디코덱스","item":"https://decodex.fyi/ko/"},{"@type":"ListItem","position":2,"name":"Base64 ↔ PDF","item":"https://decodex.fyi/ko/base64-to-pdf.html"}]}]</script>
+<script id="seo-structured-data" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"계약서나 민감한 PDF 파일이 서버로 업로드되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. Base64 → PDF 복원과 PDF → Base64 변환 모두 사용자의 브라우저 메모리 안에서만 처리되며 외부 서버로 전송되지 않습니다."}},{"@type":"Question","name":"25 MB보다 큰 PDF 파일도 변환할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"25 MB 초과(최대 100 MB) 대용량 파일은 스트리밍 방식의 파일 디코더 또는 파일 인코더를 이용하세요."}}]}</script>
+<meta property="og:title" content="Base64 PDF 변환 · 미리보기, 다운로드 및 PDF 인코딩 | 디코덱스">
+<meta property="og:description" content="JVBERi0로 시작하는 Base64 문자열을 브라우저에서 바로 PDF로 복원해 미리보기·다운로드하거나, PDF 파일을 Base64 및 Data URL로 변환하세요. 서버 전송 없이 로컬에서 처리됩니다.">
+<meta property="og:url" content="https://decodex.fyi/ko/base64-to-pdf.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head>
+<body data-lang="ko" data-tool="base64-to-pdf">
+  <header class="header">
+    <a class="brand" href="/ko/"><img src="/decodexLogo.webp" alt="디코덱스 홈" width="480" height="160"></a>
+    <nav class="site-navigation" aria-label="주 메뉴"><a href="/ko/">디코딩</a><a href="/ko/encode.html">인코딩</a><a href="/ko/guides.html">가이드</a></nav>
+    <div class="header-tools">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">다크 모드</span></button>
+      <nav class="language-switch" aria-label="언어"><details class="language-menu"><summary>🌐 한국어</summary><div class="language-options"><a href="/base64-to-pdf.html" lang="en" hreflang="en">English</a><a href="/ko/base64-to-pdf.html" lang="ko" hreflang="ko" aria-current="page">한국어</a></div></details></nav>
+    </div>
+  </header>
+  <main class="tool-page">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/ko/">Decodex</a> → <span>Base64 ↔ PDF</span></nav>
+    <section class="intro">
+      <p class="eyebrow">무료 로컬 BASE64 PDF 변환 도구</p>
+      <h1>Base64 ↔ PDF 변환기 (미리보기 · 다운로드)</h1>
+      <p class="description">JVBERi0로 시작하는 Base64 문자열을 브라우저에서 바로 PDF로 복원해 미리보기·다운로드하거나, PDF 파일을 Base64 및 Data URL로 변환하세요. 서버 전송 없이 로컬에서 처리됩니다.</p>
+    </section>
+    <nav class="tool-tabs" aria-label="전용 변환 도구"><a href="/ko/">Base64 디코딩</a><a href="/ko/encode.html">Base64 인코딩</a><a href="/ko/base64-to-image.html">Base64 → 이미지</a><a href="/ko/image-to-base64.html">이미지 → Base64</a><a href="/ko/base64-to-pdf.html" aria-current="page">Base64 ↔ PDF</a><a href="/ko/jwt-decoder.html">JWT 디코더</a><a href="/ko/url-encoder-decoder.html">URL 인코더·디코더</a><a href="/ko/hex-base64-converter.html">Hex ↔ Base64</a></nav>
+    <div class="tool-grid">
+  <section class="tool-panel" aria-labelledby="pdf-b64-in-label">
+    <div class="tool-panel-header">
+      <label id="pdf-b64-in-label" for="pdf-b64-input">Base64 → PDF (Base64 또는 Data URL 입력)</label>
+      <div class="tool-button-row">
+        <button type="button" id="pdf-sample-btn" class="tool-secondary-btn">샘플 PDF 넣기</button>
+        <button type="button" id="pdf-clear-btn" class="tool-secondary-btn">비우기</button>
+      </div>
+    </div>
+    <textarea id="pdf-b64-input" class="tool-textarea" placeholder="JVBERi0... 또는 data:application/pdf;base64,... 문자열을 붙여넣으세요" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <p id="pdf-decode-status" class="tool-status" role="status" aria-live="polite"></p>
+    <div id="pdf-decode-meta" class="tool-meta" aria-live="polite"></div>
+    <div class="tool-button-row">
+      <a id="pdf-download-btn" class="primary-button" hidden>PDF 다운로드 ↓</a>
+      <a id="pdf-open-btn" class="tool-secondary-btn" target="_blank" rel="noopener noreferrer" hidden>새 탭에서 열기 ↗</a>
+    </div>
+  </section>
+  <section class="tool-panel" aria-labelledby="pdf-preview-label">
+    <div class="tool-panel-header">
+      <h2 id="pdf-preview-label">복원된 PDF 미리보기</h2>
+    </div>
+    <iframe id="pdf-preview-frame" class="pdf-preview-frame" title="복원된 PDF 미리보기" hidden></iframe>
+    <div id="pdf-preview-empty" class="image-preview-box"><p class="image-preview-empty">Base64 PDF 문자열을 붙여넣으면 이곳에서 바로 미리보고 다운로드할 수 있습니다.</p></div>
+  </section>
+</div>
+<div class="tool-grid tool-section-gap">
+  <section class="tool-panel" aria-labelledby="pdf-up-label">
+    <div class="tool-panel-header">
+      <h2 id="pdf-up-label">PDF → Base64 (PDF 파일 선택)</h2>
+    </div>
+    <input class="sr-only" type="file" id="pdf-file-input" accept="application/pdf,.pdf">
+    <label class="tool-dropzone" id="pdf-dropzone" for="pdf-file-input">
+      <strong>PDF 파일을 끌어다 놓거나 클릭해 선택하세요</strong>
+      <span>최대 25 MB · 브라우저 내부 로컬 처리 (서버 전송 없음)</span>
+    </label>
+    <p id="pdf-encode-status" class="tool-status" role="status" aria-live="polite"></p>
+    <div id="pdf-encode-meta" class="tool-meta" aria-live="polite"></div>
+  </section>
+  <section class="tool-panel" aria-labelledby="pdf-out-label">
+    <div class="tool-panel-header">
+      <h2 id="pdf-out-label">PDF Base64 출력</h2>
+    </div>
+    <div class="tool-output-stack">
+      <div class="tool-output-card">
+        <div class="tool-panel-header"><label for="pdf-out-raw">순수 Base64</label><button type="button" class="tool-secondary-btn" data-copy-target="pdf-out-raw" disabled>복사</button></div>
+        <textarea id="pdf-out-raw" class="tool-textarea compact" readonly placeholder="JVBERi0xLjQK..."></textarea>
+      </div>
+      <div class="tool-output-card">
+        <div class="tool-panel-header"><label for="pdf-out-dataurl">Data URL</label><button type="button" class="tool-secondary-btn" data-copy-target="pdf-out-dataurl" disabled>복사</button></div>
+        <textarea id="pdf-out-dataurl" class="tool-textarea compact" readonly placeholder="data:application/pdf;base64,..."></textarea>
+      </div>
+    </div>
+  </section>
+</div>
+<section class="tool-guide">
+  <h2>Base64 PDF 문자열이 JVBERi0로 시작하는 이유</h2>
+  <p>모든 PDF 문서는 ASCII 헤더 <code>%PDF-</code>(16진수 <code>25 50 44 46 2D</code>)로 시작합니다. 이 5바이트를 Base64로 인코딩하면 항상 <code>JVBERi0</code>이 됩니다. 디코덱스는 복원된 바이트에서 <code>%PDF-</code> 헤더와 버전을 확인한 뒤 브라우저 로컬 Blob URL로 미리보기와 다운로드를 제공합니다.</p>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>계약서나 민감한 PDF 파일이 서버로 업로드되나요?</summary><p>아니요. Base64 → PDF 복원과 PDF → Base64 변환 모두 사용자의 브라우저 메모리 안에서만 처리되며 외부 서버로 전송되지 않습니다.</p></details>
+  <details><summary>25 MB보다 큰 PDF 파일도 변환할 수 있나요?</summary><p>25 MB 초과(최대 100 MB) 대용량 파일은 스트리밍 방식의 <a href="/ko/#file-converter">파일 디코더</a> 또는 <a href="/ko/encode.html#file-converter">파일 인코더</a>를 이용하세요.</p></details>
+  <p>관련 도구: <a href="/ko/base64-to-image.html">Base64 → 이미지 변환 →</a> · <a href="/ko/articles/base64-file-size.html">Base64 파일 용량 증가 계산 →</a></p>
+</section>
+<section class="other-tools" aria-labelledby="other-tools-title">
+  <div>
+    <h2 id="other-tools-title">다른 온라인 도구</h2>
+    <p>이미지 변환부터 키보드 테스트까지, 브라우저에서 바로 사용할 수 있어요.</p>
+  </div>
+  <a class="other-tools-link" href="https://altomono.com/">Altomono 도구 보기 <span aria-hidden="true">↗</span></a>
+</section>
+</main>
+  <footer><span>© Decodex</span><nav class="footer-links" aria-label="사이트 정보"><a href="/ko/guides.html">가이드</a><a href="/ko/about.html">사이트 소개</a><a href="/ko/privacy.html">개인정보처리방침</a><a href="/ko/contact.html">문의</a></nav></footer>
+</body>
+</html>

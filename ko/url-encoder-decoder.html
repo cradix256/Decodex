@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="퍼센트(%)로 인코딩된 한글 URL을 브라우저에서 바로 디코딩하거나 인코딩하세요. encodeURIComponent·encodeURI 선택, + 공백 처리, 쿼리 파라미터 자동 분해를 지원합니다.">
+  <title>URL 인코더 · 디코더 (한글 깨짐 복원 및 쿼리 파서) | 디코덱스</title>
+  <link rel="canonical" href="https://decodex.fyi/ko/url-encoder-decoder.html">
+  <link rel="alternate" hreflang="en" href="https://decodex.fyi/url-encoder-decoder.html">
+<link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/url-encoder-decoder.html">
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/url-encoder-decoder.html">
+<link rel="icon" href="https://decodex.fyi/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+  <link rel="icon" type="image/png" href="https://decodex.fyi/decodexFavicon.png" sizes="96x96">
+  <meta name="color-scheme" content="light dark">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/tools.css">
+  <script src="/language.js" defer></script>
+  <script src="/url-tool.js" defer></script>
+  <script src="/analytics-preferences.js" data-google-analytics></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"URL 인코더 · 디코더 (온라인 퍼센트 변환)","url":"https://decodex.fyi/ko/url-encoder-decoder.html","description":"퍼센트(%)로 인코딩된 한글 URL을 브라우저에서 바로 디코딩하거나 인코딩하세요. encodeURIComponent·encodeURI 선택, + 공백 처리, 쿼리 파라미터 자동 분해를 지원합니다.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"디코덱스","item":"https://decodex.fyi/ko/"},{"@type":"ListItem","position":2,"name":"URL 인코더·디코더","item":"https://decodex.fyi/ko/url-encoder-decoder.html"}]}]</script>
+<script id="seo-structured-data" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"공백이 %20으로 바뀔 때와 +로 바뀔 때의 차이는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"URL 경로(path)에서는 공백이 %20으로 표현되고, HTML 폼 쿼리 문자열(application/x-www-form-urlencoded)에서는 +가 공백을 뜻합니다. 상단 체크박스로 상황에 맞게 전환할 수 있습니다."}},{"@type":"Question","name":"입력한 URL이나 쿼리 값이 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 인코딩·디코딩과 쿼리 파라미터 분해는 사용자 브라우저 내부에서만 실행됩니다."}}]}</script>
+<meta property="og:title" content="URL 인코더 · 디코더 (한글 깨짐 복원 및 쿼리 파서) | 디코덱스">
+<meta property="og:description" content="퍼센트(%)로 인코딩된 한글 URL을 브라우저에서 바로 디코딩하거나 인코딩하세요. encodeURIComponent·encodeURI 선택, + 공백 처리, 쿼리 파라미터 자동 분해를 지원합니다.">
+<meta property="og:url" content="https://decodex.fyi/ko/url-encoder-decoder.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head>
+<body data-lang="ko" data-tool="url-encoder-decoder">
+  <header class="header">
+    <a class="brand" href="/ko/"><img src="/decodexLogo.webp" alt="디코덱스 홈" width="480" height="160"></a>
+    <nav class="site-navigation" aria-label="주 메뉴"><a href="/ko/">디코딩</a><a href="/ko/encode.html">인코딩</a><a href="/ko/guides.html">가이드</a></nav>
+    <div class="header-tools">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">다크 모드</span></button>
+      <nav class="language-switch" aria-label="언어"><details class="language-menu"><summary>🌐 한국어</summary><div class="language-options"><a href="/url-encoder-decoder.html" lang="en" hreflang="en">English</a><a href="/ko/url-encoder-decoder.html" lang="ko" hreflang="ko" aria-current="page">한국어</a></div></details></nav>
+    </div>
+  </header>
+  <main class="tool-page">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/ko/">Decodex</a> → <span>URL 인코더·디코더</span></nav>
+    <section class="intro">
+      <p class="eyebrow">무료 온라인 URL 퍼센트 인코딩·디코딩 도구</p>
+      <h1>URL 인코더 · 디코더 (온라인 퍼센트 변환)</h1>
+      <p class="description">퍼센트(%)로 인코딩된 한글 URL을 브라우저에서 바로 디코딩하거나 인코딩하세요. encodeURIComponent·encodeURI 선택, + 공백 처리, 쿼리 파라미터 자동 분해를 지원합니다.</p>
+    </section>
+    <nav class="tool-tabs" aria-label="전용 변환 도구"><a href="/ko/">Base64 디코딩</a><a href="/ko/encode.html">Base64 인코딩</a><a href="/ko/base64-to-image.html">Base64 → 이미지</a><a href="/ko/image-to-base64.html">이미지 → Base64</a><a href="/ko/base64-to-pdf.html">Base64 ↔ PDF</a><a href="/ko/jwt-decoder.html">JWT 디코더</a><a href="/ko/url-encoder-decoder.html" aria-current="page">URL 인코더·디코더</a><a href="/ko/hex-base64-converter.html">Hex ↔ Base64</a></nav>
+    <div class="tool-controls-bar">
+  <label>모드 <select id="url-mode"><option value="decode" selected>URL 디코딩</option><option value="encode">URL 인코딩</option></select></label>
+  <label>방식 <select id="url-scope"><option value="component" selected>파라미터 단위 (encodeURIComponent)</option><option value="uri">전체 주소 유지 (encodeURI)</option></select></label>
+  <label><input type="checkbox" id="url-plus-space" checked> <code>+</code>를 공백으로 처리 (쿼리 문자열)</label>
+</div>
+<div class="tool-grid">
+  <section class="tool-panel" aria-labelledby="url-in-label">
+    <div class="tool-panel-header">
+      <label id="url-in-label" for="url-input">URL 또는 텍스트 입력</label>
+      <div class="tool-button-row">
+        <button type="button" id="url-sample-btn" class="tool-secondary-btn">예제 넣기</button>
+        <button type="button" id="url-clear-btn" class="tool-secondary-btn">비우기</button>
+      </div>
+    </div>
+    <textarea id="url-input" class="tool-textarea" placeholder="%ED%95%9C%EA%B8%80... 형태의 인코딩된 URL이나 일반 텍스트를 붙여넣으세요" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <p id="tool-status" class="tool-status" role="status" aria-live="polite"></p>
+  </section>
+  <section class="tool-panel" aria-labelledby="url-out-label">
+    <div class="tool-panel-header">
+      <label id="url-out-label" for="url-output">변환 결과</label>
+      <div class="tool-button-row">
+        <button type="button" id="url-swap-btn" class="tool-secondary-btn">입출력 바꾸기 ⇄</button>
+        <button type="button" id="url-copy-btn" class="tool-secondary-btn" disabled>복사</button>
+      </div>
+    </div>
+    <textarea id="url-output" class="tool-textarea" readonly placeholder="변환 결과가 이곳에 표시됩니다."></textarea>
+    <table id="url-params-table" class="jwt-claims-table" hidden></table>
+  </section>
+</div>
+<section class="tool-guide">
+  <h2>encodeURIComponent와 encodeURI의 차이</h2>
+  <p>쿼리 파라미터 값 하나만 안전하게 인코딩할 때는 <code>/</code>, <code>?</code>, <code>&amp;</code>, <code>=</code>, <code>+</code>까지 모두 이스케이프하는 <strong>encodeURIComponent</strong>를 사용하세요. <code>https://</code>와 경로 구분자를 유지하면서 한글·공백만 변환할 때는 <strong>encodeURI</strong>를 선택하면 됩니다.</p>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>공백이 %20으로 바뀔 때와 +로 바뀔 때의 차이는 무엇인가요?</summary><p>URL 경로(path)에서는 공백이 <code>%20</code>으로 표현되고, HTML 폼 쿼리 문자열(<code>application/x-www-form-urlencoded</code>)에서는 <code>+</code>가 공백을 뜻합니다. 상단 체크박스로 상황에 맞게 전환할 수 있습니다.</p></details>
+  <details><summary>입력한 URL이나 쿼리 값이 서버로 전송되나요?</summary><p>아니요. 모든 인코딩·디코딩과 쿼리 파라미터 분해는 사용자 브라우저 내부에서만 실행됩니다.</p></details>
+  <p>관련 도구: <a href="/ko/base64url.html">Base64와 Base64URL 차이 →</a> · <a href="/ko/jwt-decoder.html">JWT 디코더 →</a></p>
+</section>
+<section class="other-tools" aria-labelledby="other-tools-title">
+  <div>
+    <h2 id="other-tools-title">다른 온라인 도구</h2>
+    <p>이미지 변환부터 키보드 테스트까지, 브라우저에서 바로 사용할 수 있어요.</p>
+  </div>
+  <a class="other-tools-link" href="https://altomono.com/">Altomono 도구 보기 <span aria-hidden="true">↗</span></a>
+</section>
+</main>
+  <footer><span>© Decodex</span><nav class="footer-links" aria-label="사이트 정보"><a href="/ko/guides.html">가이드</a><a href="/ko/about.html">사이트 소개</a><a href="/ko/privacy.html">개인정보처리방침</a><a href="/ko/contact.html">문의</a></nav></footer>
+</body>
+</html>

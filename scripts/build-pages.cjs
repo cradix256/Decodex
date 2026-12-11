@@ -9,7 +9,7 @@ const allPublicRoutes = [...new Set([...routes, ...noindexRoutes])];
 const assets = [
   'style.css', 'tools.css', 'home-toolbar.css', 'home-header.css', 'home-ads.css', 'text-converter.css',
   'guide-lab.css', 'charset-comparison.css', 'theme.js', 'language.js',
-  'analytics-preferences.js', 'function.js', 'image-tool.js', 'jwt-tool.js', 'charsets.js', 'charset-messages.js',
+  'analytics-preferences.js', 'function.js', 'image-tool.js', 'jwt-tool.js', 'url-tool.js', 'pdf-tool.js', 'hex-tool.js', 'charsets.js', 'charset-messages.js',
   'file-labels.js', 'file-codec.js', 'file-worker.js', 'file-converter.js',
   'guide-lab.js', 'guide-cases.js', 'charset-comparison.js',
   'decodexLogo.png', 'decodexLogo.webp', 'decodexFavicon.png', 'favicon.ico',

@@ -66,10 +66,10 @@ function extractFaqs(html) {
 
 function injectDiscoveryToolLinks(html, lang) {
   if (lang !== 'en' && lang !== 'ko') return html;
-  if (html.includes('href="base64-to-image.html"')) return html;
+  if (html.includes('href="url-encoder-decoder.html"')) return html;
   const links = lang === 'ko'
-    ? '<a href="base64-to-image.html">Base64 → 이미지 변환</a><a href="image-to-base64.html">이미지 → Base64 변환</a><a href="jwt-decoder.html">JWT 디코더</a>'
-    : '<a href="base64-to-image.html">Base64 to Image</a><a href="image-to-base64.html">Image to Base64</a><a href="jwt-decoder.html">JWT Decoder</a>';
+    ? '<a href="base64-to-image.html">Base64 → 이미지</a><a href="image-to-base64.html">이미지 → Base64</a><a href="base64-to-pdf.html">Base64 ↔ PDF</a><a href="jwt-decoder.html">JWT 디코더</a><a href="url-encoder-decoder.html">URL 인코더·디코더</a><a href="hex-base64-converter.html">Hex ↔ Base64</a>'
+    : '<a href="base64-to-image.html">Base64 to Image</a><a href="image-to-base64.html">Image to Base64</a><a href="base64-to-pdf.html">Base64 ↔ PDF</a><a href="jwt-decoder.html">JWT Decoder</a><a href="url-encoder-decoder.html">URL Encoder / Decoder</a><a href="hex-base64-converter.html">Hex ↔ Base64</a>';
   return html.replace(/(<nav class="guide-discovery"[^>]*>)/, `$1${links}`);
 }
 

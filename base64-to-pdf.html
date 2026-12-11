@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Decode Base64 strings (JVBERi0...) to a downloadable PDF with instant browser preview, or convert PDF files into raw Base64 and data:application/pdf URLs locally.">
+  <title>Base64 to PDF &amp; PDF to Base64 Converter Online | Decodex</title>
+  <link rel="canonical" href="https://decodex.fyi/base64-to-pdf.html">
+  <link rel="alternate" hreflang="en" href="https://decodex.fyi/base64-to-pdf.html">
+<link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/base64-to-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://decodex.fyi/base64-to-pdf.html">
+<link rel="icon" href="https://decodex.fyi/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+  <link rel="icon" type="image/png" href="https://decodex.fyi/decodexFavicon.png" sizes="96x96">
+  <meta name="color-scheme" content="light dark">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/tools.css">
+  <script src="/language.js" defer></script>
+  <script src="/pdf-tool.js" defer></script>
+  <script src="/analytics-preferences.js" data-google-analytics></script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 to PDF & PDF to Base64 Converter","url":"https://decodex.fyi/base64-to-pdf.html","description":"Decode Base64 strings (JVBERi0...) to a downloadable PDF with instant browser preview, or convert PDF files into raw Base64 and data:application/pdf URLs locally.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/"},{"@type":"ListItem","position":2,"name":"Base64 ↔ PDF","item":"https://decodex.fyi/base64-to-pdf.html"}]}]</script>
+<script id="seo-structured-data" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my PDF documents uploaded to any server?","acceptedAnswer":{"@type":"Answer","text":"No. Both Base64-to-PDF decoding and PDF-to-Base64 encoding run completely inside your browser memory. Sensitive invoices or contracts never leave your device."}},{"@type":"Question","name":"What if my PDF is larger than 25 MB?","acceptedAnswer":{"@type":"Answer","text":"For very large PDFs (up to 100 MB), use the streaming File Decoder or File Encoder which avoids rendering huge text inside a textarea."}}]}</script>
+<meta property="og:title" content="Base64 to PDF &amp; PDF to Base64 Converter Online | Decodex">
+<meta property="og:description" content="Decode Base64 strings (JVBERi0...) to a downloadable PDF with instant browser preview, or convert PDF files into raw Base64 and data:application/pdf URLs locally.">
+<meta property="og:url" content="https://decodex.fyi/base64-to-pdf.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
+</head>
+<body data-lang="en" data-tool="base64-to-pdf">
+  <header class="header">
+    <a class="brand" href="/"><img src="/decodexLogo.webp" alt="Decodex home" width="480" height="160"></a>
+    <nav class="site-navigation" aria-label="Main navigation"><a href="/">Decode</a><a href="/encode.html">Encode</a><a href="/guides.html">Guides</a></nav>
+    <div class="header-tools">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Dark mode</span></button>
+      <nav class="language-switch" aria-label="Language"><details class="language-menu"><summary>🌐 English</summary><div class="language-options"><a href="/base64-to-pdf.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/ko/base64-to-pdf.html" lang="ko" hreflang="ko">한국어</a></div></details></nav>
+    </div>
+  </header>
+  <main class="tool-page">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/">Decodex</a> → <span>Base64 ↔ PDF</span></nav>
+    <section class="intro">
+      <p class="eyebrow">FREE LOCAL BASE64 PDF CONVERTER</p>
+      <h1>Base64 to PDF &amp; PDF to Base64 Converter</h1>
+      <p class="description">Decode Base64 strings (JVBERi0...) to a downloadable PDF with instant browser preview, or convert PDF files into raw Base64 and data:application/pdf URLs locally.</p>
+    </section>
+    <nav class="tool-tabs" aria-label="Specialized tools"><a href="/">Base64 Decode</a><a href="/encode.html">Base64 Encode</a><a href="/base64-to-image.html">Base64 to Image</a><a href="/image-to-base64.html">Image to Base64</a><a href="/base64-to-pdf.html" aria-current="page">Base64 ↔ PDF</a><a href="/jwt-decoder.html">JWT Decoder</a><a href="/url-encoder-decoder.html">URL Encode / Decode</a><a href="/hex-base64-converter.html">Hex ↔ Base64</a></nav>
+    <div class="tool-grid">
+  <section class="tool-panel" aria-labelledby="pdf-b64-in-label">
+    <div class="tool-panel-header">
+      <label id="pdf-b64-in-label" for="pdf-b64-input">Base64 → PDF (Paste Base64 or Data URL)</label>
+      <div class="tool-button-row">
+        <button type="button" id="pdf-sample-btn" class="tool-secondary-btn">Try sample PDF</button>
+        <button type="button" id="pdf-clear-btn" class="tool-secondary-btn">Clear</button>
+      </div>
+    </div>
+    <textarea id="pdf-b64-input" class="tool-textarea" placeholder="Paste Base64 starting with JVBERi0... or data:application/pdf;base64,..." spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <p id="pdf-decode-status" class="tool-status" role="status" aria-live="polite"></p>
+    <div id="pdf-decode-meta" class="tool-meta" aria-live="polite"></div>
+    <div class="tool-button-row">
+      <a id="pdf-download-btn" class="primary-button" hidden>Download PDF ↓</a>
+      <a id="pdf-open-btn" class="tool-secondary-btn" target="_blank" rel="noopener noreferrer" hidden>Open in new tab ↗</a>
+    </div>
+  </section>
+  <section class="tool-panel" aria-labelledby="pdf-preview-label">
+    <div class="tool-panel-header">
+      <h2 id="pdf-preview-label">Decoded PDF preview</h2>
+    </div>
+    <iframe id="pdf-preview-frame" class="pdf-preview-frame" title="Decoded PDF preview" hidden></iframe>
+    <div id="pdf-preview-empty" class="image-preview-box"><p class="image-preview-empty">Paste a Base64 PDF string to preview and download it here.</p></div>
+  </section>
+</div>
+<div class="tool-grid tool-section-gap">
+  <section class="tool-panel" aria-labelledby="pdf-up-label">
+    <div class="tool-panel-header">
+      <h2 id="pdf-up-label">PDF → Base64 (Choose a PDF file)</h2>
+    </div>
+    <input class="sr-only" type="file" id="pdf-file-input" accept="application/pdf,.pdf">
+    <label class="tool-dropzone" id="pdf-dropzone" for="pdf-file-input">
+      <strong>Drag a PDF here or click to browse</strong>
+      <span>.pdf files up to 25 MB · processed locally in your browser</span>
+    </label>
+    <p id="pdf-encode-status" class="tool-status" role="status" aria-live="polite"></p>
+    <div id="pdf-encode-meta" class="tool-meta" aria-live="polite"></div>
+  </section>
+  <section class="tool-panel" aria-labelledby="pdf-out-label">
+    <div class="tool-panel-header">
+      <h2 id="pdf-out-label">PDF Base64 output</h2>
+    </div>
+    <div class="tool-output-stack">
+      <div class="tool-output-card">
+        <div class="tool-panel-header"><label for="pdf-out-raw">Raw Base64</label><button type="button" class="tool-secondary-btn" data-copy-target="pdf-out-raw" disabled>Copy</button></div>
+        <textarea id="pdf-out-raw" class="tool-textarea compact" readonly placeholder="JVBERi0xLjQK..."></textarea>
+      </div>
+      <div class="tool-output-card">
+        <div class="tool-panel-header"><label for="pdf-out-dataurl">Data URL</label><button type="button" class="tool-secondary-btn" data-copy-target="pdf-out-dataurl" disabled>Copy</button></div>
+        <textarea id="pdf-out-dataurl" class="tool-textarea compact" readonly placeholder="data:application/pdf;base64,..."></textarea>
+      </div>
+    </div>
+  </section>
+</div>
+<section class="tool-guide">
+  <h2>Why do Base64 PDFs start with JVBERi0?</h2>
+  <p>Every PDF file begins with the ASCII header <code>%PDF-</code> (hex <code>25 50 44 46 2D</code>). When those 5 bytes are Base64-encoded, they always produce <code>JVBERi0</code>. Decodex verifies this signature before creating the local Blob URL so corrupted or non-PDF inputs are caught immediately.</p>
+  <h2>Frequently asked questions</h2>
+  <details><summary>Are my PDF documents uploaded to any server?</summary><p>No. Both Base64-to-PDF decoding and PDF-to-Base64 encoding run completely inside your browser memory. Sensitive invoices or contracts never leave your device.</p></details>
+  <details><summary>What if my PDF is larger than 25 MB?</summary><p>For very large PDFs (up to 100 MB), use the streaming <a href="/#file-converter">File Decoder</a> or <a href="/encode.html#file-converter">File Encoder</a> which avoids rendering huge text inside a textarea.</p></details>
+  <p>Related: <a href="/base64-to-image.html">Base64 to Image →</a> · <a href="/articles/base64-file-size.html">Calculate Base64 file size overhead →</a></p>
+</section>
+<section class="other-tools" aria-labelledby="other-tools-title">
+  <div>
+    <h2 id="other-tools-title">More online tools</h2>
+    <p>Convert images, test your keyboard, and use other handy tools in your browser.</p>
+  </div>
+  <a class="other-tools-link" href="https://altomono.com/">Explore Altomono tools <span aria-hidden="true">↗</span></a>
+</section>
+</main>
+  <footer><span>© Decodex</span><nav class="footer-links" aria-label="Site information"><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav></footer>
+</body>
+</html>
