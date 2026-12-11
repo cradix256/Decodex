@@ -171,20 +171,26 @@ for (const route of noindexRoutes) {
   const filename = path.join(root, pageFile(route));
   let html = fs.readFileSync(filename, 'utf8');
   html = html.replace(/\s*<meta name="robots" content="[^"]*">/g, '');
+  html = html.replace(/\s*<script id="seo-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+  html = html.replace(/\bhref="((?:\.\/|encode\.html)?)\?example=([a-z0-9-]+)(?:#converter)?"/g, 'href="$1#example=$2"');
   html = html.replace(/<meta name="viewport"[^>]*>/, m => `${m}\n  <meta name="robots" content="noindex, follow">`);
   fs.writeFileSync(filename, html);
 }
 
-// Keep base64-korean.html hreflang restricted to its indexed EN/KO editions only.
-const koreanHreflang = [
-  `<link rel="alternate" hreflang="en" href="${origin}/base64-korean.html">`,
-  `<link rel="alternate" hreflang="ko" href="${origin}/ko/base64-korean.html">`,
-  `<link rel="alternate" hreflang="x-default" href="${origin}/base64-korean.html">`,
-].join('\n');
-for (const route of ['/base64-korean.html', '/ko/base64-korean.html']) {
-  const filename = path.join(root, pageFile(route));
+// Keep hreflang on all indexed EN/KO pages restricted to their indexed EN/KO pair only.
+for (const [, canonical] of fs.readFileSync(sitemapPath, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const pathname = new URL(canonical).pathname;
+  const basePath = pathname.startsWith('/ko/') ? pathname.slice(3) : pathname;
+  const enHref = origin + basePath;
+  const koHref = origin + '/ko' + basePath;
+  const pairHreflang = [
+    `<link rel="alternate" hreflang="en" href="${enHref}">`,
+    `<link rel="alternate" hreflang="ko" href="${koHref}">`,
+    `<link rel="alternate" hreflang="x-default" href="${enHref}">`,
+  ].join('\n');
+  const filename = path.join(root, pageFile(pathname));
   let html = fs.readFileSync(filename, 'utf8');
-  html = html.replace(/(?:<link rel="alternate" hreflang="[^"]+" href="[^"]+">\s*)+/, `${koreanHreflang}\n`);
+  html = html.replace(/(?:<link rel="alternate" hreflang="[^"]+" href="[^"]+">\s*)+/, `${pairHreflang}\n`);
   fs.writeFileSync(filename, html);
 }
 

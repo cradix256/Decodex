@@ -7,9 +7,12 @@ const output = path.join(root, 'dist');
 const origin = 'https://decodex.fyi';
 const settingsPage = 'analytics-settings.html';
 const localeFolders = ['', 'ko/', 'es/', 'pt-br/', 'de/', 'ja/', 'zh-cn/', 'fr/', 'it/', 'nl/', 'hi/', 'ru/'];
+const nonCoreFolders = localeFolders.filter(folder => folder !== '' && folder !== 'ko/');
+const localePages = ['', 'encode.html', 'about.html', 'privacy.html', 'contact.html', 'guides.html',
+  'base64-errors.html', 'base64-korean.html', 'base64url.html', 'base64-padding.html', 'javascript-base64.html'];
 const noindexRoutes = [
-  ...localeFolders.flatMap(folder => ['about.html', 'privacy.html', 'contact.html'].map(page => '/' + folder + page)),
-  ...localeFolders.filter(folder => folder !== '' && folder !== 'ko/').map(folder => '/' + folder + 'base64-korean.html'),
+  ...['', 'ko/'].flatMap(folder => ['about.html', 'privacy.html', 'contact.html'].map(page => '/' + folder + page)),
+  ...nonCoreFolders.flatMap(folder => localePages.map(page => '/' + folder + page)),
 ];
 
 function sitemapRoutes(directory) {

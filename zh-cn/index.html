@@ -2,8 +2,9 @@
 <html lang="zh-CN"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
   <meta name="google-site-verification" content="Cm98OmZVzYxYRo2uHkpDjDzFabqjTbHxmLgRPnfnQM0">
-  <meta name="description" content="在浏览器中解码 Base64 和 Base64URL。选择 UTF-8 或其他字符编码读取文本，或还原并下载原始文件。">
+  <meta name="description" content="在浏览器中将 Base64 或 Base64URL 还原为文本或文件。中文出现乱码时，可按来源选择 UTF-8、GBK 或 GB18030。">
   <title>Base64 在线解码与文件还原 | Decodex</title>
   <link rel="canonical" href="https://decodex.fyi/zh-cn/">
   <link rel="icon" href="https://decodex.fyi/favicon.ico" sizes="16x16 32x32 48x48 96x96">
@@ -13,6 +14,15 @@
 <script src="/theme.js?v=20261010b"></script>
   <link rel="stylesheet" href="/style.css?v=20261118a">
   <script src="/language.js?v=20261010b"></script>
+<meta property="og:title" content="Base64 在线解码与文件还原 | Decodex">
+<meta property="og:description" content="在浏览器中将 Base64 或 Base64URL 还原为文本或文件。中文出现乱码时，可按来源选择 UTF-8、GBK 或 GB18030。">
+<meta property="og:url" content="https://decodex.fyi/zh-cn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
 <link rel="alternate" hreflang="en" href="https://decodex.fyi/">
 <link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/">
 <link rel="alternate" hreflang="es" href="https://decodex.fyi/es/">
@@ -37,20 +47,10 @@
 <link rel="stylesheet" href="/home-ads.css">
 <link rel="stylesheet" href="/text-converter.css?v=20261125a">
 <script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
-<script id="seo-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Decodex","alternateName":["Decodex","디코덱스","decodex.fyi"],"url":"https://decodex.fyi/zh-cn/","inLanguage":"zh-CN"},{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 在线解码与文件还原","url":"https://decodex.fyi/zh-cn/","description":"在浏览器中解码 Base64 和 Base64URL。选择 UTF-8 或其他字符编码读取文本，或还原并下载原始文件。","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何解决解码乱码或UTF-8错误？","acceptedAnswer":{"@type":"Answer","text":"Base64保存字节，不包含原始字符编码信息。默认使用UTF-8。如果原始数据使用GB18030、Shift_JIS或EUC-KR / CP949，请在结果框上方选择相同编码。 工具不会自动识别字符编码。即使没有报错，选错编码也可能得到错误文本，请与原文比较。图片、PDF和压缩数据不是文本。"}},{"@type":"Question","name":"所有Base64都以=结尾吗？","acceptedAnswer":{"@type":"Answer","text":"不是。当字节数是3的倍数时，无需填充。某些协议也会明确省略填充。"}},{"@type":"Question","name":"Base64能保护文本吗？","acceptedAnswer":{"@type":"Answer","text":"Base64是一种可逆的数据表示方式，并非加密。它不能保护密码或其他秘密信息。"}}]}]</script>
-<meta property="og:title" content="Base64 在线解码与文件还原 | Decodex">
-<meta property="og:description" content="在浏览器中解码 Base64 和 Base64URL。选择 UTF-8 或其他字符编码读取文本，或还原并下载原始文件。">
-<meta property="og:url" content="https://decodex.fyi/zh-cn/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Decodex">
-<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
-<meta property="og:image:width" content="2172">
-<meta property="og:image:height" content="724">
-<meta property="og:image:alt" content="Decodex">
 </head><body class="home-converter" data-lang="zh-CN" data-mode="decode">
 <aside class="home-ad home-ad-left" aria-label="广告"><span>广告</span></aside>
 <aside class="home-ad home-ad-right" aria-label="广告"><span>广告</span></aside><header class="header"><a class="brand" href="/zh-cn/"><img src="/decodexLogo.webp" alt="Decodex 首页" width="480" height="160"></a>
-<nav class="site-navigation" aria-label="主导航"><a href="/zh-cn/" aria-current="page">解码</a><a href="/zh-cn/encode.html">编码</a><a href="/zh-cn/guides.html">指南</a></nav><div class="header-tools"><span class="header-note"><span class="status-dot"></span> 免费在线工具</span><button id="theme-toggle" class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">深色模式</span></button><nav class="language-switch" aria-label="语言"><details class="language-menu"><summary><svg class="language-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 5 4 13 0 18-4-5-4-13 0-18Z"/></svg><span>简体中文</span><svg class="language-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="language-options"><a href="/" lang="en" hreflang="en">English</a><a href="/ko/" lang="ko" hreflang="ko">한국어</a><a href="/zh-cn/" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/hi/" lang="hi" hreflang="hi">हिन्दी</a><a href="/ru/" lang="ru" hreflang="ru">Русский</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="/de/" lang="de" hreflang="de">Deutsch</a><a href="/ja/" lang="ja" hreflang="ja">日本語</a><a href="/it/" lang="it" hreflang="it">Italiano</a><a href="/nl/" lang="nl" hreflang="nl">Nederlands</a></div></details></nav></div></header><main><section class="text-converter"><section class="intro"><p class="eyebrow">DECODEX · BASE64 · UTF-8</p><h1 id="page-title">Base64 在线解码与文件还原</h1><p class="description">在浏览器中解码 Base64 和 Base64URL。选择 UTF-8 或其他字符编码读取文本，或还原并下载原始文件。</p></section>
+<nav class="site-navigation" aria-label="主导航"><a href="/zh-cn/" aria-current="page">解码</a><a href="/zh-cn/encode.html">编码</a><a href="/zh-cn/guides.html">指南</a></nav><div class="header-tools"><span class="header-note"><span class="status-dot"></span> 免费在线工具</span><button id="theme-toggle" class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">深色模式</span></button><nav class="language-switch" aria-label="语言"><details class="language-menu"><summary><svg class="language-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 5 4 13 0 18-4-5-4-13 0-18Z"/></svg><span>简体中文</span><svg class="language-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="language-options"><a href="/" lang="en" hreflang="en">English</a><a href="/ko/" lang="ko" hreflang="ko">한국어</a><a href="/zh-cn/" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/hi/" lang="hi" hreflang="hi">हिन्दी</a><a href="/ru/" lang="ru" hreflang="ru">Русский</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="/de/" lang="de" hreflang="de">Deutsch</a><a href="/ja/" lang="ja" hreflang="ja">日本語</a><a href="/it/" lang="it" hreflang="it">Italiano</a><a href="/nl/" lang="nl" hreflang="nl">Nederlands</a></div></details></nav></div></header><main><section class="text-converter"><section class="intro"><p class="eyebrow">DECODEX · BASE64 · UTF-8</p><h1 id="page-title">Base64 在线解码与文件还原</h1><p class="description">在浏览器中将 Base64 或 Base64URL 还原为文本或文件。中文出现乱码时，可按来源选择 UTF-8、GBK 或 GB18030。</p></section>
 <form id="converter" novalidate><div class="converter-toolbar">
 <nav class="mode-switch" aria-label="Base64"><a href="./" aria-current="page">解码</a><a href="encode.html">编码</a></nav>
 <button type="button" id="auto-convert-button" class="auto-convert-button" aria-pressed="true" aria-describedby="auto-convert-hint" aria-label="自动转换" data-auto-label="自动转换">自动转换: 开启</button></div><div class="converter-notes"><p id="auto-convert-hint" class="auto-convert-hint">输入或粘贴时自动转换。关闭后可手动转换。</p><a class="mobile-file-link" href="#file-converter">文件解码 <span aria-hidden="true">↓</span></a></div>
@@ -64,11 +64,4 @@
 <div role="status" aria-atomic="true"><p class="file-status" id="file-status"></p><p class="file-safety-warning" id="file-safety-warning" hidden>此类文件可能运行代码或打开其他网站。请仅在信任来源时打开。</p></div><a class="file-download" id="file-download" hidden>下载结果 ↓</a></form>
 </section><!-- /file-converter -->
 <section class="guide converter-help" id="converter-help" data-converter-help="decode"><h2>在线Base64解码方法</h2><p>Base64解码会还原原始字节。上方的文本转换区使用所选字符编码显示文本。要还原图片、PDF或其他二进制数据，请在下方文件解码区选择Base64文本文件并下载结果。</p><ol><li>粘贴 Base64 值。如果粘贴的是带引号的 JSON 字符串或文本数据 URL，可以点击按钮只解码 Base64 部分。</li><li>工具会自动转换。关闭自动转换后，请点击转换按钮或按Ctrl+Enter（Mac上为⌘+Enter）。</li><li>点击复制按钮复制结果。UTF-8文本上限为5 MB。</li></ol><h2>经过验证的Base64文本示例</h2><p>示例按UTF-8验证。比较输入和结果，确认转换方向。一个Unicode字符可能占多个字节，因此字符数量不能决定Base64长度。</p><div class="article-table"><table><thead><tr><th scope="col">输入</th><th scope="col">结果</th></tr></thead><tbody><tr data-example-text="Hello"><td><code>SGVsbG8=</code></td><td><code>Hello</code></td></tr><tr data-example-text="你好"><td><code>5L2g5aW9</code></td><td><code>你好</code></td></tr><tr data-example-text="你好 😀"><td><code>5L2g5aW9IPCfmIA=</code></td><td><code>你好 😀</code></td></tr></tbody></table></div><p><a href="#example=unicode">转换Unicode示例 →</a></p><h2>支持的Base64格式与填充</h2><p><code>Zg</code> → <code>f</code>; <code>Zg==</code> → <code>f</code>; <code>8J-YgA</code> → <code>😀</code>.</p><h2>解决Base64解码错误</h2><p>如果无法转换，请移除引号、多余符号以及数据URL前缀，只粘贴Base64部分。填充字符=只能出现在末尾。长度除以4余1的字符串无效。支持空格、换行及Base64URL字符-和_。UTF-8错误可能表示内容是二进制数据或使用了其他字符编码；默认使用UTF-8。若出现乱码，请选择原始字符编码。</p><section class="converter-topic" id="decode-topic-1"><h2>中文 Base64 解码出现乱码时，比较 UTF-8 和 GB18030</h2><p>同样的“你好”，用 UTF-8 表示是 E4 BD A0 E5 A5 BD，用 GB18030 表示是 C4 E3 BA C3。Base64 保存的是字节，所以表中的两串 Base64 不同。</p><p>试用 GB18030 示例后，把结果框上方的“原始字符编码”切回 UTF-8。xOO6ww== 仍是有效的 Base64，但它解出的字节不是有效的 UTF-8。选回 GB18030 就能看到“你好”。</p><p>如果数据来自旧接口或导出文件，先查来源标明的字符编码。标明 GBK 就选 GBK，标明 GB18030 就选 GB18030，再用你知道的原文核对结果。图片或 PDF 应使用文件解码。</p><div class="article-table"><table><thead><tr><th scope="col">字符编码</th><th scope="col">文本</th><th scope="col">Base64</th></tr></thead><tbody><tr><td>UTF-8</td><td>你好</td><td>5L2g5aW9</td></tr><tr><td>GB18030</td><td>你好</td><td>xOO6ww==</td></tr></tbody></table></div><p><a href="#example=chinese-utf8">试用 UTF-8 示例</a> · <a href="#example=chinese-gb18030">试用 GB18030 示例</a></p></section><h2>常见问题</h2><details><summary>如何解决解码乱码或UTF-8错误？</summary><p>Base64保存字节，不包含原始字符编码信息。默认使用UTF-8。如果原始数据使用GB18030、Shift_JIS或EUC-KR / CP949，请在结果框上方选择相同编码。 工具不会自动识别字符编码。即使没有报错，选错编码也可能得到错误文本，请与原文比较。图片、PDF和压缩数据不是文本。</p></details><details><summary>所有Base64都以=结尾吗？</summary><p>不是。当字节数是3的倍数时，无需填充。某些协议也会明确省略填充。</p></details><details><summary>Base64能保护文本吗？</summary><p>Base64是一种可逆的数据表示方式，并非加密。它不能保护密码或其他秘密信息。</p></details><p><a href="encode.html">Base64编码 →</a></p><p>转换在浏览器中完成。输入和结果不会发送到转换服务器。Google Analytics用于统计访问和功能使用情况。</p></section><!-- /converter-help -->
-<section class="other-tools" aria-labelledby="other-tools-title">
-  <div>
-    <h2 id="other-tools-title">更多在线工具</h2>
-    <p>图片转换、键盘检测等实用工具，在浏览器中即可使用。</p>
-  </div>
-  <a class="other-tools-link" href="https://altomono.com/">查看 Altomono 工具 <span aria-hidden="true">↗</span></a>
-</section>
 </main><footer><span>© Decodex</span><nav class="footer-links"><a href="guides.html">指南</a><a href="about.html">关于Decodex</a><a href="privacy.html">隐私政策</a><a href="contact.html">联系我们</a></nav></footer></body></html>

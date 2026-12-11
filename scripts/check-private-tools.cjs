@@ -1,11 +1,11 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { origin, output, pageFile, sitemapRoutes } = require('./site-release.cjs');
+const { origin, output, pageFile, noindexRoutes, sitemapRoutes } = require('./site-release.cjs');
 
 function checkPrivateTools(directory = output) {
   const read = route => fs.readFileSync(path.join(directory, pageFile(route)), 'utf8');
-  const routes = sitemapRoutes(directory);
+  const routes = [...new Set([...sitemapRoutes(directory), ...noindexRoutes])];
   const privateRoutes = new Set();
   const converters = [];
   for (const route of routes) {

@@ -2,9 +2,10 @@
 <html lang="ja"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
   <meta name="google-site-verification" content="Cm98OmZVzYxYRo2uHkpDjDzFabqjTbHxmLgRPnfnQM0">
-  <meta name="description" content="文字コードを選んでテキストをBase64またはBase64URLに変換できます。ファイルはブラウザーでBase64に変換し、結果を保存できます。">
-  <title>Base64エンコード · テキストとファイルの変換 | Decodex</title>
+  <meta name="description" content="日本語や絵文字を含むUTF-8テキストをBase64にエンコード。無料・登録不要。">
+  <title>Base64エンコード 無料オンライン文字列変換 | Decodex</title>
   <link rel="canonical" href="https://decodex.fyi/ja/encode.html">
   <link rel="icon" href="https://decodex.fyi/favicon.ico" sizes="16x16 32x32 48x48 96x96">
   <link rel="icon" type="image/png" href="https://decodex.fyi/decodexFavicon.png" sizes="96x96">
@@ -13,6 +14,15 @@
 <script src="/theme.js?v=20261010b"></script>
   <link rel="stylesheet" href="/style.css?v=20261118a">
   <script src="/language.js?v=20261010b"></script>
+<meta property="og:title" content="Base64エンコード 無料オンライン文字列変換 | Decodex">
+<meta property="og:description" content="日本語や絵文字を含むUTF-8テキストをBase64にエンコード。無料・登録不要。">
+<meta property="og:url" content="https://decodex.fyi/ja/encode.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Decodex">
+<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Decodex">
 <link rel="alternate" hreflang="en" href="https://decodex.fyi/encode.html">
 <link rel="alternate" hreflang="ko" href="https://decodex.fyi/ko/encode.html">
 <link rel="alternate" hreflang="es" href="https://decodex.fyi/es/encode.html">
@@ -37,20 +47,10 @@
 <link rel="stylesheet" href="/home-ads.css">
 <link rel="stylesheet" href="/text-converter.css?v=20261125a">
 <script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
-<script id="seo-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Base64エンコード · テキストとファイルの変換","url":"https://decodex.fyi/ja/encode.html","description":"文字コードを選んでテキストをBase64またはBase64URLに変換できます。ファイルはブラウザーでBase64に変換し、結果を保存できます。","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"空白や改行もエンコードされますか？","acceptedAnswer":{"@type":"Answer","text":"はい。空白や改行も入力バイトの一部です。Helloと改行付きのHelloは結果が異なります。LFとCRLFも異なる値になります。デコードすると実際に入力したテキストが復元されます。"}},{"@type":"Question","name":"Base64で内容を保護できますか？","acceptedAnswer":{"@type":"Answer","text":"Base64はデータを元に戻せる形式で表すもので、暗号化ではありません。パスワードなどの秘密情報は保護されません。"}}]}]</script>
-<meta property="og:title" content="Base64エンコード · テキストとファイルの変換 | Decodex">
-<meta property="og:description" content="文字コードを選んでテキストをBase64またはBase64URLに変換できます。ファイルはブラウザーでBase64に変換し、結果を保存できます。">
-<meta property="og:url" content="https://decodex.fyi/ja/encode.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Decodex">
-<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
-<meta property="og:image:width" content="2172">
-<meta property="og:image:height" content="724">
-<meta property="og:image:alt" content="Decodex">
 </head><body class="home-converter" data-lang="ja" data-mode="encode">
 <aside class="home-ad home-ad-left" aria-label="広告"><span>広告</span></aside>
 <aside class="home-ad home-ad-right" aria-label="広告"><span>広告</span></aside><header class="header"><a class="brand" href="/ja/"><img src="/decodexLogo.webp" alt="Decodexのホーム" width="480" height="160"></a>
-<nav class="site-navigation" aria-label="メインナビゲーション"><a href="/ja/">デコード</a><a href="/ja/encode.html" aria-current="page">エンコード</a><a href="/ja/guides.html">ガイド</a></nav><div class="header-tools"><span class="header-note"><span class="status-dot"></span> 無料オンラインツール</span><button id="theme-toggle" class="theme-toggle" type="button" aria-label="ダークモード" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">ダークモード</span></button><nav class="language-switch" aria-label="言語"><details class="language-menu"><summary><svg class="language-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 5 4 13 0 18-4-5-4-13 0-18Z"/></svg><span>日本語</span><svg class="language-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="language-options"><a href="/encode.html" lang="en" hreflang="en">English</a><a href="/ko/encode.html" lang="ko" hreflang="ko">한국어</a><a href="/zh-cn/encode.html" lang="zh-CN" hreflang="zh-CN">简体中文</a><a href="/es/encode.html" lang="es" hreflang="es">Español</a><a href="/hi/encode.html" lang="hi" hreflang="hi">हिन्दी</a><a href="/ru/encode.html" lang="ru" hreflang="ru">Русский</a><a href="/fr/encode.html" lang="fr" hreflang="fr">Français</a><a href="/pt-br/encode.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="/de/encode.html" lang="de" hreflang="de">Deutsch</a><a href="/ja/encode.html" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="/it/encode.html" lang="it" hreflang="it">Italiano</a><a href="/nl/encode.html" lang="nl" hreflang="nl">Nederlands</a></div></details></nav></div></header><main><section class="text-converter"><section class="intro"><p class="eyebrow">DECODEX · BASE64 · UTF-8</p><h1 id="page-title">Base64エンコード 無料オンライン文字列変換</h1><p class="description">文字コードを選んでテキストをBase64またはBase64URLに変換できます。ファイルはブラウザーでBase64に変換し、結果を保存できます。</p></section>
+<nav class="site-navigation" aria-label="メインナビゲーション"><a href="/ja/">デコード</a><a href="/ja/encode.html" aria-current="page">エンコード</a><a href="/ja/guides.html">ガイド</a></nav><div class="header-tools"><span class="header-note"><span class="status-dot"></span> 無料オンラインツール</span><button id="theme-toggle" class="theme-toggle" type="button" aria-label="ダークモード" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">ダークモード</span></button><nav class="language-switch" aria-label="言語"><details class="language-menu"><summary><svg class="language-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 5 4 13 0 18-4-5-4-13 0-18Z"/></svg><span>日本語</span><svg class="language-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="language-options"><a href="/encode.html" lang="en" hreflang="en">English</a><a href="/ko/encode.html" lang="ko" hreflang="ko">한국어</a><a href="/zh-cn/encode.html" lang="zh-CN" hreflang="zh-CN">简体中文</a><a href="/es/encode.html" lang="es" hreflang="es">Español</a><a href="/hi/encode.html" lang="hi" hreflang="hi">हिन्दी</a><a href="/ru/encode.html" lang="ru" hreflang="ru">Русский</a><a href="/fr/encode.html" lang="fr" hreflang="fr">Français</a><a href="/pt-br/encode.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a><a href="/de/encode.html" lang="de" hreflang="de">Deutsch</a><a href="/ja/encode.html" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="/it/encode.html" lang="it" hreflang="it">Italiano</a><a href="/nl/encode.html" lang="nl" hreflang="nl">Nederlands</a></div></details></nav></div></header><main><section class="text-converter"><section class="intro"><p class="eyebrow">DECODEX · BASE64 · UTF-8</p><h1 id="page-title">Base64エンコード 無料オンライン文字列変換</h1><p class="description">日本語や絵文字を含むUTF-8テキストをBase64にエンコード。無料・登録不要。</p></section>
 <form id="converter" novalidate><div class="converter-toolbar">
 <nav class="mode-switch" aria-label="Base64"><a href="./">デコード</a><a href="encode.html" aria-current="page">エンコード</a></nav>
 <button type="button" id="auto-convert-button" class="auto-convert-button" aria-pressed="true" aria-describedby="auto-convert-hint" aria-label="自動変換" data-auto-label="自動変換">自動変換: オン</button></div><div class="converter-notes"><p id="auto-convert-hint" class="auto-convert-hint">入力や貼り付け時に自動変換します。手動で変換するにはオフにしてください。</p><a class="mobile-file-link" href="#file-converter">ファイルのエンコード <span aria-hidden="true">↓</span></a></div>
@@ -64,11 +64,4 @@
 <div role="status" aria-atomic="true"><p class="file-status" id="file-status"></p></div><a class="file-download" id="file-download" hidden>結果をダウンロード ↓</a></form>
 </section><!-- /file-converter -->
 <section class="guide converter-help" id="converter-help" data-converter-help="encode"><h2>テキストをBase64にエンコードする方法</h2><p>このエンコーダーは元のテキストをUTF-8バイトに変換し、標準Base64を生成します。APIに渡す値の作成や、相手のシステムが要求する形式の確認に使えます。</p><ol><li>元のテキストを入力してください。すでにエンコードされた文字列を入れると再度エンコードされます。元に戻すにはデコーダーを使ってください。</li><li>自動で変換されます。自動変換をオフにした場合は、変換ボタンまたはCtrl+Enter（Macは⌘+Enter）を使います。</li><li>コピーボタンで結果をコピーします。UTF-8テキストの上限は5 MBです。</li></ol><h2>検証済みのBase64変換例</h2><p>例はUTF-8で検証しています。入力と結果を比べて変換方向を確認してください。Unicodeの1文字は複数バイトになるため、文字数からBase64の長さは決まりません。</p><div class="article-table"><table><thead><tr><th scope="col">入力</th><th scope="col">結果</th></tr></thead><tbody><tr data-example-text="Hello"><td><code>Hello</code></td><td><code>SGVsbG8=</code></td></tr><tr data-example-text="こんにちは"><td><code>こんにちは</code></td><td><code>44GT44KT44Gr44Gh44Gv</code></td></tr><tr data-example-text="안녕하세요 😀"><td><code>안녕하세요 😀</code></td><td><code>7JWI64WV7ZWY7IS47JqUIPCfmIA=</code></td></tr></tbody></table></div><p><a href="#example=unicode">Unicodeの例を試す →</a></p><h2>出力の文字・パディング・長さ</h2><p>既定の標準 Base64 では + と /、末尾の = パディングを使います。入力が n バイトなら、パディング付きの長さは 4 × ceil(n / 3) 文字です。Base64URL を選ぶと - と _ が使われ、パディングは付きません。</p><h2>日本語とUnicodeのUTF-8エンコード</h2><p>日本語、韓国語、絵文字を正しく復元するには、元のテキストがUTF-8でエンコードされている必要があります。Base64はバイト列を表すもので、文字コードを特定しません。文字化けやエラーが出る場合は元の文字コードを確認してください。Shift_JIS、GBKなどの文字コードからの自動変換には対応していません。下の例でエンコードとデコードを確認できます。</p><section class="converter-topic" id="encode-topic-1"><h2>Base64エンコード前に文字コードを選ぶ</h2><p>UTF-8は日本語や絵文字に対応しています。受信側が指定している場合だけ別の文字コードを選び、デコード時にも同じ文字コードを使用してください。</p><p>選択した文字コードで表せない文字があると変換は失敗します。受信側が対応していればUTF-8を使用してください。</p><div class="article-table"><table><thead><tr><th scope="col">文字コード</th><th scope="col">テキスト</th><th scope="col">Base64</th></tr></thead><tbody><tr><td>UTF-8</td><td>こんにちは</td><td>44GT44KT44Gr44Gh44Gv</td></tr><tr><td>Shift_JIS</td><td>こんにちは</td><td>grGC8YLJgr+CzQ==</td></tr></tbody></table></div></section><h2>よくある質問</h2><details><summary>空白や改行もエンコードされますか？</summary><p>はい。空白や改行も入力バイトの一部です。Helloと改行付きのHelloは結果が異なります。LFとCRLFも異なる値になります。デコードすると実際に入力したテキストが復元されます。</p></details><details><summary>Base64で内容を保護できますか？</summary><p>Base64はデータを元に戻せる形式で表すもので、暗号化ではありません。パスワードなどの秘密情報は保護されません。</p></details><p><a href="./">Base64デコード →</a></p><p>変換はブラウザー内で行われます。入力と結果は変換サーバーに送信されません。Google Analyticsでアクセスと機能の利用状況を計測します。</p></section><!-- /converter-help -->
-<section class="other-tools" aria-labelledby="other-tools-title">
-  <div>
-    <h2 id="other-tools-title">その他のオンラインツール</h2>
-    <p>画像の変換やキーボードのテストなど、ブラウザーですぐに使えます。</p>
-  </div>
-  <a class="other-tools-link" href="https://altomono.com/">Altomonoのツールを見る <span aria-hidden="true">↗</span></a>
-</section>
 </main><footer><span>© Decodex</span><nav class="footer-links"><a href="guides.html">ガイド</a><a href="about.html">Decodexについて</a><a href="privacy.html">プライバシー</a><a href="contact.html">お問い合わせ</a></nav></footer></body></html>

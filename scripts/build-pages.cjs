@@ -36,10 +36,11 @@ const adsense = '<script async src="https://pagead2.googlesyndication.com/pagead
   publisherId(root) + '" crossorigin="anonymous"></script>';
 
 const published = new Map();
+const noindexFileSet = new Set(noindexRoutes.map(pageFile));
 for (const [file, content] of sources) {
   if (file.endsWith('.html')) {
     let html = content.toString('utf8').replace(/((?:src|href)=")(\/?[\w./-]+)(?:\?v=[\w.-]+)?(?=")/g, updateVersion(file));
-    if (/<body\b[^>]*\sdata-mode="(?:decode|encode)"/.test(html)) {
+    if (!noindexFileSet.has(file) && /<body\b[^>]*\sdata-mode="(?:decode|encode)"/.test(html)) {
       html = html.replace('</head>', adsense + '\n</head>');
     }
     published.set(file, Buffer.from(html));
@@ -51,7 +52,7 @@ for (const [file, content] of sources) {
   }
 }
 
-const privateRoutes = addPrivateTools(published, routes);
+const privateRoutes = addPrivateTools(published, allPublicRoutes);
 // Serve .html canonicals and redirect public extensionless aliases back to them.
 const htmlRoutes = [...allPublicRoutes, ...privateRoutes, '/' + settingsPage].filter(route => route.endsWith('.html'));
 const rewrites = htmlRoutes.map(route => `${route} ${route.slice(0, -5)} 200`);

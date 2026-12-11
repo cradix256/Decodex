@@ -62,7 +62,7 @@ for(const lang of langs)for(const mode of ['decode','encode']){
   for(const [preset] of section.presets || []) assert.ok(html.includes(`href="#example=${preset}"`));
  }
  const lastModified=help[lang][mode].lastModified;
- if(lastModified) assert.ok(sitemap.includes(`<loc>https://decodex.fyi/${folder}${mode==='encode'?'encode.html':''}</loc><lastmod>${lastModified}</lastmod>`));
+ if(lastModified && (lang==='en' || lang==='ko')) assert.ok(sitemap.includes(`<loc>https://decodex.fyi/${folder}${mode==='encode'?'encode.html':''}</loc><lastmod>${lastModified}</lastmod>`));
  const rows=help[lang][mode].sections[0].table.rows;
  for(const [encoding,text,base64] of rows){
   const key=encoding==='EUC-KR / CP949'?'euc-kr':encoding.toLowerCase();
