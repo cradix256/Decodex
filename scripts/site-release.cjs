@@ -5,14 +5,19 @@ const { createHash } = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
 const origin = 'https://decodex.fyi';
+const fieldGuides = require('../content/field-guides/catalog.cjs');
 const settingsPage = 'analytics-settings.html';
 const localeFolders = ['', 'ko/', 'es/', 'pt-br/', 'de/', 'ja/', 'zh-cn/', 'fr/', 'it/', 'nl/', 'hi/', 'ru/'];
 const nonCoreFolders = localeFolders.filter(folder => folder !== '' && folder !== 'ko/');
 const localePages = ['', 'encode.html', 'about.html', 'privacy.html', 'contact.html', 'guides.html',
   'base64-errors.html', 'base64-korean.html', 'base64url.html', 'base64-padding.html', 'javascript-base64.html'];
+const articleNoindexRoutes = fieldGuides.languages.flatMap(lang =>
+  fieldGuides.articles.map(({ slug }) => fieldGuides.articlePath(lang, slug))
+);
 const noindexRoutes = [
   ...['', 'ko/'].flatMap(folder => ['about.html', 'privacy.html', 'contact.html'].map(page => '/' + folder + page)),
   ...nonCoreFolders.flatMap(folder => localePages.map(page => '/' + folder + page)),
+  ...articleNoindexRoutes,
 ];
 
 function sitemapRoutes(directory) {

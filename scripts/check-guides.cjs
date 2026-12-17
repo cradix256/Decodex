@@ -117,9 +117,10 @@ for (const lang of languages) {
   assert.match(front, /<nav class="guide-discovery"[^>]*>[^]*?<a href="guides\.html">/);
   for (const article of articles) {
     const route = articlePath(lang, article.slug);
-    assert(sitemapUrls.has(route), route + ' in sitemap');
+    assert(!sitemapUrls.has(route), route + ' excluded from dieted sitemap');
     assert(hub.includes(`href="${route}"`), route + ' in guide directory');
     const html = fs.readFileSync(path.join(root, route), 'utf8');
+    assert.match(html, /<meta name="robots" content="noindex, follow">/, route + ' noindex directive');
     assert.equal(sample.test(html),Boolean(article.sampleFiles),route+' PNG preview accessibility');
     const [schema, breadcrumb] = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)[1]);
     assert.equal(schema.headline, textContent(html.match(/<h1>([^<]+)<\/h1>/)[1]));

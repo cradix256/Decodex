@@ -2,6 +2,7 @@
 <html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
 <title>브라우저에서 파일을 읽는 readAsDataURL과 arrayBuffer의 차이 | Decodex</title>
 <meta name="description" content="이미지 미리보기용 문자열과 파일 업로드용 바이트는 용도가 다릅니다. 00 FF 41로 만든 Blob을 두 API에 넣어 반환값을 확인하세요.">
 <link rel="canonical" href="https://decodex.fyi/ko/articles/browser-file-preview.html">
@@ -15,15 +16,6 @@
 <script src="/language.js" defer></script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"브라우저에서 파일을 읽는 readAsDataURL과 arrayBuffer의 차이","description":"이미지 미리보기용 문자열과 파일 업로드용 바이트는 용도가 다릅니다. 00 FF 41로 만든 Blob을 두 API에 넣어 반환값을 확인하세요.","inLanguage":"ko","mainEntityOfPage":"https://decodex.fyi/ko/articles/browser-file-preview.html","author":{"@type":"Organization","name":"Decodex","url":"https://decodex.fyi/ko/about.html"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/ko/"},{"@type":"ListItem","position":2,"name":"Base64 실전 가이드","item":"https://decodex.fyi/ko/guides.html"},{"@type":"ListItem","position":3,"name":"브라우저에서 파일을 읽는 readAsDataURL과 arrayBuffer의 차이","item":"https://decodex.fyi/ko/articles/browser-file-preview.html"}]}]</script>
 <script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
-<meta property="og:title" content="브라우저에서 파일을 읽는 readAsDataURL과 arrayBuffer의 차이 | Decodex">
-<meta property="og:description" content="이미지 미리보기용 문자열과 파일 업로드용 바이트는 용도가 다릅니다. 00 FF 41로 만든 Blob을 두 API에 넣어 반환값을 확인하세요.">
-<meta property="og:url" content="https://decodex.fyi/ko/articles/browser-file-preview.html">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Decodex">
-<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
-<meta property="og:image:width" content="2172">
-<meta property="og:image:height" content="724">
-<meta property="og:image:alt" content="Decodex">
 </head><body data-lang="ko">
 <header class="header">
     <a class="brand" href="/ko/"><img src="/decodexLogo.webp" alt="디코덱스 홈" width="480" height="160"></a>
@@ -44,13 +36,5 @@ file.arrayBuffer().then(buffer =&gt; console.log(Array.from(new Uint8Array(buffe
 <p><a href="/ko/encode.html#file-converter">파일 인코더 열기</a></p>
 <section class="article-related"><h2>함께 읽을 글</h2><ul><li><a href="/ko/articles/data-url-to-base64.html">Data URL(data:image;base64)에서 순수 Base64 문자열 추출하기</a></li><li><a href="/ko/articles/json-binary-field.html">JSON API로 받은 Base64 파일을 원본 바이트로 복원하기</a></li></ul></section>
 <section class="article-references"><h2>참고 자료</h2><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader/readAsDataURL">MDN · FileReader.readAsDataURL()</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Blob/arrayBuffer">MDN · Blob.arrayBuffer()</a></li></ul></section>
-</div></article>
-<section class="other-tools" aria-labelledby="other-tools-title">
-  <div>
-    <h2 id="other-tools-title">다른 온라인 도구</h2>
-    <p>이미지 변환부터 키보드 테스트까지, 브라우저에서 바로 사용할 수 있어요.</p>
-  </div>
-  <a class="other-tools-link" href="https://altomono.com/">Altomono 도구 보기 <span aria-hidden="true">↗</span></a>
-</section>
-</main>
+</div></article></main>
 <footer><span>© Decodex</span><nav class="footer-links" aria-label="사이트 정보"><a href="/ko/guides.html">사용 안내</a><a href="/ko/about.html">사이트 소개</a><a href="/ko/privacy.html">개인정보처리방침</a><a href="/ko/contact.html">문의</a></nav></footer></body></html>

@@ -2,6 +2,7 @@
 <html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
 <title>Java Base64 디코딩: getDecoder, getUrlDecoder, getMimeDecoder 차이 | Decodex</title>
 <meta name="description" content="같은 FB FF 두 바이트를 세 가지 방식으로 받는 JShell 예제입니다. API 파라미터와 줄바꿈된 메일 본문에 맞는 디코더를 골라보세요.">
 <link rel="canonical" href="https://decodex.fyi/ko/articles/java-base64-decoders.html">
@@ -15,15 +16,6 @@
 <script src="/language.js" defer></script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Java Base64 디코딩: getDecoder, getUrlDecoder, getMimeDecoder 차이","description":"같은 FB FF 두 바이트를 세 가지 방식으로 받는 JShell 예제입니다. API 파라미터와 줄바꿈된 메일 본문에 맞는 디코더를 골라보세요.","inLanguage":"ko","mainEntityOfPage":"https://decodex.fyi/ko/articles/java-base64-decoders.html","author":{"@type":"Organization","name":"Decodex","url":"https://decodex.fyi/ko/about.html"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decodex","item":"https://decodex.fyi/ko/"},{"@type":"ListItem","position":2,"name":"Base64 실전 가이드","item":"https://decodex.fyi/ko/guides.html"},{"@type":"ListItem","position":3,"name":"Java Base64 디코딩: getDecoder, getUrlDecoder, getMimeDecoder 차이","item":"https://decodex.fyi/ko/articles/java-base64-decoders.html"}]}]</script>
 <script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
-<meta property="og:title" content="Java Base64 디코딩: getDecoder, getUrlDecoder, getMimeDecoder 차이 | Decodex">
-<meta property="og:description" content="같은 FB FF 두 바이트를 세 가지 방식으로 받는 JShell 예제입니다. API 파라미터와 줄바꿈된 메일 본문에 맞는 디코더를 골라보세요.">
-<meta property="og:url" content="https://decodex.fyi/ko/articles/java-base64-decoders.html">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Decodex">
-<meta property="og:image" content="https://decodex.fyi/decodexLogo.png">
-<meta property="og:image:width" content="2172">
-<meta property="og:image:height" content="724">
-<meta property="og:image:alt" content="Decodex">
 </head><body data-lang="ko">
 <header class="header">
     <a class="brand" href="/ko/"><img src="/decodexLogo.webp" alt="디코덱스 홈" width="480" height="160"></a>
@@ -46,13 +38,5 @@ System.out.printf(&quot;%02X %02X%n&quot;, plain[0], plain[1]);</code></pre></se
 <p><a href="/ko/#converter">텍스트 디코더 열기</a></p>
 <section class="article-related"><h2>함께 읽을 글</h2><ul><li><a href="/ko/articles/email-mime-base64.html">이메일 원문에서 Base64 첨부파일만 추출하는 방법</a></li><li><a href="/ko/articles/json-binary-field.html">JSON API로 받은 Base64 파일을 원본 바이트로 복원하기</a></li></ul></section>
 <section class="article-references"><h2>참고 자료</h2><ul><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Base64.html">Java · java.util.Base64</a></li><li><a href="https://datatracker.ietf.org/doc/html/rfc2045#section-6.8">RFC 2045 · Base64 Content-Transfer-Encoding</a></li></ul></section>
-</div></article>
-<section class="other-tools" aria-labelledby="other-tools-title">
-  <div>
-    <h2 id="other-tools-title">다른 온라인 도구</h2>
-    <p>이미지 변환부터 키보드 테스트까지, 브라우저에서 바로 사용할 수 있어요.</p>
-  </div>
-  <a class="other-tools-link" href="https://altomono.com/">Altomono 도구 보기 <span aria-hidden="true">↗</span></a>
-</section>
-</main>
+</div></article></main>
 <footer><span>© Decodex</span><nav class="footer-links" aria-label="사이트 정보"><a href="/ko/guides.html">사용 안내</a><a href="/ko/about.html">사이트 소개</a><a href="/ko/privacy.html">개인정보처리방침</a><a href="/ko/contact.html">문의</a></nav></footer></body></html>
