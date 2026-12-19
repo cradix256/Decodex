@@ -86,7 +86,7 @@
   <details><summary>Are my Base64 images uploaded to a server?</summary><p>No. All Base64 decoding and image rendering happen locally inside your browser using Blob URLs. Your image data never leaves your device.</p></details>
   <details><summary>Does it work with or without the data:image/png;base64, prefix?</summary><p>Yes. You can paste either a full Data URL or a raw Base64 payload; the tool automatically strips the prefix and detects the real image format from the decoded bytes.</p></details>
   <details><summary>Why does my Base64 string decode without showing an image?</summary><p>If the decoded bytes do not start with a valid image signature, the payload may be truncated, double-encoded, gzip-compressed (starting with H4sI), or a non-image file such as a PDF. Use the <a href="/#file-converter">general file decoder</a> for non-image files.</p></details>
-  <p>Related guides: <a href="/articles/data-url-to-base64.html">Extract Base64 from a data URL</a> · <a href="/articles/base64-png-signature.html">Check PNG signature (iVBORw0KGgo)</a> · <a href="/image-to-base64.html">Convert Image to Base64 →</a></p>
+  <p>Related guides: <a href="/base64-errors.html">Fix Base64 decoding errors</a> · <a href="/base64-padding.html">Base64 padding explained</a> · <a href="/image-to-base64.html">Convert Image to Base64 →</a></p>
 </section>
 <section class="other-tools" aria-labelledby="other-tools-title">
   <div>

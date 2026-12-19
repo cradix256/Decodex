@@ -171,6 +171,7 @@ for (const route of noindexRoutes) {
   const filename = path.join(root, pageFile(route));
   let html = fs.readFileSync(filename, 'utf8');
   html = html.replace(/\s*<meta name="robots" content="[^"]*">/g, '');
+  html = html.replace(/\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g, '');
   html = html.replace(/\s*<script id="seo-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   html = html.replace(/\bhref="((?:\.\/|encode\.html)?)\?example=([a-z0-9-]+)(?:#converter)?"/g, 'href="$1#example=$2"');
   html = html.replace(/<meta name="viewport"[^>]*>/, m => `${m}\n  <meta name="robots" content="noindex, follow">`);

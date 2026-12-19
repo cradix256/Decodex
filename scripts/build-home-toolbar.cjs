@@ -18,7 +18,7 @@ for(const lang of languages)for(const page of ['index.html','encode.html']){
  html=html.replace(/\s*<aside class="home-ad home-ad-(?:left|right)"[\s\S]*?<\/aside>/g,'');
  html=html.replace('</head>','<link rel="stylesheet" href="/home-ads.css">\n</head>');
  const ad=escape(adLabels[lang]);
- const adPanels=['left','right'].map(side=>`<aside class="home-ad home-ad-${side}" aria-label="${ad}"><span>${ad}</span></aside>`).join('\n');
+ const adPanels=['left','right'].map(side=>`<aside class="home-ad home-ad-${side}" aria-hidden="true"></aside>`).join('\n');
  html=html.replace(/<body[^>]*>/,body=>body+'\n'+adPanels);
  html=html.replace(/(<button[^>]*id="auto-convert-button")([^>]*>)/,(_,start,rest)=>start+rest.replace(/\s(?:aria-label|data-auto-label)="[^"]*"/g,'').replace('>',` aria-label="${escape(labels.auto)}" data-auto-label="${escape(labels.auto)}">`));
  html=html.replace(/(<div class="converter-toolbar">)\s*(<button[\s\S]*?<\/button>)\s*(<nav class="mode-switch"[\s\S]*?<\/nav>)/,'$1\n$3\n$2');

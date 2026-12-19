@@ -98,7 +98,7 @@ const specs = {
   <details><summary>Are my Base64 images uploaded to a server?</summary><p>No. All Base64 decoding and image rendering happen locally inside your browser using Blob URLs. Your image data never leaves your device.</p></details>
   <details><summary>Does it work with or without the data:image/png;base64, prefix?</summary><p>Yes. You can paste either a full Data URL or a raw Base64 payload; the tool automatically strips the prefix and detects the real image format from the decoded bytes.</p></details>
   <details><summary>Why does my Base64 string decode without showing an image?</summary><p>If the decoded bytes do not start with a valid image signature, the payload may be truncated, double-encoded, gzip-compressed (starting with H4sI), or a non-image file such as a PDF. Use the <a href="/#file-converter">general file decoder</a> for non-image files.</p></details>
-  <p>Related guides: <a href="/articles/data-url-to-base64.html">Extract Base64 from a data URL</a> · <a href="/articles/base64-png-signature.html">Check PNG signature (iVBORw0KGgo)</a> · <a href="/image-to-base64.html">Convert Image to Base64 →</a></p>
+  <p>Related guides: <a href="/base64-errors.html">Fix Base64 decoding errors</a> · <a href="/base64-padding.html">Base64 padding explained</a> · <a href="/image-to-base64.html">Convert Image to Base64 →</a></p>
 </section>`,
     },
     ko: {
@@ -147,7 +147,7 @@ const specs = {
   <details><summary>입력한 Base64 이미지가 서버로 전송되나요?</summary><p>아니요. 모든 디코딩과 이미지 미리보기는 사용자의 브라우저 내부에서만 실행되며 외부 서버로 전송되지 않습니다.</p></details>
   <details><summary>data:image/png;base64, 접두어가 있어도 되나요?</summary><p>네. 접두어가 포함된 Data URL과 순수 Base64 문자열 모두 지원합니다. JSON에서 복사한 따옴표가 붙어 있어도 자동으로 제거합니다.</p></details>
   <details><summary>이미지 미리보기가 안 뜰 때는 어떻게 확인하나요?</summary><p>문자열이 중간에 잘렸거나, gzip으로 압축된 데이터(H4sI로 시작), 혹은 PDF 같은 비이미지 파일일 수 있습니다. 일반 파일은 <a href="/ko/#file-converter">파일 디코더</a>에서 복원할 수 있습니다.</p></details>
-  <p>관련 가이드: <a href="/ko/articles/data-url-to-base64.html">Data URL에서 Base64 추출하기</a> · <a href="/ko/articles/base64-png-signature.html">iVBORw0KGgo PNG 시그니처 확인</a> · <a href="/ko/image-to-base64.html">이미지를 Base64로 변환 →</a></p>
+  <p>관련 가이드: <a href="/ko/base64-errors.html">Base64 디코딩 오류 해결</a> · <a href="/ko/base64-padding.html">Base64 패딩(=) 이해하기</a> · <a href="/ko/image-to-base64.html">이미지를 Base64로 변환 →</a></p>
 </section>`,
     },
   },
@@ -208,7 +208,7 @@ const specs = {
   <h2>Frequently asked questions</h2>
   <details><summary>Why is the Base64 string larger than the original image file?</summary><p>Base64 encodes every 3 bytes of binary data into 4 ASCII characters, adding about 33% overhead plus optional padding characters.</p></details>
   <details><summary>Is my image uploaded to Decodex servers?</summary><p>No. Conversion uses the browser FileReader API locally on your device.</p></details>
-  <p>Related: <a href="/base64-to-image.html">Base64 to Image Decoder →</a> · <a href="/articles/base64-file-size.html">Calculate Base64 file size overhead</a></p>
+  <p>Related: <a href="/base64-to-image.html">Base64 to Image Decoder →</a> · <a href="/guides.html">Base64 practical guides →</a></p>
 </section>`,
     },
     ko: {
@@ -265,7 +265,7 @@ const specs = {
   <h2>자주 묻는 질문</h2>
   <details><summary>원본 이미지보다 Base64 문자열 크기가 커지는 이유는 무엇인가요?</summary><p>Base64는 바이너리 3바이트를 ASCII 문자 4개로 표현하기 때문에 원본 대비 약 33% 크기가 증가합니다.</p></details>
   <details><summary>선택한 이미지가 외부 서버에 업로드되나요?</summary><p>아니요. 브라우저의 FileReader API를 사용해 내 기기 안에서만 변환됩니다.</p></details>
-  <p>관련 도구: <a href="/ko/base64-to-image.html">Base64 → 이미지 복원 →</a> · <a href="/ko/articles/base64-file-size.html">Base64 파일 용량 증가 계산하기</a></p>
+  <p>관련 도구: <a href="/ko/base64-to-image.html">Base64 → 이미지 복원 →</a> · <a href="/ko/guides.html">Base64 실전 가이드 →</a></p>
 </section>`,
     },
   },
@@ -543,7 +543,7 @@ const specs = {
   <h2>Frequently asked questions</h2>
   <details><summary>Are my PDF documents uploaded to any server?</summary><p>No. Both Base64-to-PDF decoding and PDF-to-Base64 encoding run completely inside your browser memory. Sensitive invoices or contracts never leave your device.</p></details>
   <details><summary>What if my PDF is larger than 25 MB?</summary><p>For very large PDFs (up to 100 MB), use the streaming <a href="/#file-converter">File Decoder</a> or <a href="/encode.html#file-converter">File Encoder</a> which avoids rendering huge text inside a textarea.</p></details>
-  <p>Related: <a href="/base64-to-image.html">Base64 to Image →</a> · <a href="/articles/base64-file-size.html">Calculate Base64 file size overhead →</a></p>
+  <p>Related: <a href="/base64-to-image.html">Base64 to Image →</a> · <a href="/base64-errors.html">Fix Base64 decoding errors →</a></p>
 </section>`,
     },
     ko: {
@@ -613,7 +613,7 @@ const specs = {
   <h2>자주 묻는 질문</h2>
   <details><summary>계약서나 민감한 PDF 파일이 서버로 업로드되나요?</summary><p>아니요. Base64 → PDF 복원과 PDF → Base64 변환 모두 사용자의 브라우저 메모리 안에서만 처리되며 외부 서버로 전송되지 않습니다.</p></details>
   <details><summary>25 MB보다 큰 PDF 파일도 변환할 수 있나요?</summary><p>25 MB 초과(최대 100 MB) 대용량 파일은 스트리밍 방식의 <a href="/ko/#file-converter">파일 디코더</a> 또는 <a href="/ko/encode.html#file-converter">파일 인코더</a>를 이용하세요.</p></details>
-  <p>관련 도구: <a href="/ko/base64-to-image.html">Base64 → 이미지 변환 →</a> · <a href="/ko/articles/base64-file-size.html">Base64 파일 용량 증가 계산 →</a></p>
+  <p>관련 도구: <a href="/ko/base64-to-image.html">Base64 → 이미지 변환 →</a> · <a href="/ko/base64-errors.html">Base64 디코딩 오류 해결 →</a></p>
 </section>`,
     },
   },
@@ -663,7 +663,7 @@ const specs = {
   <h2>Frequently asked questions</h2>
   <details><summary>Can I paste hex with spaces, colons, or 0x prefixes?</summary><p>Yes. Decodex automatically strips <code>0x</code> prefixes, spaces, colons, hyphens, and newlines before parsing byte pairs.</p></details>
   <details><summary>When is Base64 shorter than Hex?</summary><p>Hex uses 2 characters per byte (100% size expansion), while Base64 uses 4 characters per 3 bytes (~33% expansion). That is why APIs, SHA-256 digests in SRI headers, and JWTs prefer Base64 over Hex.</p></details>
-  <p>Related: <a href="/articles/hex-versus-base64.html">Hex vs Base64 byte guide →</a> · <a href="/">Base64 Text Decoder →</a></p>
+  <p>Related: <a href="/base64url.html">Base64 vs Base64URL →</a> · <a href="/">Base64 Text Decoder →</a></p>
 </section>`,
     },
     ko: {
@@ -709,7 +709,7 @@ const specs = {
   <h2>자주 묻는 질문</h2>
   <details><summary>공백이나 콜론(:), 0x 접두어가 섞인 Hex도 바로 붙여넣을 수 있나요?</summary><p>네. <code>0x</code> 접두어, 공백, 콜론, 하이픈, 줄바꿈을 자동으로 정리한 뒤 2자리(1바이트) 단위로 변환합니다.</p></details>
   <details><summary>왜 API나 해시 표현에서 Hex보다 Base64가 더 짧은가요?</summary><p>Hex는 1바이트당 2문자(크기 2배)를 쓰지만, Base64는 3바이트당 4문자(약 1.33배)만 사용하므로 같은 바이너리를 훨씬 짧게 표현할 수 있습니다.</p></details>
-  <p>관련 가이드: <a href="/ko/articles/hex-versus-base64.html">Hex(16진수)와 Base64 변환 가이드 →</a> · <a href="/ko/">Base64 텍스트 디코더 →</a></p>
+  <p>관련 가이드: <a href="/ko/base64url.html">Base64와 Base64URL 차이 →</a> · <a href="/ko/">Base64 텍스트 디코더 →</a></p>
 </section>`,
     },
   },

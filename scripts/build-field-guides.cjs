@@ -104,7 +104,7 @@ function renderDirectory(lang) {
   if (!ui) return '';
   const sections = Object.entries(groups).map(([key, group]) => {
     const entries = group.entries.map(article =>
-      `<li>${link(articlePath(lang, article.slug), article[lang].title)}</li>`);
+      `<li><a href="${esc(articlePath(lang, article.slug))}" rel="nofollow">${esc(article[lang].title)}</a></li>`);
     return `<section id="${key}"><h2>${esc(group[lang])}</h2><ul>${entries.join('')}</ul></section>`;
   });
   const categories = Object.entries(groups).map(([key, group]) => link('#' + key, group[lang]));

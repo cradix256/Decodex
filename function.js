@@ -38,6 +38,16 @@ let pastedInput;
 let pendingPaste;
 let normalizationText;
 let fileInputText;
+let nestedUnwrap;
+const unwrapButton = (() => {
+  if (!conversionActions || typeof document.createElement !== 'function') return null;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'conversion-unwrap';
+  btn.hidden = true;
+  conversionActions.append?.(btn);
+  return btn;
+})();
 
 function syncResultDestination() {
   if (!openResultButton) return;
@@ -289,14 +299,52 @@ function rememberPaste(event) {
   const display = displayed.slice(0, start) + paste.replace(/\r\n?/g, '\n') + displayed.slice(end);
   if (raw.replace(/\r\n?/g, '\n') === display) pendingPaste = { raw, display };
 }
-function syncConversionActions({ normalize, charset, file } = {}) {
+function syncConversionActions({ normalize, charset, file, unwrap } = {}) {
   if (!conversionActions) return;
   normalizationText = normalize;
   fileInputText = typeof file === 'string' ? file : undefined;
+  nestedUnwrap = unwrap;
   normalizeButton.hidden = !normalize;
   charsetButton.hidden = !charset;
   fileLink.hidden = !file;
-  conversionActions.hidden = !normalize && !charset && !file;
+  if (unwrapButton) {
+    unwrapButton.hidden = !unwrap;
+    if (unwrap) {
+      unwrapButton.textContent = locale === 'ko'
+        ? `중첩 인코딩 ${unwrap.layers}단계 한 번에 풀기 →`
+        : `Decode ${unwrap.layers} more ${unwrap.layers === 1 ? 'layer' : 'layers'} →`;
+    }
+  }
+  conversionActions.hidden = !normalize && !charset && !file && !unwrap;
+}
+function detectNestedLayers(initial, encoding) {
+  let current = initial;
+  let layers = 0;
+  const seen = new Set([current]);
+  for (let i = 0; i < 6; i++) {
+    const trimmed = current.trim();
+    if (trimmed.length < 4 || trimmed.length > 100000) break;
+    let next;
+    if (/%[0-9A-Fa-f]{2}/.test(trimmed) && !/\s/.test(trimmed)) {
+      try {
+        const pct = decodeURIComponent(trimmed);
+        if (pct !== trimmed) next = pct;
+      } catch {}
+    }
+    if (next === undefined && /^[A-Za-z0-9+/_-]+=*$/.test(trimmed) && trimmed.length % 4 !== 1) {
+      try {
+        const candidate = decodeText(trimmed, encoding);
+        if (candidate && candidate !== trimmed && !/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFD]/.test(candidate)) {
+          next = candidate;
+        }
+      } catch {}
+    }
+    if (!next || seen.has(next)) break;
+    seen.add(next);
+    current = next;
+    layers++;
+  }
+  return layers > 0 ? { text: current, layers } : undefined;
 }
 function wrappedInput(text) {
   const source = text.trim();
@@ -361,6 +409,10 @@ async function convert(trigger = 'manual') {
     resultText = mode === 'encode' ? encodeText(text, encoding, format) : decodeText(text, encoding);
     output.value = resultText;
     syncCopyButton();
+    if (mode === 'decode') {
+      const unwrap = detectNestedLayers(resultText, encoding);
+      if (unwrap) syncConversionActions({ unwrap });
+    }
     message(mode === 'encode' ? t("Encoded successfully. Your result is ready to copy.") : t("Decoded successfully. Your result is ready to copy."));
     trackConversion('success', parameters);
   } catch (error) {
@@ -386,6 +438,17 @@ normalizeButton?.addEventListener('click', () => {
     input.focus();
     convert();
   }
+});
+unwrapButton?.addEventListener('click', () => {
+  if (!nestedUnwrap) return;
+  const { text: unwrapped, layers } = nestedUnwrap;
+  resultText = unwrapped;
+  output.value = unwrapped;
+  syncConversionActions();
+  syncCopyButton();
+  message(locale === 'ko'
+    ? `중첩 인코딩 ${layers}단계를 한 번에 풀었습니다.`
+    : `Decoded ${layers} nested ${layers === 1 ? 'layer' : 'layers'}.`);
 });
 charsetButton?.addEventListener('click', () => charsetSelect.focus());
 fileLink?.addEventListener('click', () => {
