@@ -30,6 +30,25 @@ if (toolEntries.length) {
 fs.writeFileSync(sitemapPath, dietedLines.join('\n'));
 
 const shareImage = `${origin}/decodexLogo.png`;
+const CHROME_EXTENSION_URL = 'https://chromewebstore.google.com/detail/jglpibpcfgindomokaaagmlghdcmmifn';
+const extensionFooterLabels = {
+  en: 'Chrome Extension',
+  ko: 'Chrome 확장 프로그램',
+  es: 'Extensión de Chrome',
+  'pt-BR': 'Extensão do Chrome',
+  de: 'Chrome-Erweiterung',
+  ja: 'Chrome 拡張機能',
+  'zh-CN': 'Chrome 扩展程序',
+  fr: 'Extension Chrome',
+  it: 'Estensione Chrome',
+  nl: 'Chrome-extensie',
+  hi: 'Chrome एक्सटेंशन',
+  ru: 'Расширение Chrome',
+};
+const extensionCalloutLabels = {
+  en: 'Chrome Extension (Auto-Decode Base64 URLs on Pages)',
+  ko: 'Chrome 확장 프로그램 (웹페이지 Base64 URL 자동 디코딩)',
+};
 const privacyDescriptions = {
   en: 'How Decodex handles content you convert, visit statistics, browser preferences, cookies, and advertising.',
   ko: '디코덱스에서 변환 데이터, 방문 통계, 브라우저 설정, 쿠키와 광고 정보를 어떻게 처리하는지 확인하세요.',
@@ -123,6 +142,7 @@ for (const [, canonical] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
       alternateName: ['Decodex', '디코덱스', 'decodex.fyi'],
       url: canonical,
       inLanguage: lang,
+      sameAs: [CHROME_EXTENSION_URL],
     });
   }
   if (page === 'index.html' || page === 'encode.html') {
@@ -135,6 +155,7 @@ for (const [, canonical] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Any',
       inLanguage: lang,
+      sameAs: [CHROME_EXTENSION_URL],
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     });
   }
@@ -160,6 +181,19 @@ for (const [, canonical] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   html = html.replace(/\s*<meta property="og:[^"]+" content="[^"]*">/g, '')
     .replace('</head>', () => `${shareTags}\n</head>`);
 
+  // Add subtle Chrome Extension link in footer and on main decoder pages.
+  const extFooterLabel = escape(extensionFooterLabels[lang] || extensionFooterLabels.en);
+  const extFooterLink = `<a href="${CHROME_EXTENSION_URL}" target="_blank" rel="noopener noreferrer" data-chrome-extension-link>${extFooterLabel}</a>`;
+  html = html.replace(/\s*<a href="https:\/\/chromewebstore\.google\.com\/detail\/jglpibpcfgindomokaaagmlghdcmmifn"[^>]*data-chrome-extension-link>[^<]*<\/a>/g, '');
+  html = html.replace(/(<nav class="footer-links"[^>]*>[\s\S]*?)(<\/nav>)/, (_, start, end) => `${start}${extFooterLink}${end}`);
+
+  html = html.replace(/\s*<p class="extension-note">[\s\S]*?<\/p>/g, '');
+  if (page === 'index.html' && html.includes('<!-- /converter-help -->')) {
+    const extCalloutLabel = escape(extensionCalloutLabels[lang] || extensionCalloutLabels.en);
+    const extCallout = `\n<p class="extension-note"><a href="${CHROME_EXTENSION_URL}" target="_blank" rel="noopener noreferrer">${extCalloutLabel} <span aria-hidden="true">↗</span></a></p>`;
+    html = html.replace('<!-- /converter-help -->', () => `<!-- /converter-help -->${extCallout}`);
+  }
+
   // Presets change only the converter's local input. Keep indexed documents on their canonical paths.
   html = html.replace(/\bhref="((?:\.\/|encode\.html)?)\?example=([a-z0-9-]+)(?:#converter)?"/g,
     'href="$1#example=$2"');
@@ -170,9 +204,14 @@ for (const [, canonical] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 for (const route of noindexRoutes) {
   const filename = path.join(root, pageFile(route));
   let html = fs.readFileSync(filename, 'utf8');
+  const lang = html.match(/<html lang="([^"]+)"/)?.[1] || 'en';
+  const extFooterLabel = escape(extensionFooterLabels[lang] || extensionFooterLabels.en);
+  const extFooterLink = `<a href="${CHROME_EXTENSION_URL}" target="_blank" rel="noopener noreferrer" data-chrome-extension-link>${extFooterLabel}</a>`;
   html = html.replace(/\s*<meta name="robots" content="[^"]*">/g, '');
   html = html.replace(/\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g, '');
   html = html.replace(/\s*<script id="seo-structured-data" type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+  html = html.replace(/\s*<a href="https:\/\/chromewebstore\.google\.com\/detail\/jglpibpcfgindomokaaagmlghdcmmifn"[^>]*data-chrome-extension-link>[^<]*<\/a>/g, '');
+  html = html.replace(/(<nav class="footer-links"[^>]*>[\s\S]*?)(<\/nav>)/, (_, start, end) => `${start}${extFooterLink}${end}`);
   html = html.replace(/\bhref="((?:\.\/|encode\.html)?)\?example=([a-z0-9-]+)(?:#converter)?"/g, 'href="$1#example=$2"');
   html = html.replace(/<meta name="viewport"[^>]*>/, m => `${m}\n  <meta name="robots" content="noindex, follow">`);
   fs.writeFileSync(filename, html);

@@ -739,6 +739,7 @@ function renderPage(file, lang) {
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Any',
       inLanguage: lang,
+      sameAs: ['https://chromewebstore.google.com/detail/jglpibpcfgindomokaaagmlghdcmmifn'],
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
     {

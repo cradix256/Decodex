@@ -693,3 +693,21 @@ html[data-theme="dark"] .language-options a:hover, html[data-theme="dark"] .lang
   .file-action-row { grid-template-columns:minmax(0,1fr); gap:12px; }
   .file-action-row .primary-button { width:100%; }
 }
+
+.extension-note {
+  margin:18px 0 0;
+  padding:12px 16px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--surface);
+  font-size:14px;
+  line-height:1.5;
+}
+.extension-note a {
+  color:var(--green);
+  font-weight:500;
+  text-decoration:none;
+}
+.extension-note a:hover {
+  text-decoration:underline;
+}
