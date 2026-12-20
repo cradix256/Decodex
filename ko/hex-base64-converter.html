@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="16진수(Hex) 바이트와 Base64·Base64URL을 브라우저에서 실시간 양방향 변환하세요. 공백·0x 접두어 자동 정리, 대소문자 선택, UTF-8 미리보기를 지원합니다.">
+  <meta name="description" content="16진수(Hex) 바이트와 Base64·Base64URL 문자열을 서버 전송 없이 브라우저에서 실시간 양방향 변환하세요. 공백·콜론·0x 접두어 자동 정리, 대소문자 선택, UTF-8 텍스트 미리보기를 지원합니다.">
   <title>Hex Base64 변환기 · 16진수 바이트 ↔ Base64 온라인 변환 | 디코덱스</title>
   <link rel="canonical" href="https://decodex.fyi/ko/hex-base64-converter.html">
   <link rel="alternate" hreflang="en" href="https://decodex.fyi/hex-base64-converter.html">
@@ -18,10 +18,10 @@
   <script src="/language.js" defer></script>
   <script src="/hex-tool.js" defer></script>
   <script src="/analytics-preferences.js" data-google-analytics></script>
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Hex ↔ Base64 변환기 (16진수 바이트 변환)","url":"https://decodex.fyi/ko/hex-base64-converter.html","description":"16진수(Hex) 바이트와 Base64·Base64URL을 브라우저에서 실시간 양방향 변환하세요. 공백·0x 접두어 자동 정리, 대소문자 선택, UTF-8 미리보기를 지원합니다.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ko","sameAs":["https://chromewebstore.google.com/detail/jglpibpcfgindomokaaagmlghdcmmifn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"디코덱스","item":"https://decodex.fyi/ko/"},{"@type":"ListItem","position":2,"name":"Hex ↔ Base64","item":"https://decodex.fyi/ko/hex-base64-converter.html"}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Hex ↔ Base64 변환기 (16진수 바이트 변환)","url":"https://decodex.fyi/ko/hex-base64-converter.html","description":"16진수(Hex) 바이트와 Base64·Base64URL 문자열을 서버 전송 없이 브라우저에서 실시간 양방향 변환하세요. 공백·콜론·0x 접두어 자동 정리, 대소문자 선택, UTF-8 텍스트 미리보기를 지원합니다.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ko","sameAs":["https://chromewebstore.google.com/detail/jglpibpcfgindomokaaagmlghdcmmifn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"디코덱스","item":"https://decodex.fyi/ko/"},{"@type":"ListItem","position":2,"name":"Hex ↔ Base64","item":"https://decodex.fyi/ko/hex-base64-converter.html"}]}]</script>
 <script id="seo-structured-data" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"공백이나 콜론(:), 0x 접두어가 섞인 Hex도 바로 붙여넣을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 0x 접두어, 공백, 콜론, 하이픈, 줄바꿈을 자동으로 정리한 뒤 2자리(1바이트) 단위로 변환합니다."}},{"@type":"Question","name":"왜 API나 해시 표현에서 Hex보다 Base64가 더 짧은가요?","acceptedAnswer":{"@type":"Answer","text":"Hex는 1바이트당 2문자(크기 2배)를 쓰지만, Base64는 3바이트당 4문자(약 1.33배)만 사용하므로 같은 바이너리를 훨씬 짧게 표현할 수 있습니다."}}]}</script>
 <meta property="og:title" content="Hex Base64 변환기 · 16진수 바이트 ↔ Base64 온라인 변환 | 디코덱스">
-<meta property="og:description" content="16진수(Hex) 바이트와 Base64·Base64URL을 브라우저에서 실시간 양방향 변환하세요. 공백·0x 접두어 자동 정리, 대소문자 선택, UTF-8 미리보기를 지원합니다.">
+<meta property="og:description" content="16진수(Hex) 바이트와 Base64·Base64URL 문자열을 서버 전송 없이 브라우저에서 실시간 양방향 변환하세요. 공백·콜론·0x 접두어 자동 정리, 대소문자 선택, UTF-8 텍스트 미리보기를 지원합니다.">
 <meta property="og:url" content="https://decodex.fyi/ko/hex-base64-converter.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Decodex">
@@ -44,7 +44,7 @@
     <section class="intro">
       <p class="eyebrow">무료 온라인 16진수(HEX) ↔ BASE64 변환 도구</p>
       <h1>Hex ↔ Base64 변환기 (16진수 바이트 변환)</h1>
-      <p class="description">16진수(Hex) 바이트와 Base64·Base64URL을 브라우저에서 실시간 양방향 변환하세요. 공백·0x 접두어 자동 정리, 대소문자 선택, UTF-8 미리보기를 지원합니다.</p>
+      <p class="description">16진수(Hex) 바이트와 Base64·Base64URL 문자열을 서버 전송 없이 브라우저에서 실시간 양방향 변환하세요. 공백·콜론·0x 접두어 자동 정리, 대소문자 선택, UTF-8 텍스트 미리보기를 지원합니다.</p>
     </section>
     <nav class="tool-tabs" aria-label="전용 변환 도구"><a href="/ko/">Base64 디코딩</a><a href="/ko/encode.html">Base64 인코딩</a><a href="/ko/base64-to-image.html">Base64 → 이미지</a><a href="/ko/image-to-base64.html">이미지 → Base64</a><a href="/ko/base64-to-pdf.html">Base64 ↔ PDF</a><a href="/ko/jwt-decoder.html">JWT 디코더</a><a href="/ko/url-encoder-decoder.html">URL 인코더·디코더</a><a href="/ko/hex-base64-converter.html" aria-current="page">Hex ↔ Base64</a></nav>
     <div class="tool-controls-bar">

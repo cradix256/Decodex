@@ -5,9 +5,9 @@
     "guides": ["Base64 Guides for Files, Text and Code", "Follow worked examples to restore files, troubleshoot text encodings and Base64 padding, and handle Base64 in APIs or at the command line."]
   },
   "ko": {
-    "decode": ["Base64 디코딩 · 텍스트와 파일 복원", "Base64와 Base64URL을 브라우저에서 텍스트나 원본 파일로 복원하세요. 한글이 깨지면 UTF-8과 CP949 결과를 비교할 수 있어요."],
-    "encode": ["Base64 인코딩 · 텍스트와 파일 변환", "텍스트는 문자 인코딩을 선택해 Base64 또는 Base64URL로 바꿀 수 있어요. 파일은 브라우저에서 Base64로 변환해 내려받을 수 있어요."],
-    "guides": ["Base64 실전 가이드", "한글 깨짐, 패딩 오류, Base64URL의 차이와 파일 복원 방법을 실제 예제로 확인하세요. API, 터미널, 여러 언어의 코드 예제도 볼 수 있어요."]
+    "decode": ["Base64 디코딩 · 텍스트·파일 복원 및 다중 인코딩 풀기", "Base64와 Base64URL 문자열을 서버 전송 없이 브라우저에서 텍스트나 원본 파일로 바로 복원하세요. 한글이 깨지면 UTF-8과 EUC-KR/CP949 결과를 비교하고 중첩 인코딩도 한 번에 풀 수 있습니다."],
+    "encode": ["Base64 인코딩 · 텍스트·UTF-8/CP949 및 파일 변환", "텍스트는 UTF-8, EUC-KR/CP949 등 원하는 문자 인코딩을 선택해 Base64 또는 Base64URL로 변환할 수 있습니다. 이미지·문서 파일도 서버 업로드 없이 브라우저에서 Base64로 안전하게 변환하세요."],
+    "guides": ["Base64 실전 가이드 · 한글 깨짐, 패딩 오류, 파일 복원 예제", "Base64 디코딩 시 한글 깨짐(UTF-8·CP949), 패딩(=) 오류, Base64URL 차이, JavaScript btoa 유니코드 오류와 파일 복원 방법을 브라우저에서 직접 실행 가능한 실제 예제로 확인하세요."]
   },
   "es": {
     "decode": ["Decodificador Base64 para texto y archivos", "Decodifica Base64 y Base64URL en tu navegador. Lee el texto en UTF-8 u otra codificación, o descarga el archivo original."],

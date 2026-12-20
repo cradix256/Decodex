@@ -3,7 +3,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JavaScript 한글 Base64 인코딩·디코딩 — btoa 오류 해결 | Decodex</title>
-  <meta name="description" content="JavaScript에서 유니코드를 변환하고, btoa()가 성공했는데도 UTF-8과 다른 바이트가 만들어지는 경우를 확인합니다.">
+  <meta name="description" content="JavaScript btoa()와 atob()에서 한글·이모지 유니코드 오류가 발생하는 원인을 알아보고, TextEncoder·TextDecoder로 UTF-8 Base64를 안전하게 변환하는 코드를 확인하세요.">
   <link rel="canonical" href="https://decodex.fyi/ko/javascript-base64.html">
   <link rel="icon" href="https://decodex.fyi/favicon.ico" sizes="16x16 32x32 48x48 96x96">
   <link rel="icon" type="image/png" href="https://decodex.fyi/decodexFavicon.png" sizes="96x96">
@@ -23,7 +23,7 @@
 <script src="/guide-lab.js?v=20261021" defer></script>
 <script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
 <meta property="og:title" content="JavaScript 한글 Base64 인코딩·디코딩 — btoa 오류 해결 | Decodex">
-<meta property="og:description" content="JavaScript에서 유니코드를 변환하고, btoa()가 성공했는데도 UTF-8과 다른 바이트가 만들어지는 경우를 확인합니다.">
+<meta property="og:description" content="JavaScript btoa()와 atob()에서 한글·이모지 유니코드 오류가 발생하는 원인을 알아보고, TextEncoder·TextDecoder로 UTF-8 Base64를 안전하게 변환하는 코드를 확인하세요.">
 <meta property="og:url" content="https://decodex.fyi/ko/javascript-base64.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Decodex">

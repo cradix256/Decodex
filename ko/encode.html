@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="Cm98OmZVzYxYRo2uHkpDjDzFabqjTbHxmLgRPnfnQM0">
-  <meta name="description" content="텍스트는 문자 인코딩을 선택해 Base64 또는 Base64URL로 바꿀 수 있어요. 파일은 브라우저에서 Base64로 변환해 내려받을 수 있어요.">
-  <title>Base64 인코딩 · 텍스트와 파일 변환 | 디코덱스</title>
+  <meta name="description" content="텍스트는 UTF-8, EUC-KR/CP949 등 원하는 문자 인코딩을 선택해 Base64 또는 Base64URL로 변환할 수 있습니다. 이미지·문서 파일도 서버 업로드 없이 브라우저에서 Base64로 안전하게 변환하세요.">
+  <title>Base64 인코딩 · 텍스트·UTF-8/CP949 및 파일 변환 | 디코덱스</title>
   <link rel="canonical" href="https://decodex.fyi/ko/encode.html">
   <link rel="icon" href="https://decodex.fyi/favicon.ico" sizes="16x16 32x32 48x48 96x96">
   <link rel="icon" type="image/png" href="https://decodex.fyi/decodexFavicon.png" sizes="96x96">
@@ -28,9 +28,9 @@
 <link rel="stylesheet" href="/home-ads.css">
 <link rel="stylesheet" href="/text-converter.css?v=20261125a">
 <script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
-<script id="seo-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 인코딩 · 텍스트와 파일 변환","url":"https://decodex.fyi/ko/encode.html","description":"텍스트는 문자 인코딩을 선택해 Base64 또는 Base64URL로 바꿀 수 있어요. 파일은 브라우저에서 Base64로 변환해 내려받을 수 있어요.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ko","sameAs":["https://chromewebstore.google.com/detail/jglpibpcfgindomokaaagmlghdcmmifn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"공백과 줄바꿈도 인코딩되나요?","acceptedAnswer":{"@type":"Answer","text":"네. Hello와 끝에 줄바꿈이 있는 Hello는 서로 다른 결과를 만듭니다. 브라우저가 클립보드에 있는 CRLF를 전달하면 붙여넣은 줄바꿈을 보존합니다. 텍스트를 다시 편집하거나 파일의 바이트를 정확히 보존해야 할 때는 파일 인코딩을 사용하세요."}},{"@type":"Question","name":"이모지가 포함된 텍스트를 EUC-KR로 인코딩할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"EUC-KR / CP949는 이모지를 표현하지 못합니다. 이모지가 있는 입력은 UTF-8을 선택하세요. 이 도구는 표현할 수 없는 문자를 ?로 바꾸어 결과를 만들지 않고 오류를 표시합니다."}},{"@type":"Question","name":"Base64 인코딩으로 내용을 안전하게 숨길 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"Base64는 데이터를 되돌릴 수 있는 문자 형태로 표현하며 암호화가 아닙니다. 비밀번호나 비밀 정보를 보호하지 않습니다."}}]}]</script>
-<meta property="og:title" content="Base64 인코딩 · 텍스트와 파일 변환 | 디코덱스">
-<meta property="og:description" content="텍스트는 문자 인코딩을 선택해 Base64 또는 Base64URL로 바꿀 수 있어요. 파일은 브라우저에서 Base64로 변환해 내려받을 수 있어요.">
+<script id="seo-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 인코딩 · 텍스트·UTF-8/CP949 및 파일 변환","url":"https://decodex.fyi/ko/encode.html","description":"텍스트는 UTF-8, EUC-KR/CP949 등 원하는 문자 인코딩을 선택해 Base64 또는 Base64URL로 변환할 수 있습니다. 이미지·문서 파일도 서버 업로드 없이 브라우저에서 Base64로 안전하게 변환하세요.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ko","sameAs":["https://chromewebstore.google.com/detail/jglpibpcfgindomokaaagmlghdcmmifn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"공백과 줄바꿈도 인코딩되나요?","acceptedAnswer":{"@type":"Answer","text":"네. Hello와 끝에 줄바꿈이 있는 Hello는 서로 다른 결과를 만듭니다. 브라우저가 클립보드에 있는 CRLF를 전달하면 붙여넣은 줄바꿈을 보존합니다. 텍스트를 다시 편집하거나 파일의 바이트를 정확히 보존해야 할 때는 파일 인코딩을 사용하세요."}},{"@type":"Question","name":"이모지가 포함된 텍스트를 EUC-KR로 인코딩할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"EUC-KR / CP949는 이모지를 표현하지 못합니다. 이모지가 있는 입력은 UTF-8을 선택하세요. 이 도구는 표현할 수 없는 문자를 ?로 바꾸어 결과를 만들지 않고 오류를 표시합니다."}},{"@type":"Question","name":"Base64 인코딩으로 내용을 안전하게 숨길 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"Base64는 데이터를 되돌릴 수 있는 문자 형태로 표현하며 암호화가 아닙니다. 비밀번호나 비밀 정보를 보호하지 않습니다."}}]}]</script>
+<meta property="og:title" content="Base64 인코딩 · 텍스트·UTF-8/CP949 및 파일 변환 | 디코덱스">
+<meta property="og:description" content="텍스트는 UTF-8, EUC-KR/CP949 등 원하는 문자 인코딩을 선택해 Base64 또는 Base64URL로 변환할 수 있습니다. 이미지·문서 파일도 서버 업로드 없이 브라우저에서 Base64로 안전하게 변환하세요.">
 <meta property="og:url" content="https://decodex.fyi/ko/encode.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Decodex">
@@ -53,7 +53,7 @@
     <section class="text-converter"><section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">무료 온라인 BASE64 변환 도구</p>
       <h1 id="page-title">Base64 인코딩</h1>
-      <p class="description">텍스트는 문자 인코딩을 선택해 Base64 또는 Base64URL로 바꿀 수 있어요. 파일은 브라우저에서 Base64로 변환해 내려받을 수 있어요.</p>
+      <p class="description">텍스트는 UTF-8, EUC-KR/CP949 등 원하는 문자 인코딩을 선택해 Base64 또는 Base64URL로 변환할 수 있습니다. 이미지·문서 파일도 서버 업로드 없이 브라우저에서 Base64로 안전하게 변환하세요.</p>
     </section><form id="converter" novalidate>
       <div class="converter-toolbar">
 <nav class="mode-switch" aria-label="변환 모드">

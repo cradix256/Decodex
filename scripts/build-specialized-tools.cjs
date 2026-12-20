@@ -669,7 +669,7 @@ const specs = {
     ko: {
       title: 'Hex Base64 변환기 · 16진수 바이트 ↔ Base64 온라인 변환 | 디코덱스',
       h1: 'Hex ↔ Base64 변환기 (16진수 바이트 변환)',
-      description: '16진수(Hex) 바이트와 Base64·Base64URL을 브라우저에서 실시간 양방향 변환하세요. 공백·0x 접두어 자동 정리, 대소문자 선택, UTF-8 미리보기를 지원합니다.',
+      description: '16진수(Hex) 바이트와 Base64·Base64URL 문자열을 서버 전송 없이 브라우저에서 실시간 양방향 변환하세요. 공백·콜론·0x 접두어 자동 정리, 대소문자 선택, UTF-8 텍스트 미리보기를 지원합니다.',
       eyebrow: '무료 온라인 16진수(HEX) ↔ BASE64 변환 도구',
       breadcrumb: 'Hex ↔ Base64',
       body: `

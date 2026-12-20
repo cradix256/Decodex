@@ -59,6 +59,13 @@ const specificTitles = {
   'nl/contact.html': 'Contact opnemen met Decodex',
   'it/privacy.html': 'Informativa sulla privacy | Decodex',
   'nl/privacy.html': 'Privacybeleid | Decodex',
+  'ko/base64-errors.html': 'Base64 디코딩 오류 해결 방법 · 패딩·형식·UTF-8 깨짐 진단 | 디코덱스',
+};
+const specificDescriptions = {
+  'ko/base64-errors.html': 'Base64 디코딩 실패 원인을 문자 형식, 패딩 오류, UTF-8/CP949 문자 해석, 바이너리 파일 복원 단계별로 진단하고 브라우저에서 직접 재현·해결하는 실전 가이드입니다.',
+  'ko/base64url.html': '표준 Base64(+ /)와 Base64URL(- _)의 차이, URL 쿼리 문자열에서 기호가 손상되는 이유, 패딩(=) 생략 규칙과 안전한 디코딩 방법을 실제 예제로 비교해 보세요.',
+  'ko/base64-padding.html': 'Base64 문자열 끝의 =와 == 패딩 기호가 붙는 3바이트 계산 원리, 패딩 생략 가능 조건, Zg=처럼 잘못된 패딩 오류가 발생하는 이유와 해결법을 브라우저 예제로 확인하세요.',
+  'ko/javascript-base64.html': 'JavaScript btoa()와 atob()에서 한글·이모지 유니코드 오류가 발생하는 원인을 알아보고, TextEncoder·TextDecoder로 UTF-8 Base64를 안전하게 변환하는 코드를 확인하세요.',
 };
 
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
@@ -102,7 +109,7 @@ for (const [, canonical] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const page = path.basename(relative);
   const key = { 'index.html': 'decode', 'encode.html': 'encode', 'guides.html': 'guides' }[page];
   const [preferredTitle, preferredDescription] = key ? languageCopy[lang][key] : [];
-  let description = preferredDescription;
+  let description = preferredDescription || specificDescriptions[relative];
   if (page === 'privacy.html') {
     description = privacyDescriptions[lang] ??
       require(`../locales/${lang}.json`).privacyText.split(/(?<=[。।])|(?<=[.!?])\s+/u)[0];

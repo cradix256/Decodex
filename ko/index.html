@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="Cm98OmZVzYxYRo2uHkpDjDzFabqjTbHxmLgRPnfnQM0">
-  <meta name="description" content="Base64와 Base64URL을 브라우저에서 텍스트나 원본 파일로 복원하세요. 한글이 깨지면 UTF-8과 CP949 결과를 비교할 수 있어요.">
-  <title>Base64 디코딩 · 텍스트와 파일 복원 | 디코덱스</title>
+  <meta name="description" content="Base64와 Base64URL 문자열을 서버 전송 없이 브라우저에서 텍스트나 원본 파일로 바로 복원하세요. 한글이 깨지면 UTF-8과 EUC-KR/CP949 결과를 비교하고 중첩 인코딩도 한 번에 풀 수 있습니다.">
+  <title>Base64 디코딩 · 텍스트·파일 복원 및 다중 인코딩 풀기 | 디코덱스</title>
   <link rel="canonical" href="https://decodex.fyi/ko/">
   <link rel="icon" href="https://decodex.fyi/favicon.ico" sizes="16x16 32x32 48x48 96x96">
   <link rel="icon" type="image/png" href="https://decodex.fyi/decodexFavicon.png" sizes="96x96">
@@ -28,9 +28,9 @@
 <link rel="stylesheet" href="/home-ads.css">
 <link rel="stylesheet" href="/text-converter.css?v=20261125a">
 <script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
-<script id="seo-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"디코덱스","alternateName":["Decodex","디코덱스","decodex.fyi"],"url":"https://decodex.fyi/ko/","inLanguage":"ko","sameAs":["https://chromewebstore.google.com/detail/jglpibpcfgindomokaaagmlghdcmmifn"]},{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 디코딩 · 텍스트와 파일 복원","url":"https://decodex.fyi/ko/","description":"Base64와 Base64URL을 브라우저에서 텍스트나 원본 파일로 복원하세요. 한글이 깨지면 UTF-8과 CP949 결과를 비교할 수 있어요.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ko","sameAs":["https://chromewebstore.google.com/detail/jglpibpcfgindomokaaagmlghdcmmifn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Base64 디코딩 결과가 깨지거나 UTF-8 오류가 나면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"Base64에는 원본의 언어나 문자 인코딩 정보가 들어 있지 않습니다. 일반적인 텍스트는 기본값 UTF-8로 디코딩하세요. 예전 시스템에서 만든 한글 데이터라면 원본이 EUC-KR / CP949인지 확인한 다음 결과 칸 위의 문자 인코딩을 맞추세요. 일본어 Shift_JIS, 중국어 GB18030도 직접 선택할 수 있습니다. 문자 인코딩을 자동으로 판별하지는 않습니다. 오류 없이 변환되어도 잘못된 인코딩을 선택했다면 내용이 틀릴 수 있으니 아는 단어나 원문과 비교하세요. 이미지·PDF·압축 데이터는 텍스트가 아니므로 인코딩을 바꿔도 문서 내용으로 복원되지 않습니다."}},{"@type":"Question","name":"한 번 디코딩했는데 다시 Base64 문자열이 나와요.","acceptedAnswer":{"@type":"Answer","text":"원문을 여러 번 인코딩했을 수 있습니다. U0dWc2JHOD0= → SGVsbG8= → Hello처럼 각 단계의 결과를 입력 칸에 다시 붙여넣으면 한 단계씩 복원할 수 있습니다. 자동으로 여러 단계를 풀지는 않습니다."}},{"@type":"Question","name":"끝에 =가 없어도 정상인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 원본 바이트 수가 3의 배수라면 패딩 포함 Base64도 =가 필요 없습니다. 일부 프로토콜은 마지막 묶음의 패딩을 의도적으로 생략하기도 합니다."}},{"@type":"Question","name":"Base64 인코딩으로 내용을 안전하게 숨길 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"Base64는 데이터를 되돌릴 수 있는 문자 형태로 표현하며 암호화가 아닙니다. 비밀번호나 비밀 정보를 보호하지 않습니다."}}]}]</script>
-<meta property="og:title" content="Base64 디코딩 · 텍스트와 파일 복원 | 디코덱스">
-<meta property="og:description" content="Base64와 Base64URL을 브라우저에서 텍스트나 원본 파일로 복원하세요. 한글이 깨지면 UTF-8과 CP949 결과를 비교할 수 있어요.">
+<script id="seo-structured-data" type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"디코덱스","alternateName":["Decodex","디코덱스","decodex.fyi"],"url":"https://decodex.fyi/ko/","inLanguage":"ko","sameAs":["https://chromewebstore.google.com/detail/jglpibpcfgindomokaaagmlghdcmmifn"]},{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 디코딩 · 텍스트·파일 복원 및 다중 인코딩 풀기","url":"https://decodex.fyi/ko/","description":"Base64와 Base64URL 문자열을 서버 전송 없이 브라우저에서 텍스트나 원본 파일로 바로 복원하세요. 한글이 깨지면 UTF-8과 EUC-KR/CP949 결과를 비교하고 중첩 인코딩도 한 번에 풀 수 있습니다.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"ko","sameAs":["https://chromewebstore.google.com/detail/jglpibpcfgindomokaaagmlghdcmmifn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Base64 디코딩 결과가 깨지거나 UTF-8 오류가 나면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"Base64에는 원본의 언어나 문자 인코딩 정보가 들어 있지 않습니다. 일반적인 텍스트는 기본값 UTF-8로 디코딩하세요. 예전 시스템에서 만든 한글 데이터라면 원본이 EUC-KR / CP949인지 확인한 다음 결과 칸 위의 문자 인코딩을 맞추세요. 일본어 Shift_JIS, 중국어 GB18030도 직접 선택할 수 있습니다. 문자 인코딩을 자동으로 판별하지는 않습니다. 오류 없이 변환되어도 잘못된 인코딩을 선택했다면 내용이 틀릴 수 있으니 아는 단어나 원문과 비교하세요. 이미지·PDF·압축 데이터는 텍스트가 아니므로 인코딩을 바꿔도 문서 내용으로 복원되지 않습니다."}},{"@type":"Question","name":"한 번 디코딩했는데 다시 Base64 문자열이 나와요.","acceptedAnswer":{"@type":"Answer","text":"원문을 여러 번 인코딩했을 수 있습니다. U0dWc2JHOD0= → SGVsbG8= → Hello처럼 각 단계의 결과를 입력 칸에 다시 붙여넣으면 한 단계씩 복원할 수 있습니다. 자동으로 여러 단계를 풀지는 않습니다."}},{"@type":"Question","name":"끝에 =가 없어도 정상인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 원본 바이트 수가 3의 배수라면 패딩 포함 Base64도 =가 필요 없습니다. 일부 프로토콜은 마지막 묶음의 패딩을 의도적으로 생략하기도 합니다."}},{"@type":"Question","name":"Base64 인코딩으로 내용을 안전하게 숨길 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"Base64는 데이터를 되돌릴 수 있는 문자 형태로 표현하며 암호화가 아닙니다. 비밀번호나 비밀 정보를 보호하지 않습니다."}}]}]</script>
+<meta property="og:title" content="Base64 디코딩 · 텍스트·파일 복원 및 다중 인코딩 풀기 | 디코덱스">
+<meta property="og:description" content="Base64와 Base64URL 문자열을 서버 전송 없이 브라우저에서 텍스트나 원본 파일로 바로 복원하세요. 한글이 깨지면 UTF-8과 EUC-KR/CP949 결과를 비교하고 중첩 인코딩도 한 번에 풀 수 있습니다.">
 <meta property="og:url" content="https://decodex.fyi/ko/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Decodex">
@@ -53,7 +53,7 @@
     <section class="text-converter"><section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">무료 온라인 BASE64 변환 도구</p>
       <h1 id="page-title">Base64 디코딩</h1>
-      <p class="description">Base64와 Base64URL을 브라우저에서 텍스트나 원본 파일로 복원하세요. 한글이 깨지면 UTF-8과 CP949 결과를 비교할 수 있어요.</p>
+      <p class="description">Base64와 Base64URL 문자열을 서버 전송 없이 브라우저에서 텍스트나 원본 파일로 바로 복원하세요. 한글이 깨지면 UTF-8과 EUC-KR/CP949 결과를 비교하고 중첩 인코딩도 한 번에 풀 수 있습니다.</p>
     </section><form id="converter" novalidate>
       <div class="converter-toolbar">
 <nav class="mode-switch" aria-label="변환 모드">

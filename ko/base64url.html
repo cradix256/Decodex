@@ -3,7 +3,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Base64와 Base64URL 차이 — URL 안전 문자·패딩·디코딩 예제 | Decodex</title>
-  <meta name="description" content="Base64 값을 쿼리 문자열에 넣고 다시 꺼내는 과정을 따라갑니다. 원문 자체의 오류와 URL 전송 과정에서 생긴 손상을 분리합니다.">
+  <meta name="description" content="표준 Base64(+ /)와 Base64URL(- _)의 차이, URL 쿼리 문자열에서 기호가 손상되는 이유, 패딩(=) 생략 규칙과 안전한 디코딩 방법을 실제 예제로 비교해 보세요.">
   <link rel="canonical" href="https://decodex.fyi/ko/base64url.html">
   <link rel="icon" href="https://decodex.fyi/favicon.ico" sizes="16x16 32x32 48x48 96x96">
   <link rel="icon" type="image/png" href="https://decodex.fyi/decodexFavicon.png" sizes="96x96">
@@ -23,7 +23,7 @@
 <script src="/guide-lab.js?v=20261021" defer></script>
 <script src="/analytics-preferences.js?v=20261125b" data-google-analytics></script>
 <meta property="og:title" content="Base64와 Base64URL 차이 — URL 안전 문자·패딩·디코딩 예제 | Decodex">
-<meta property="og:description" content="Base64 값을 쿼리 문자열에 넣고 다시 꺼내는 과정을 따라갑니다. 원문 자체의 오류와 URL 전송 과정에서 생긴 손상을 분리합니다.">
+<meta property="og:description" content="표준 Base64(+ /)와 Base64URL(- _)의 차이, URL 쿼리 문자열에서 기호가 손상되는 이유, 패딩(=) 생략 규칙과 안전한 디코딩 방법을 실제 예제로 비교해 보세요.">
 <meta property="og:url" content="https://decodex.fyi/ko/base64url.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Decodex">
