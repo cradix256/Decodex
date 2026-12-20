@@ -13,6 +13,7 @@ const assets = [
   'file-labels.js', 'file-codec.js', 'file-worker.js', 'file-converter.js',
   'guide-lab.js', 'guide-cases.js', 'charset-comparison.js',
   'decodexLogo.png', 'decodexLogo.webp', 'decodexFavicon.png', 'favicon.ico',
+  '82e44364c3bb0cd7263ddfb66d9b19d0.txt',
   'vendor/legacy-encoder.js', 'vendor/LICENSES.txt',
   'examples/sample-grid.png', 'examples/sample-grid.png.base64.txt',
   ...fs.readdirSync(path.join(root, 'locales')).filter(file => file.endsWith('.js')).sort().map(file => 'locales/' + file)

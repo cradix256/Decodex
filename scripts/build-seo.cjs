@@ -207,11 +207,66 @@ for (const [, canonical] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   fs.writeFileSync(filename, html);
 }
 
+const localeTitleSuffix = {
+  en: 'Free Online Base64 & File Tool',
+  ko: '무료 온라인 Base64 텍스트·파일 도구',
+  es: 'Herramienta Base64 en línea gratis',
+  'pt-BR': 'Ferramenta Base64 online grátis',
+  de: 'Kostenloses Online-Base64-Tool',
+  ja: '無料オンラインBase64変換ツール',
+  'zh-CN': '免费在线Base64文本与文件转换工具',
+  fr: 'Outil Base64 en ligne gratuit',
+  it: 'Strumento Base64 online gratuito',
+  nl: 'Gratis online Base64-tool',
+  hi: 'मुफ़्त ऑनलाइन Base64 टूल',
+  ru: 'Бесплатный онлайн-инструмент Base64',
+};
+const localeDescSuffix = {
+  en: 'All text, Base64URL, and file conversions run locally in your browser with zero server uploads and full UTF-8 support.',
+  ko: '모든 텍스트·Base64URL·파일 변환은 외부 서버 전송 없이 사용자 브라우저 내부에서 안전하고 빠르게 로컬로 처리됩니다.',
+  es: 'Todas las conversiones de texto, Base64URL y archivos se ejecutan localmente en tu navegador sin subir datos a ningún servidor.',
+  'pt-BR': 'Todas as conversões de texto, Base64URL e arquivos rodam localmente no seu navegador sem enviar dados a nenhum servidor.',
+  de: 'Alle Text-, Base64URL- und Dateikonvertierungen laufen lokal im Browser ohne Server-Upload und mit voller UTF-8-Unterstützung.',
+  ja: 'テキスト・Base64URL・ファイルの変換はすべてサーバー送信なしでブラウザー内で安全にローカル処理されます。',
+  'zh-CN': '所有文本、Base64URL 与文件转换均在浏览器本地安全完成，无需上传数据到服务器，支持 UTF-8 与多种字符编码。',
+  fr: 'Toutes les conversions de texte, Base64URL et fichiers fonctionnent localement dans votre navigateur sans envoi vers un serveur.',
+  it: 'Tutte le conversioni di testo, Base64URL e file avvengono localmente nel browser senza inviare dati ad alcun server.',
+  nl: 'Alle tekst-, Base64URL- en bestandsconversies draaien lokaal in je browser zonder gegevens naar een server te uploaden.',
+  hi: 'सभी टेक्स्ट, Base64URL और फ़ाइल रूपांतरण बिना सर्वर अपलोड के आपके ब्राउज़र में स्थानीय रूप से सुरक्षित चलते हैं।',
+  ru: 'Все преобразования текста, Base64URL и файлов выполняются локально в браузере без отправки данных на сервер.',
+};
+
 // Keep non-sitemap boilerplate and low-demand localized pages noindex, follow.
 for (const route of noindexRoutes) {
   const filename = path.join(root, pageFile(route));
   let html = fs.readFileSync(filename, 'utf8');
   const lang = html.match(/<html lang="([^"]+)"/)?.[1] || 'en';
+  const page = path.basename(pageFile(route));
+  const key = { 'index.html': 'decode', 'encode.html': 'encode', 'guides.html': 'guides' }[page];
+  const [preferredTitle, preferredDescription] = key && languageCopy[lang]?.[key] ? languageCopy[lang][key] : [];
+
+  let title = html.match(/<title>([^<]*)<\/title>/)?.[1] || '';
+  if (preferredTitle) title = `${preferredTitle} | ${lang === 'ko' ? '디코덱스' : 'Decodex'}`;
+  if (title.length < 32) {
+    const base = title.replace(/\s*\|\s*(?:Decodex|디코덱스)$/, '').trim();
+    title = `${base} · ${localeTitleSuffix[lang] || localeTitleSuffix.en} | ${lang === 'ko' ? '디코덱스' : 'Decodex'}`;
+  }
+  html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${escape(title)}</title>`);
+
+  let desc = preferredDescription || html.match(/<meta name="description" content="([^"]*)">/)?.[1] || '';
+  if (page === 'privacy.html') {
+    const firstSentence = privacyDescriptions[lang] ??
+      require(`../locales/${lang}.json`).privacyText.split(/(?<=[。।])|(?<=[.!?])\s+/u)[0];
+    desc = firstSentence;
+  }
+  if (desc.length < 85) {
+    const extra = localeDescSuffix[lang] || localeDescSuffix.en;
+    desc = desc ? `${desc} ${extra}` : extra;
+  }
+  html = html.replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${escape(desc)}">`);
+  html = html.replace(/<meta property="og:title" content="[^"]*">/, () => `<meta property="og:title" content="${escape(title)}">`);
+  html = html.replace(/<meta property="og:description" content="[^"]*">/, () => `<meta property="og:description" content="${escape(desc)}">`);
+
   const extFooterLabel = escape(extensionFooterLabels[lang] || extensionFooterLabels.en);
   const extFooterLink = `<a href="${CHROME_EXTENSION_URL}" target="_blank" rel="noopener noreferrer" data-chrome-extension-link>${extFooterLabel}</a>`;
   html = html.replace(/\s*<meta name="robots" content="[^"]*">/g, '');

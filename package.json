@@ -5,6 +5,7 @@
     "build": "node scripts/build-codecs.cjs && node scripts/build-locales.cjs",
     "build:pages": "npm run build && node scripts/build-pages.cjs && node scripts/check-release.cjs && node scripts/check-private-tools.cjs",
     "verify:production": "node scripts/check-release.cjs --live",
+    "indexnow": "node scripts/submit-indexnow.mjs",
     "pretest": "npm run build",
     "test": "node scripts/check-locales.cjs && node scripts/check-guides.cjs && node scripts/check-charsets.cjs && node scripts/check-files.cjs && node scripts/check-file-worker.cjs && node scripts/check-result-links.cjs && node scripts/check-guide-evidence.cjs && node scripts/check-analytics-preferences.cjs"
   },
