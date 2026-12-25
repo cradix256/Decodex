@@ -14,9 +14,10 @@ const localePages = ['', 'encode.html', 'about.html', 'privacy.html', 'contact.h
 const articleNoindexRoutes = fieldGuides.languages.flatMap(lang =>
   fieldGuides.articles.map(({ slug }) => fieldGuides.articlePath(lang, slug))
 );
+const zhCnIndexed = new Set(['/zh-cn/', '/zh-cn/encode.html']);
 const noindexRoutes = [
   ...['', 'ko/'].flatMap(folder => ['about.html', 'privacy.html', 'contact.html'].map(page => '/' + folder + page)),
-  ...nonCoreFolders.flatMap(folder => localePages.map(page => '/' + folder + page)),
+  ...nonCoreFolders.flatMap(folder => localePages.map(page => '/' + folder + page)).filter(route => !zhCnIndexed.has(route)),
   ...articleNoindexRoutes,
 ];
 

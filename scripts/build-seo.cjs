@@ -105,6 +105,7 @@ for (const [, canonical] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const relative = pathname.endsWith('/') || !pathname ? `${pathname}index.html` : pathname;
   const filename = path.join(root, relative);
   let html = fs.readFileSync(filename, 'utf8');
+  html = html.replace(/\s*<meta name="robots" content="[^"]*">/g, '');
   const lang = html.match(/<html lang="([^"]+)"/)[1];
   const page = path.basename(relative);
   const key = { 'index.html': 'decode', 'encode.html': 'encode', 'guides.html': 'guides' }[page];
@@ -279,20 +280,24 @@ for (const route of noindexRoutes) {
   fs.writeFileSync(filename, html);
 }
 
-// Keep hreflang on all indexed EN/KO pages restricted to their indexed EN/KO pair only.
+// Keep hreflang on all indexed pages restricted to their indexed language editions only.
 for (const [, canonical] of fs.readFileSync(sitemapPath, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const pathname = new URL(canonical).pathname;
-  const basePath = pathname.startsWith('/ko/') ? pathname.slice(3) : pathname;
+  const basePath = pathname.startsWith('/ko/') ? pathname.slice(3)
+    : pathname.startsWith('/zh-cn/') ? pathname.slice(6) : pathname;
   const enHref = origin + basePath;
   const koHref = origin + '/ko' + basePath;
-  const pairHreflang = [
+  const zhHref = origin + '/zh-cn' + basePath;
+  const isConverter = basePath === '/' || basePath === '/encode.html';
+  const alternates = [
     `<link rel="alternate" hreflang="en" href="${enHref}">`,
     `<link rel="alternate" hreflang="ko" href="${koHref}">`,
+    ...(isConverter ? [`<link rel="alternate" hreflang="zh-CN" href="${zhHref}">`] : []),
     `<link rel="alternate" hreflang="x-default" href="${enHref}">`,
   ].join('\n');
   const filename = path.join(root, pageFile(pathname));
   let html = fs.readFileSync(filename, 'utf8');
-  html = html.replace(/(?:<link rel="alternate" hreflang="[^"]+" href="[^"]+">\s*)+/, `${pairHreflang}\n`);
+  html = html.replace(/(?:<link rel="alternate" hreflang="[^"]+" href="[^"]+">\s*)+/, `${alternates}\n`);
   fs.writeFileSync(filename, html);
 }
 

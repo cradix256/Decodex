@@ -64,7 +64,7 @@ function checkBuild() {
     equivalents.set('x-default', equivalents.get('en'));
     for (const lang of fieldGuides.languages) guideAlternates.set(fieldGuides.articlePath(lang, slug), equivalents);
   }
-  for (const file of ['base64-korean.html', ...toolRoutes]) {
+  for (const file of ['guides.html', 'base64-errors.html', 'base64-korean.html', 'base64url.html', 'base64-padding.html', 'javascript-base64.html', ...toolRoutes]) {
     const equivalents = new Map(toolLanguages.map(lang => [lang, origin + (lang === 'en' ? '/' : '/ko/') + file]));
     equivalents.set('x-default', equivalents.get('en'));
     for (const lang of toolLanguages) guideAlternates.set((lang === 'en' ? '/' : '/ko/') + file, equivalents);

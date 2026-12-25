@@ -77,7 +77,7 @@ published.set('_headers', Buffer.from([
   "  Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'none'",
   '/release.json',
   '  Cache-Control: no-cache',
-  ...['/es/*', '/pt-br/*', '/de/*', '/ja/*', '/zh-cn/*', '/fr/*', '/it/*', '/nl/*', '/hi/*', '/ru/*', '/articles/*', '/ko/articles/*']
+  ...['/es/*', '/pt-br/*', '/de/*', '/ja/*', '/fr/*', '/it/*', '/nl/*', '/hi/*', '/ru/*', '/articles/*', '/ko/articles/*']
     .flatMap(pattern => [pattern, '  X-Robots-Tag: noindex, follow']),
   'https://:project.pages.dev/*',
   '  X-Robots-Tag: noindex',

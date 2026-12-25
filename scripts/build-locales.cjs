@@ -14,7 +14,7 @@ const pages = ['index.html','encode.html','about.html','privacy.html','contact.h
 const url = (lang,page)=>'/'+dirs[lang]+(page==='index.html'?'':page);
 const escape = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function alternates(page) {return [...Object.keys(names).map(lang=>`<link rel="alternate" hreflang="${lang}" href="https://decodex.fyi${url(lang,page)}">`),`<link rel="alternate" hreflang="x-default" href="https://decodex.fyi${url('en',page)}">`].join('\n');}
-function menu(lang,page,label) {return `<nav class="language-switch" aria-label="${escape(label)}"><details class="language-menu"><summary>🌐 ${names[lang]}</summary><div class="language-options">${menuOrder.map(l=>`<a href="${url(l,page)}" lang="${l}" hreflang="${l}"${l!=='en'&&l!=='ko'?' rel="nofollow"':''}${l===lang?' aria-current="page"':''}>${names[l]}</a>`).join('')}</div></details></nav>`;}
+function menu(lang,page,label) {return `<nav class="language-switch" aria-label="${escape(label)}"><details class="language-menu"><summary>🌐 ${names[lang]}</summary><div class="language-options">${menuOrder.map(l=>`<a href="${url(l,page)}" lang="${l}" hreflang="${l}"${l!=='en'&&l!=='ko'&&!(l==='zh-CN'&&(page==='index.html'||page==='encode.html'))?' rel="nofollow"':''}${l===lang?' aria-current="page"':''}>${names[l]}</a>`).join('')}</div></details></nav>`;}
 const baseHead=fs.readFileSync(path.join(root,'index.html'),'utf8').match(/<head>([\s\S]*?)<\/head>/)[1]
  .replace(/\s*<link rel="stylesheet" href="\/(?:home-(?:toolbar|ads|header)|text-converter)\.css[^"]*">/g,'')
  .replace(/\s*<script src="\/file-(?:labels|codec|converter)\.js[^<]*<\/script>/g,'')
