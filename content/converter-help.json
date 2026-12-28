@@ -14,12 +14,12 @@
         ],
         [
           "한 번 디코딩했는데 다시 Base64 문자열이 나와요.",
-          "원문을 여러 번 인코딩했을 수 있습니다. U0dWc2JHOD0= → SGVsbG8= → Hello처럼 각 단계의 결과를 입력 칸에 다시 붙여넣으면 한 단계씩 복원할 수 있습니다. 자동으로 여러 단계를 풀지는 않습니다."
+          "원문을 여러 번 인코딩했을 수 있습니다. 기본값은 1단계씩 안전하게 복원하며, 결과가 다시 Base64나 퍼센트 인코딩된 링크로 감지되면 하단에 '중첩 인코딩 N단계 한 번에 풀기 →' 버튼이 나타납니다. U0dWc2JHOD0= → SGVsbG8= → Hello처럼 버튼 한 번으로 끝까지 풀 수 있습니다."
         ]
       ],
       "sections": [
         {
-          "heading": "Base64 디코딩 후 한글이 깨질 때: UTF-8과 EUC-KR 선택",
+          "heading": "Base64 한글 깨짐(UTF-8 · EUC-KR/CP949) 복구 방법",
           "paragraphs": [
             "Base64에는 원본의 언어나 문자 인코딩 정보가 들어 있지 않습니다. 일반적인 텍스트는 기본값 UTF-8로 디코딩하세요. 예전 시스템에서 만든 한글 데이터라면 원본이 EUC-KR / CP949인지 확인한 다음 결과 칸 위의 문자 인코딩을 맞추세요. 일본어 Shift_JIS, 중국어 GB18030도 직접 선택할 수 있습니다.",
             "문자 인코딩을 자동으로 판별하지는 않습니다. 오류 없이 변환되어도 잘못된 인코딩을 선택했다면 내용이 틀릴 수 있으니 아는 단어나 원문과 비교하세요. 이미지·PDF·압축 데이터는 텍스트가 아니므로 인코딩을 바꿔도 문서 내용으로 복원되지 않습니다."
@@ -85,10 +85,10 @@
           }
         },
         {
-          "heading": "JSON 값과 여러 번 인코딩된 문자열 디코딩",
+          "heading": "다중 Base64 인코딩 링크와 JSON 문자열 한 번에 풀기",
           "paragraphs": [
             "API 응답이 {\"data\":\"SGVsbG8=\"}라면 data 값인 SGVsbG8=만 복사하세요. 따옴표가 붙은 값이나 data:text/plain;base64,SGVsbG8= 같은 텍스트 데이터 URL은 붙여넣은 뒤 Base64 부분만 디코딩할 수 있습니다. %3D 같은 URL 이스케이프는 먼저 URL 디코딩해야 합니다.",
-            "U0dWc2JHOD0=를 한 번 디코딩하면 SGVsbG8=가 나오고, 그 결과를 다시 입력하면 Hello가 나옵니다. 이 도구는 한 번에 한 단계만 변환합니다. 결과가 Base64처럼 보인다고 무조건 다시 디코딩하지 말고 원본 시스템에서 여러 번 인코딩했는지 확인하세요."
+            "U0dWc2JHOD0=처럼 여러 겹으로 인코딩된 Base64 문자열이나 중첩 링크는 기본 1단계 디코딩 후 하단의 '중첩 인코딩 N단계 한 번에 풀기 →' 버튼으로 최대 6단계까지 한 번에 복원할 수 있습니다. 최종 결과가 http/https 링크라면 새 탭에서 바로 열기 버튼도 함께 표시됩니다."
           ]
         }
       ]
@@ -195,7 +195,7 @@
         ],
         [
           "Why does decoding produce another Base64 string?",
-          "The original may have been encoded more than once. Paste each result back into the input to decode one layer at a time: U0dWc2JHOD0= → SGVsbG8= → Hello. Multiple layers are not decoded automatically."
+          "The original may have been encoded more than once. Decodex decodes one layer by default and shows a one-click 'Decode N more layers →' button whenever nested Base64 or URL-encoded layers are detected (for example, U0dWc2JHOD0= → SGVsbG8= → Hello)."
         ]
       ],
       "sections": [
@@ -269,7 +269,7 @@
           "heading": "Decoding JSON values and repeatedly encoded text",
           "paragraphs": [
             "For an API response such as {\"data\":\"SGVsbG8=\"}, copy the data value, SGVsbG8=. If you paste the quoted value or a text data URL such as data:text/plain;base64,SGVsbG8=, use the button to decode the Base64 portion. URL escapes such as %3D need URL decoding first.",
-            "Decoding U0dWc2JHOD0= once produces SGVsbG8=; pasting that result again produces Hello. The tool converts one layer at a time. A result that looks like Base64 is not proof of another layer: confirm how the source system encoded it."
+            "Decoding U0dWc2JHOD0= once produces SGVsbG8=. When nested Base64, Base64URL, or percent-encoded URL layers are detected, click the 'Decode N more layers →' button below the converter to unwrap up to 6 layers at once. Confirm how the source system encoded the data if a plain value happens to resemble Base64."
           ]
         }
       ]
